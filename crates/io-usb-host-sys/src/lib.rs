@@ -372,10 +372,11 @@ pub fn iousbhost_object_io_service(this: &NSObject) -> u32 {
 }
 
 pub fn iousbhost_object_queue(this: &NSObject) -> DispatchRetained<DispatchQueue> {
-  let queue = ffi::iousbhost_object_queue(borrowed(this));
+  let queue =
+    NonNull::new(ffi::iousbhost_object_queue(borrowed(this)).cast()).expect("Swift passes a queue, never nil");
 
-  // SAFETY: `queue`, a retained `dispatch_queue_t`, never `nil`.
-  unsafe { DispatchRetained::from_raw(NonNull::new_unchecked(queue.cast())) }
+  // SAFETY: `queue`, a retained `dispatch_queue_t`.
+  unsafe { DispatchRetained::from_raw(queue) }
 }
 
 /// The descriptor's bytes.

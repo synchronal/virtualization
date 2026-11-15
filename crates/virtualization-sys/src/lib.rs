@@ -2409,10 +2409,11 @@ fn bridge_completion_handler(
 
 impl VZVirtualMachine {
   pub fn vz_queue(&self) -> DispatchRetained<DispatchQueue> {
-    let queue = ffi::vz_virtual_machine_queue(self.bridge_retained());
+    let queue = NonNull::new(ffi::vz_virtual_machine_queue(self.bridge_retained()).cast())
+      .expect("Swift passes a queue, never nil");
 
-    // SAFETY: `queue`, a retained `dispatch_queue_t`, never `nil`.
-    unsafe { DispatchRetained::from_raw(NonNull::new_unchecked(queue.cast())) }
+    // SAFETY: `queue`, a retained `dispatch_queue_t`.
+    unsafe { DispatchRetained::from_raw(queue) }
   }
 
   /// The delegate set with [`Self::vz_set_delegate`].
@@ -3184,10 +3185,11 @@ impl VZCustomVirtioDevice {
   }
 
   pub fn vz_device_queue(&self) -> DispatchRetained<DispatchQueue> {
-    let queue = ffi::vz_custom_virtio_device_device_queue(self.bridge_retained());
+    let queue = NonNull::new(ffi::vz_custom_virtio_device_device_queue(self.bridge_retained()).cast())
+      .expect("Swift passes a queue, never nil");
 
-    // SAFETY: `deviceQueue`, a retained `dispatch_queue_t`, never `nil`.
-    unsafe { DispatchRetained::from_raw(NonNull::new_unchecked(queue.cast())) }
+    // SAFETY: `deviceQueue`, a retained `dispatch_queue_t`.
+    unsafe { DispatchRetained::from_raw(queue) }
   }
 
   pub fn vz_shared_memory_regions(&self) -> Vec<VZVirtioSharedMemoryRegion> {
@@ -3376,10 +3378,12 @@ impl VZCustomVirtioDeviceDelegateProvider {
   }
 
   pub fn vz_device_queue(&self) -> DispatchRetained<DispatchQueue> {
-    let queue = ffi::vz_custom_virtio_device_delegate_provider_device_queue(self.bridge_retained());
+    let queue =
+      NonNull::new(ffi::vz_custom_virtio_device_delegate_provider_device_queue(self.bridge_retained()).cast())
+        .expect("Swift passes a queue, never nil");
 
-    // SAFETY: `deviceQueue`, a retained `dispatch_queue_t`, never `nil`.
-    unsafe { DispatchRetained::from_raw(NonNull::new_unchecked(queue.cast())) }
+    // SAFETY: `deviceQueue`, a retained `dispatch_queue_t`.
+    unsafe { DispatchRetained::from_raw(queue) }
   }
 
   /// The delegate the provider was made with.

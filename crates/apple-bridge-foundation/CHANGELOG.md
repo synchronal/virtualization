@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Replace two `unsafe` blocks with objc2's safe APIs: `NSMutableData`'s
+  `replace_range`, and `NSNumber::encoding` to tell floats from integers. A
+  number unmatched by Foundation's twelve types now panics instead of
+  reading as an integer.
+
 ## v0.1.1
 
 - Add a README and changelog.

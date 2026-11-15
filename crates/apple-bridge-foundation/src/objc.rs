@@ -17,14 +17,13 @@
 //!   with [`ns_dictionary_entries`].
 
 use std::collections::BTreeMap;
-use std::ffi::{CStr, c_void};
+use std::ffi::c_void;
 use std::os::fd::{IntoRawFd, OwnedFd, RawFd};
-use std::ptr::NonNull;
 
 use objc2::AllocAnyThread;
+use objc2::encode::Encoding;
 pub use objc2::rc::Retained;
 pub use objc2::runtime::{AnyObject, NSObject};
-use objc2_foundation::NSRange;
 pub use objc2_foundation::{
   NSArray, NSData, NSDictionary, NSError, NSFileHandle, NSMutableData, NSNull, NSNumber, NSString, NSURL, NSUUID,
 };
@@ -109,11 +108,11 @@ pub fn ns_data_bytes(data: &NSData) -> Vec<u8> {
 }
 
 /// [`replaceBytes(in:withBytes:)`](https://developer.apple.com/documentation/foundation/nsmutabledata/replacebytes(in:withbytes:)),
-/// over the `bytes.len()` bytes from `location`.
+/// over the `bytes.len()` bytes from `location`, through objc2's safe
+/// `replace_range`: `replaceBytes(in:withBytes:length:)` with the range's
+/// length, the same call.
 pub(crate) fn ns_mutable_data_replace_bytes(data: &NSMutableData, location: usize, bytes: &[u8]) {
-  // SAFETY: Foundation reads the range's length from `bytes`, which is that
-  // long.
-  unsafe { data.replaceBytesInRange_withBytes(NSRange::new(location, bytes.len()), NonNull::from(bytes).cast()) }
+  data.replace_range(location..location + bytes.len(), bytes);
 }
 
 /// A property list value as Foundation's object: `NSNumber`, `NSString`,
@@ -217,11 +216,8 @@ fn ns_number_value(number: &NSNumber) -> PropertyListValue {
     }
   }
 
-  // SAFETY: `objCType` is a C string Foundation keeps for the number's life.
-  let objc_type = unsafe { CStr::from_ptr(number.objCType().as_ptr()) };
-
-  match objc_type.to_bytes() {
-    b"f" | b"d" => PropertyListValue::Real(number.as_f64()),
+  match number.encoding() {
+    Encoding::Float | Encoding::Double => PropertyListValue::Real(number.as_f64()),
     _ => PropertyListValue::Integer(number.as_i64()),
   }
 }
