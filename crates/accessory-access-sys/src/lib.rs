@@ -79,6 +79,7 @@ mod ffi {
   // USBAccessory.swift
 
   extern "Swift" {
+    #[swift_bridge(Sendable)]
     type AAUSBAccessory;
 
     fn bridge_retained(self: &AAUSBAccessory) -> AAUSBAccessory;
@@ -108,6 +109,7 @@ mod ffi {
   // USBAccessoryManager.swift
 
   extern "Swift" {
+    #[swift_bridge(Sendable)]
     type AAUSBAccessoryManager;
 
     fn aa_usb_accessory_manager_shared() -> AAUSBAccessoryManager;
@@ -138,6 +140,7 @@ mod ffi {
   }
 
   extern "Swift" {
+    #[swift_bridge(Sendable)]
     type AAUSBAccessoryMatchingCriteria;
 
     fn aa_usb_accessory_matching_criteria_init_device_matching_dictionary(
@@ -190,12 +193,6 @@ fn completed_error(error: usize) -> Option<Retained<NSError>> {
 }
 
 // USBAccessory.swift
-
-// SAFETY: Apple declares `AAUSBAccessory` `Sendable`.
-unsafe impl Send for AAUSBAccessory {}
-
-// SAFETY: as for `Send`.
-unsafe impl Sync for AAUSBAccessory {}
 
 impl AAUSBAccessory {
   pub fn aa_device_descriptor_data(&self) -> Vec<u8> {
@@ -272,12 +269,6 @@ impl AAUSBAccessoryListenerBridge {
 }
 
 // USBAccessoryManager.swift
-
-// SAFETY: Apple declares `AAUSBAccessoryManager` `Sendable`.
-unsafe impl Send for AAUSBAccessoryManager {}
-
-// SAFETY: as for `Send`.
-unsafe impl Sync for AAUSBAccessoryManager {}
 
 impl AAUSBAccessoryManager {
   /// `key` names `listener` to the bridge, which passes AccessoryAccess the
@@ -464,12 +455,6 @@ pub fn aa_usb_accessory_matching_criteria_init_device_matching_criteria_interfac
     interface_matching_option,
   )
 }
-
-// SAFETY: Apple declares `AAUSBAccessoryMatchingCriteria` `Sendable`.
-unsafe impl Send for AAUSBAccessoryMatchingCriteria {}
-
-// SAFETY: as for `Send`.
-unsafe impl Sync for AAUSBAccessoryMatchingCriteria {}
 
 impl AAUSBAccessoryMatchingCriteria {
   fn bridge_object(&self) -> &NSObject {

@@ -401,6 +401,7 @@ mod ffi {
   }
 
   extern "Swift" {
+    #[swift_bridge(Sendable)]
     type BridgedVZVirtualMachineViewAdaptor;
 
     fn vz_virtual_machine_view_adaptor_init_virtual_machine(
@@ -496,6 +497,7 @@ mod ffi {
   // BootLoader/EFISignatureList.swift
 
   extern "Swift" {
+    #[swift_bridge(Sendable)]
     type VZEFISignatureList;
 
     fn vz_efi_signature_list_init_contents_of(url: *const c_void) -> Result<VZEFISignatureList, BridgedThrown>;
@@ -510,6 +512,7 @@ mod ffi {
   // BootLoader/EFISignatureDatabaseConfiguration.swift
 
   extern "Swift" {
+    #[swift_bridge(Sendable)]
     type VZEFISignatureDatabaseConfiguration;
 
     fn vz_efi_signature_database_configuration_init(
@@ -1244,6 +1247,7 @@ mod ffi {
   // MacOS/MacGuestProvisioningOptions.swift
 
   extern "Swift" {
+    #[swift_bridge(Sendable)]
     type VZMacGuestProvisioningOptions;
 
     fn vz_mac_guest_provisioning_options_init() -> VZMacGuestProvisioningOptions;
@@ -2877,13 +2881,6 @@ pub fn vz_virtual_machine_view_init(_mtm: MainThreadMarker) -> VZVirtualMachineV
   ffi::vz_virtual_machine_view_init()
 }
 
-// SAFETY: Apple declares `VZVirtualMachineViewAdaptor` `Sendable`, and the
-// class that carries it holds only it.
-unsafe impl Send for BridgedVZVirtualMachineViewAdaptor {}
-
-// SAFETY: as for `Send`.
-unsafe impl Sync for BridgedVZVirtualMachineViewAdaptor {}
-
 pub fn vz_virtual_machine_view_adaptor_init_virtual_machine(
   virtual_machine: &VZVirtualMachine,
 ) -> BridgedVZVirtualMachineViewAdaptor {
@@ -3005,12 +3002,6 @@ impl VZEFISignature {
   }
 }
 
-// SAFETY: Apple declares `VZEFISignatureList` `Sendable`.
-unsafe impl Send for VZEFISignatureList {}
-
-// SAFETY: as for `Send`.
-unsafe impl Sync for VZEFISignatureList {}
-
 pub fn vz_efi_signature_list_init_contents_of(url: &NSURL) -> Result<VZEFISignatureList, BridgedThrown> {
   ffi::vz_efi_signature_list_init_contents_of(borrowed(url))
 }
@@ -3068,12 +3059,6 @@ unsafe fn bridge_signature_lists(pointer: *mut c_void) -> Vec<VZEFISignatureList
     .map(|signature_list| ffi::vz_efi_signature_list_bridge_from(borrowed(&**signature_list)))
     .collect()
 }
-
-// SAFETY: Apple declares `VZEFISignatureDatabaseConfiguration` `Sendable`.
-unsafe impl Send for VZEFISignatureDatabaseConfiguration {}
-
-// SAFETY: as for `Send`.
-unsafe impl Sync for VZEFISignatureDatabaseConfiguration {}
 
 pub fn vz_efi_signature_database_configuration_init(
   key_exchange_keys: &[&VZEFISignatureList],
@@ -4168,12 +4153,6 @@ impl VZMacAuxiliaryStorage {
 }
 
 // MacOS/MacGuestProvisioningOptions.swift
-
-// SAFETY: Apple declares `VZMacGuestProvisioningOptions` `Sendable`.
-unsafe impl Send for VZMacGuestProvisioningOptions {}
-
-// SAFETY: as for `Send`.
-unsafe impl Sync for VZMacGuestProvisioningOptions {}
 
 pub fn vz_mac_guest_provisioning_options_bridge_cast(object: &NSObject) -> Option<VZMacGuestProvisioningOptions> {
   ffi::vz_mac_guest_provisioning_options_bridge_cast(borrowed(object)).ok()

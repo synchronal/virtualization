@@ -127,6 +127,7 @@ mod ffi {
   }
 
   extern "Swift" {
+    #[swift_bridge(Sendable)]
     type BridgedDiskImageLayerType;
 
     fn dik_disk_image_layer_type_cache() -> BridgedDiskImageLayerType;
@@ -311,13 +312,6 @@ impl DiskImage {
     Ok(ffi::dik_disk_image_truncate(self.bridge_retained(), block_count)?)
   }
 }
-
-// SAFETY: Apple declares `DiskImage.LayerType` `Sendable`, and
-// `BridgedDiskImageLayerType` only holds one, immutably.
-unsafe impl Send for BridgedDiskImageLayerType {}
-
-// SAFETY: as for `Send`.
-unsafe impl Sync for BridgedDiskImageLayerType {}
 
 /// `==`.
 impl PartialEq for BridgedDiskImageLayerType {
