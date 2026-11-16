@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.1.2
+
 - `AAUSBAccessory`, `AAUSBAccessoryManager`, and
   `AAUSBAccessoryMatchingCriteria` are `Send + Sync` through
   `#[swift_bridge(Sendable)]`, which has Swift check Apple's `Sendable`,

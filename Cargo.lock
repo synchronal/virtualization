@@ -14,7 +14,7 @@ dependencies = [
 
 [[package]]
 name = "accessory-access-sys"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "apple-bridge-build",
  "apple-bridge-foundation",
@@ -32,7 +32,7 @@ dependencies = [
 
 [[package]]
 name = "apple-bridge-foundation"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "objc2",
  "objc2-foundation",
@@ -62,7 +62,7 @@ dependencies = [
 
 [[package]]
 name = "disk-image-kit-sys"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "apple-bridge-build",
  "apple-bridge-foundation",
@@ -241,7 +241,7 @@ dependencies = [
 
 [[package]]
 name = "io-usb-host-sys"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "apple-bridge-build",
  "apple-bridge-foundation",
@@ -569,7 +569,7 @@ dependencies = [
 
 [[package]]
 name = "virtualization-sys"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "accessory-access-sys",
  "apple-bridge-build",

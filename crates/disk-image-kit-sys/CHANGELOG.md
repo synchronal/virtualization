@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.1.2
+
 - `BridgedDiskImageLayerType` is `Send + Sync` through
   `#[swift_bridge(Sendable)]`, which has Swift check its `Sendable`, instead
   of `unsafe impl`s.

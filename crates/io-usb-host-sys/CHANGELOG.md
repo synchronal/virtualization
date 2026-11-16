@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.1.2
+
 - `iousbhost_object_queue` checks for a null queue instead of assuming one
   (`NonNull::new` over `new_unchecked`), narrowing its `unsafe`.
 

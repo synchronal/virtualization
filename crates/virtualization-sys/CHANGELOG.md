@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.1.2
+
 - Swift dispatch queues (`vz_queue`, both `vz_device_queue`s) are now
   checked for null instead of assumed (`NonNull::new` over `new_unchecked`),
   narrowing their `unsafe`.
