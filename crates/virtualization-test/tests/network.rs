@@ -11,12 +11,12 @@ fn has_the_ipv4_subnet_it_was_configured_with() {
   let configuration = NetworkConfiguration::new(Mode::Host).unwrap();
 
   configuration
-    .set_ipv4_subnet(Ipv4Addr::new(192, 168, 200, 0), Ipv4Addr::new(255, 255, 255, 0))
+    .set_ipv4_subnet(Ipv4Addr::new(192, 168, 201, 1), Ipv4Addr::new(255, 255, 255, 0))
     .unwrap();
 
   assert_eq!(
     Network::new(&configuration).unwrap().ipv4_subnet(),
-    (Ipv4Addr::new(192, 168, 200, 0), Ipv4Addr::new(255, 255, 255, 0))
+    (Ipv4Addr::new(192, 168, 201, 1), Ipv4Addr::new(255, 255, 255, 0))
   );
 }
 
