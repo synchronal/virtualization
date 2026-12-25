@@ -59,28 +59,26 @@ func vz_virtio_queue_element_write_buffer(
   }
 }
 
-extension VZVirtioQueueElement {
-  func vz_read_buffers_byte_count() -> Int {
-    readBuffersByteCount
-  }
+func vz_virtio_queue_element_read_buffers_byte_count(this: VZVirtioQueueElement) -> Int {
+  this.readBuffersByteCount
+}
 
-  func vz_read_buffers_available_byte_count() -> Int {
-    readBuffersAvailableByteCount
-  }
+func vz_virtio_queue_element_read_buffers_available_byte_count(this: VZVirtioQueueElement) -> Int {
+  this.readBuffersAvailableByteCount
+}
 
-  func vz_write_buffers_byte_count() -> Int {
-    writeBuffersByteCount
-  }
+func vz_virtio_queue_element_write_buffers_byte_count(this: VZVirtioQueueElement) -> Int {
+  this.writeBuffersByteCount
+}
 
-  func vz_write_buffers_available_byte_count() -> Int {
-    writeBuffersAvailableByteCount
-  }
+func vz_virtio_queue_element_write_buffers_available_byte_count(this: VZVirtioQueueElement) -> Int {
+  this.writeBuffersAvailableByteCount
+}
 
-  func vz_written_byte_count() -> Int {
-    writtenByteCount
-  }
+func vz_virtio_queue_element_written_byte_count(this: VZVirtioQueueElement) -> Int {
+  this.writtenByteCount
+}
 
-  func vz_return_to_queue() {
-    returnToQueue()
-  }
+func vz_virtio_queue_element_return_to_queue(this: VZVirtioQueueElement) {
+  this.returnToQueue()
 }

@@ -14,10 +14,10 @@ use crate::{
 
 /// [`VZVirtualMachine`](https://developer.apple.com/documentation/virtualization/vzvirtualmachine)
 ///
-/// `Send` and `Sync`, so it can move onto its queue, where Virtualization takes
-/// every call on it but [`Self::queue`]; calling it elsewhere is the caller's
-/// to avoid, as in Swift. Completion handlers and the delegate are called on
-/// that queue.
+/// `Send` and `Sync`, so it can move onto its queue, which must be serial. All
+/// methods except [`Self::queue`], and all methods on its devices, assert that
+/// they run on that queue and trap otherwise. Completion handlers and the
+/// delegate are called on the same queue.
 pub struct VirtualMachine {
   pub(crate) inner: ffi::VZVirtualMachine,
 }

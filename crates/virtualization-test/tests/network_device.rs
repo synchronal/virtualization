@@ -1,7 +1,10 @@
 use virtualization::{
-  NATNetworkDeviceAttachment, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration, VirtualMachine,
+  NATNetworkDeviceAttachment, NetworkDevice, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration,
+  VirtualMachine,
 };
-use virtualization_test::{booting_machine, initial_ramdisk, linux_configuration, on_queue, serial_queue, start};
+use virtualization_test::{
+  assert_traps, booting_machine, initial_ramdisk, linux_configuration, on_queue, serial_queue, start, taken_off_queue,
+};
 
 /// A guest that reports `eth0`'s carrier for each line it reads, once it
 /// says it's ready.
@@ -34,6 +37,32 @@ fn is_one_per_network_device_configuration_with_its_attachment() {
         .is_none()
     );
   });
+}
+
+/// Without the queue assertion, concurrent `set_attachment` calls segfault.
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(VirtualMachine, NetworkDevice)>(
+    || {
+      let name = "network_device_traps_off_its_machines_queue";
+      let queue = serial_queue(name);
+      let machine = on_queue(&queue, || {
+        let configuration = linux_configuration(name);
+
+        configuration.set_network_devices(&[&VirtioNetworkDeviceConfiguration::new().unwrap()]);
+        VirtualMachine::with_queue(&configuration, &queue).unwrap()
+      });
+      let device = taken_off_queue(&queue, || machine.network_devices().remove(0));
+
+      (machine, device)
+    },
+    &[
+      ("attachment", |(_, device)| {
+        _ = device.attachment::<NATNetworkDeviceAttachment>();
+      }),
+      ("set_attachment", |(_, device)| device.set_attachment(None)),
+    ],
+  );
 }
 
 #[test]

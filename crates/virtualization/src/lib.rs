@@ -11,6 +11,11 @@
 //!   queue, a [`CustomVirtioDevice`] and its queues, their elements, and its
 //!   shared memory regions, which move onto the device's, and what Apple
 //!   declares `Sendable`. [`Debug`] is the object's `description`.
+//! - Except where documented, methods on a machine and its devices assert that
+//!   they run on the machine's queue, and methods on a custom Virtio device
+//!   assert that they run on the device's queue. They trap otherwise.
+//!   Virtualization checks this in only some methods. Without a check, the
+//!   others would allow data races from safe code.
 //! - An abstract class is a sealed trait, implemented by its subclasses. A
 //!   member that returns one takes the subclass to cast it to, as Swift's
 //!   `as?`, and returns `None` when it is another. An array of one is a slice

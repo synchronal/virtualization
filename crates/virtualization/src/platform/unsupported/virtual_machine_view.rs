@@ -28,7 +28,7 @@ impl VZVirtualMachineView {
     match self.never {}
   }
 
-  pub(crate) fn vz_set_virtual_machine(&self, _virtual_machine: VZVirtualMachine) {
+  pub(crate) fn vz_set_virtual_machine(&self, _virtual_machine: &VZVirtualMachine) {
     match self.never {}
   }
 

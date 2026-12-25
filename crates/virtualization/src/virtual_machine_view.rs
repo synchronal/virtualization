@@ -37,14 +37,13 @@ impl VirtualMachineView {
       .map(|inner| VirtualMachine { inner })
   }
 
-  /// [`virtualMachine`](https://developer.apple.com/documentation/virtualization/vzvirtualmachineview/virtualmachine)
+  /// [`virtualMachine`](https://developer.apple.com/documentation/virtualization/vzvirtualmachineview/virtualmachine):
+  /// asserts that it runs on the machine's queue and traps otherwise. To
+  /// display a machine whose queue isn't the main queue, use a
+  /// [`VirtualMachineViewAdaptor`].
   pub fn set_virtual_machine(&self, virtual_machine: Option<&VirtualMachine>) {
     match virtual_machine {
-      Some(virtual_machine) => {
-        self
-          .inner
-          .vz_set_virtual_machine(virtual_machine.inner.bridge_retained());
-      }
+      Some(virtual_machine) => self.inner.vz_set_virtual_machine(&virtual_machine.inner),
       None => self.inner.bridge_set_virtual_machine_nil(),
     }
   }

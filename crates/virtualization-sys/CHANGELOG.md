@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+- Fix unsound `Send` and `Sync` implementations for `VZVirtualMachine` and the
+  custom Virtio device types, which allowed data races from safe code.
+
+### Breaking changes
+
+- All `VZVirtualMachine` methods except `vz_queue`, and all methods on its
+  devices, now assert that they run on the machine's dispatch queue and trap
+  otherwise.
+- The machine's queue must be serial. Calls from a concurrent queue trap unless
+  made in a barrier block.
+- `VZCustomVirtioDevice`, `VZVirtioQueue`, `VZVirtioQueueElement`, and
+  `VZVirtioSharedMemoryRegion` methods now assert that they run on the device's
+  dispatch queue. `VZCustomVirtioDevice::vz_device_queue`, `vz_delegate`, and
+  `vz_set_delegate` are exempt.
+- `VZVirtualMachineView::vz_set_virtual_machine` now takes
+  `&VZVirtualMachine` instead of `VZVirtualMachine`. It and
+  `vz_virtual_machine_view_adaptor_init_virtual_machine` now assert that they
+  run on the machine's queue.
+
 ## v0.1.2
 
 - Swift dispatch queues (`vz_queue`, both `vz_device_queue`s) are now

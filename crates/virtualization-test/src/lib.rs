@@ -1,12 +1,15 @@
 //! What the integration suites assume, which Virtualization does not: files
 //! to attach, a kernel and userland to boot, and the values chosen for them.
 
+use std::any::Any;
+use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::fmt::Debug;
 use std::fs::File;
 use std::io::{BufRead, BufReader, Lines, PipeReader, PipeWriter, Read, Write};
 use std::net::{Ipv4Addr, Shutdown, TcpListener, TcpStream};
 use std::os::fd::OwnedFd;
+use std::os::unix::process::ExitStatusExt;
 use std::path::PathBuf;
 use std::process::Command;
 use std::sync::{Arc, Mutex, mpsc};
@@ -1178,6 +1181,67 @@ pub fn on_queue<T: Send>(queue: &DispatchQueue, work: impl FnOnce() -> T + Send)
   queue.exec_sync(|| result = Some(work()));
 
   result.unwrap()
+}
+
+/// Runs `get` on `queue` and returns its result to the calling thread, even if
+/// the result isn't `Send`, as most of a machine's objects aren't. `on_queue`
+/// runs its block on the calling thread, so safe Rust can move the result out
+/// through a thread local.
+pub fn taken_off_queue<T: 'static>(queue: &DispatchQueue, get: impl FnOnce() -> T + Send) -> T {
+  thread_local! {
+    static TAKEN: RefCell<Option<Box<dyn Any>>> = const { RefCell::new(None) };
+  }
+
+  on_queue(queue, || TAKEN.set(Some(Box::new(get()))));
+
+  *TAKEN.take().unwrap().downcast().unwrap()
+}
+
+/// A call for `assert_traps` to test: its name, and a function that makes it.
+pub type TrappingCall<T> = (&'static str, fn(&T));
+
+/// Asserts that each of `calls`, passed the result of `set_up`, terminates the
+/// process with `SIGTRAP`, as a failed libdispatch queue assertion does.
+///
+/// Each call runs in its own child process, which reruns the current test with
+/// the same arguments and the call's name in an environment variable. This
+/// relies on nextest running each test in a separate process.
+pub fn assert_traps<T>(set_up: impl FnOnce() -> T, calls: &[TrappingCall<T>]) {
+  const CALL: &str = "VZ_TEST_TRAPPING_CALL";
+  const IS_SET_UP: &str = "is set up";
+  const SIGTRAP: i32 = 5;
+
+  if let Ok(name) = std::env::var(CALL) {
+    let (_, call) = calls.iter().find(|(call, _)| *call == name).unwrap();
+    let given = set_up();
+
+    println!("{IS_SET_UP}");
+    call(&given);
+    std::process::exit(0);
+  }
+
+  let failures: Vec<String> = calls
+    .iter()
+    .filter_map(|(name, _)| {
+      let output = Command::new(std::env::current_exe().unwrap())
+        .args(std::env::args().skip(1))
+        .env(CALL, name)
+        .output()
+        .unwrap();
+      let stdout = String::from_utf8_lossy(&output.stdout);
+      let trapped = output.status.signal() == Some(SIGTRAP) && stdout.contains(IS_SET_UP);
+
+      (!trapped).then(|| {
+        format!(
+          "{name}: {}\n{stdout}{}",
+          output.status,
+          String::from_utf8_lossy(&output.stderr)
+        )
+      })
+    })
+    .collect();
+
+  assert!(failures.is_empty(), "did not trap:\n{}", failures.join("\n"));
 }
 
 /// Calls `operation` on `queue` with a completion handler, and waits for

@@ -2,11 +2,34 @@
 
 ## Unreleased
 
+- Fix data races in `NetworkDevice::set_attachment`,
+  `VirtioConsolePort::set_attachment`, and `VirtioQueueElement` that could
+  segfault from safe code.
+
+### Breaking changes
+
+- All `VirtualMachine` methods except `queue`, and all methods on its devices,
+  now assert that they run on the machine's dispatch queue and trap otherwise.
+  Previously, Virtualization enforced this for only some methods. In
+  particular, `state` can no longer be read from other queues.
+- The machine's queue must be serial. Calls from a concurrent queue trap unless
+  made in a barrier block.
+- `CustomVirtioDevice`, `VirtioQueue`, `VirtioQueueElement`, and
+  `VirtioSharedMemoryRegion` methods now assert that they run on the device's
+  dispatch queue. `CustomVirtioDevice::device_queue`, `delegate`, and
+  `set_delegate` are exempt. The delegate method
+  `custom_virtio_configuration_did_create_device` runs on the machine's queue,
+  so it must dispatch any other device calls to the device's queue.
+- `VirtualMachineView::set_virtual_machine` and
+  `VirtualMachineViewAdaptor::new` now assert that they run on the machine's
+  queue. To display a machine whose queue isn't the main queue, use an adaptor.
+
 ## v0.2.0
 
-- Breaking: stop re-exporting `disk_image_kit`, `vmnet_framework`,
-  `accessory_access`, `io_usb_host`, `dispatch2`, `url`, and `uuid`. Depend
-  on them directly.
+### Breaking changes
+
+- Stop re-exporting `disk_image_kit`, `vmnet_framework`, `accessory_access`,
+  `io_usb_host`, `dispatch2`, `url`, and `uuid`. Depend on them directly.
 
 ## v0.1.1
 

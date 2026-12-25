@@ -4,7 +4,8 @@ use virtualization::{
   VirtioFileSystemDeviceConfiguration, VirtualMachine,
 };
 use virtualization_test::{
-  booting_machine, directory, initial_ramdisk, linux_configuration, on_queue, serial_queue, start,
+  assert_traps, booting_machine, directory, initial_ramdisk, linux_configuration, on_queue, serial_queue, start,
+  taken_off_queue,
 };
 
 #[test]
@@ -41,6 +42,35 @@ fn is_one_per_virtio_file_system_device_configuration_with_its_tag_and_share() {
     assert_eq!(unshared.tag(), "unshared");
     assert!(unshared.share::<SingleDirectoryShare>().is_none());
   });
+}
+
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(VirtualMachine, VirtioFileSystemDevice)>(
+    || {
+      let name = "file_system_device_traps_off_its_machines_queue";
+      let queue = serial_queue(name);
+      let machine = on_queue(&queue, || {
+        let configuration = linux_configuration(name);
+
+        configuration.set_directory_sharing_devices(&[&VirtioFileSystemDeviceConfiguration::new("share").unwrap()]);
+        VirtualMachine::with_queue(&configuration, &queue).unwrap()
+      });
+      let device = taken_off_queue(&queue, || {
+        machine
+          .directory_sharing_devices::<VirtioFileSystemDevice>()
+          .remove(0)
+          .unwrap()
+      });
+
+      (machine, device)
+    },
+    &[
+      ("tag", |(_, device)| _ = device.tag()),
+      ("share", |(_, device)| _ = device.share::<SingleDirectoryShare>()),
+      ("set_share", |(_, device)| device.set_share(None)),
+    ],
+  );
 }
 
 /// A guest that mounts the device tagged `share` at `/mnt` and reports what

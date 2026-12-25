@@ -41,26 +41,32 @@ func vz_custom_virtio_device_update(
   this.update(new_configuration) { completionHandler.value(bridging(retainedError: $0)) }
 }
 
+func vz_custom_virtio_device_negotiated_features(this: VZCustomVirtioDevice) throws(BridgedNil)
+  -> VZNegotiatedVirtioFeatureSet
+{
+  try bridging(this.negotiatedFeatures)
+}
+
+func vz_custom_virtio_device_guest_memory_mapping(
+  this: VZCustomVirtioDevice,
+  physical_address: UInt64,
+  length: Int
+) throws(BridgedNil) -> VZGuestMemoryMapping {
+  try bridging(this.guestMemoryMapping(atPhysicalAddress: physical_address, length: length))
+}
+
+func vz_custom_virtio_device_queue(this: VZCustomVirtioDevice, index: UInt16) throws(BridgedNil) -> VZVirtioQueue {
+  try bridging(this.queue(at: index))
+}
+
+func vz_custom_virtio_device_request_reset(this: VZCustomVirtioDevice) {
+  this.requestReset()
+}
+
 extension VZCustomVirtioDevice {
   func bridge_set_delegate_nil() {
     objc_setAssociatedObject(self, delegateKey.address, nil, .OBJC_ASSOCIATION_RETAIN)
     delegate = nil
-  }
-
-  func vz_negotiated_features() throws(BridgedNil) -> VZNegotiatedVirtioFeatureSet {
-    try bridging(negotiatedFeatures)
-  }
-
-  func vz_guest_memory_mapping(physical_address: UInt64, length: Int) throws(BridgedNil) -> VZGuestMemoryMapping {
-    try bridging(guestMemoryMapping(atPhysicalAddress: physical_address, length: length))
-  }
-
-  func vz_queue(index: UInt16) throws(BridgedNil) -> VZVirtioQueue {
-    try bridging(queue(at: index))
-  }
-
-  func vz_request_reset() {
-    requestReset()
   }
 }
 

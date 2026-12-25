@@ -2,14 +2,16 @@ use std::io::Write;
 use std::ptr::NonNull;
 use std::sync::{Arc, Mutex, mpsc};
 
-use dispatch2::{DispatchQueue, DispatchRetained};
+use dispatch2::{DispatchQueue, DispatchQueueAttr, DispatchRetained};
 use virtualization::{
-  Error, ErrorCode, GenericMachineIdentifier, GenericPlatformConfiguration, VirtualMachine,
-  VirtualMachineConfiguration, VirtualMachineDelegate, VirtualMachineState,
+  Error, ErrorCode, GenericMachineIdentifier, GenericPlatformConfiguration, MacOSVirtualMachineStartOptions,
+  VirtioConsoleDevice, VirtioFileSystemDevice, VirtioGraphicsDevice, VirtioSocketDevice,
+  VirtioTraditionalMemoryBalloonDevice, VirtualMachine, VirtualMachineConfiguration, VirtualMachineDelegate,
+  VirtualMachineState, XHCIController,
 };
 use virtualization_test::{
-  booting_machine, completed, initial_ramdisk, linux_configuration, new_file_url, ns_error, on_queue, serial_queue,
-  start, stop,
+  assert_traps, booting_machine, completed, initial_ramdisk, linux_configuration, new_file_url, ns_error, on_queue,
+  serial_queue, start, stop,
 };
 
 struct Delegate;
@@ -66,6 +68,78 @@ fn has_the_main_queue_when_given_none() {
   assert_eq!(
     DispatchRetained::as_ptr(&machine.queue()),
     NonNull::from(DispatchQueue::main())
+  );
+}
+
+#[test]
+fn traps_off_its_queue() {
+  assert_traps::<VirtualMachine>(
+    || linux_machine("machine_traps_off_its_queue").1,
+    &[
+      ("state", |machine| _ = machine.state()),
+      ("delegate", |machine| _ = machine.delegate()),
+      ("set_delegate", |machine| {
+        let delegate: Arc<dyn VirtualMachineDelegate> = Arc::new(Delegate);
+
+        machine.set_delegate(Some(&delegate));
+      }),
+      ("set_delegate to none", |machine| machine.set_delegate(None)),
+      ("can_start", |machine| _ = machine.can_start()),
+      ("can_stop", |machine| _ = machine.can_stop()),
+      ("can_pause", |machine| _ = machine.can_pause()),
+      ("can_resume", |machine| _ = machine.can_resume()),
+      ("can_request_stop", |machine| _ = machine.can_request_stop()),
+      ("console_devices", |machine| {
+        _ = machine.console_devices::<VirtioConsoleDevice>();
+      }),
+      ("directory_sharing_devices", |machine| {
+        _ = machine.directory_sharing_devices::<VirtioFileSystemDevice>();
+      }),
+      ("graphics_devices", |machine| {
+        _ = machine.graphics_devices::<VirtioGraphicsDevice>();
+      }),
+      ("memory_balloon_devices", |machine| {
+        _ = machine.memory_balloon_devices::<VirtioTraditionalMemoryBalloonDevice>();
+      }),
+      ("network_devices", |machine| _ = machine.network_devices()),
+      ("socket_devices", |machine| {
+        _ = machine.socket_devices::<VirtioSocketDevice>();
+      }),
+      ("usb_controllers", |machine| {
+        _ = machine.usb_controllers::<XHCIController>();
+      }),
+      ("start", |machine| machine.start(|_| {})),
+      ("start_with_options", |machine| {
+        machine.start_with_options(&MacOSVirtualMachineStartOptions::new().unwrap(), |_| {});
+      }),
+      ("stop", |machine| machine.stop(|_| {})),
+      ("pause", |machine| machine.pause(|_| {})),
+      ("resume", |machine| machine.resume(|_| {})),
+      ("request_stop", |machine| _ = machine.request_stop()),
+      ("save_machine_state_to", |machine| {
+        _ = machine.save_machine_state_to(&new_file_url("machine_traps_off_its_queue.saved"), |_| {});
+      }),
+      ("restore_machine_state_from", |machine| {
+        _ = machine.restore_machine_state_from(&new_file_url("machine_traps_off_its_queue.saved"), |_| {});
+      }),
+    ],
+  );
+}
+
+/// Virtualization requires a serial queue. On a concurrent queue, non-barrier
+/// blocks can run in parallel.
+#[test]
+fn traps_on_a_concurrent_queue() {
+  assert_traps::<VirtualMachine>(
+    || {
+      let name = "machine_traps_on_a_concurrent_queue";
+      let queue = DispatchQueue::new(name, DispatchQueueAttr::concurrent());
+
+      on_queue(&queue, || {
+        VirtualMachine::with_queue(&linux_configuration(name), &queue).unwrap()
+      })
+    },
+    &[("state", |machine| _ = on_queue(&machine.queue(), || machine.state()))],
   );
 }
 

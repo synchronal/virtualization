@@ -9,7 +9,8 @@ use virtualization::{
   VirtualMachineConfiguration,
 };
 use virtualization_test::{
-  booting_machine, initial_ramdisk, linux_configuration, ns_error, on_queue, serial_queue, start,
+  assert_traps, booting_machine, initial_ramdisk, linux_configuration, ns_error, on_queue, serial_queue, start,
+  taken_off_queue,
 };
 
 /// Gives `configuration` a graphics device with one 1920 by 1080 scanout.
@@ -107,6 +108,48 @@ fn told(receiver: &Receiver<Told>) -> Told {
 struct Ignores;
 
 impl GraphicsDisplayObserver for Ignores {}
+
+/// Also covers the graphics device that has the scanout.
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(VirtualMachine, VirtioGraphicsDevice, VirtioGraphicsScanout)>(
+    || {
+      let name = "scanout_traps_off_its_machines_queue";
+      let queue = serial_queue(name);
+      let machine = on_queue(&queue, || {
+        let configuration = linux_configuration(name);
+
+        add_graphics_device(&configuration);
+        VirtualMachine::with_queue(&configuration, &queue).unwrap()
+      });
+      let device = taken_off_queue(&queue, || {
+        machine
+          .graphics_devices::<VirtioGraphicsDevice>()
+          .remove(0)
+          .unwrap()
+      });
+      let scanout = taken_off_queue(&queue, || scanout(&machine));
+
+      (machine, device, scanout)
+    },
+    &[
+      ("displays", |(_, device, _)| {
+        _ = device.displays::<VirtioGraphicsScanout>();
+      }),
+      ("size_in_pixels", |(_, _, scanout)| _ = scanout.size_in_pixels()),
+      ("reconfigure_with_size_in_pixels", |(_, _, scanout)| {
+        _ = scanout.reconfigure_with_size_in_pixels(SIZE);
+      }),
+      ("reconfigure_with_configuration", |(_, _, scanout)| {
+        _ = scanout.reconfigure_with_configuration(&VirtioGraphicsScanoutConfiguration::new(800, 600).unwrap());
+      }),
+      ("add_observer", |(_, _, scanout)| scanout.add_observer(&observer().0)),
+      ("remove_observer", |(_, _, scanout)| {
+        scanout.remove_observer(&observer().0);
+      }),
+    ],
+  );
+}
 
 #[test]
 fn has_the_size_of_its_configuration() {

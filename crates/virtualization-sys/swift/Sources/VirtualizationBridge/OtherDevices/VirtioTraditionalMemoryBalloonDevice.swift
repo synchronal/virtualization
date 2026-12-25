@@ -15,12 +15,15 @@ func vz_virtio_traditional_memory_balloon_device_bridge_cast(object: UnsafeRawPo
   try bridging(bridging(borrowed: object) as NSObject as? VZVirtioTraditionalMemoryBalloonDevice)
 }
 
-extension VZVirtioTraditionalMemoryBalloonDevice {
-  func vz_target_virtual_machine_memory_size() -> UInt64 {
-    targetVirtualMachineMemorySize
-  }
+func vz_virtio_traditional_memory_balloon_device_target_virtual_machine_memory_size(
+  this: VZVirtioTraditionalMemoryBalloonDevice
+) -> UInt64 {
+  this.targetVirtualMachineMemorySize
+}
 
-  func vz_set_target_virtual_machine_memory_size(target_virtual_machine_memory_size: UInt64) {
-    targetVirtualMachineMemorySize = target_virtual_machine_memory_size
-  }
+func vz_virtio_traditional_memory_balloon_device_set_target_virtual_machine_memory_size(
+  this: VZVirtioTraditionalMemoryBalloonDevice,
+  target_virtual_machine_memory_size: UInt64
+) {
+  this.targetVirtualMachineMemorySize = target_virtual_machine_memory_size
 }

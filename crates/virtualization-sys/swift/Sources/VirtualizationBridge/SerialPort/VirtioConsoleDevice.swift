@@ -28,15 +28,13 @@ func vz_virtio_console_device_set_delegate(this: VZVirtioConsoleDevice, delegate
   this.delegate = delegate
 }
 
-extension VZVirtioConsoleDevice {
-  func bridge_set_delegate_nil() {
-    objc_setAssociatedObject(self, delegateKey.address, nil, .OBJC_ASSOCIATION_RETAIN)
-    delegate = nil
-  }
+func vz_virtio_console_device_bridge_set_delegate_nil(this: VZVirtioConsoleDevice) {
+  objc_setAssociatedObject(this, delegateKey.address, nil, .OBJC_ASSOCIATION_RETAIN)
+  this.delegate = nil
+}
 
-  func vz_ports() -> VZVirtioConsolePortArray {
-    ports
-  }
+func vz_virtio_console_device_ports(this: VZVirtioConsoleDevice) -> VZVirtioConsolePortArray {
+  this.ports
 }
 
 /// Where a device keeps its `BridgedVirtioConsoleDeviceDelegate`.

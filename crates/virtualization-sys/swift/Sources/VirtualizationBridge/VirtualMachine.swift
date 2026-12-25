@@ -115,40 +115,38 @@ func vz_virtual_machine_set_delegate(this: VZVirtualMachine, delegate: VZVirtual
   this.delegate = delegate
 }
 
-extension VZVirtualMachine {
-  func bridge_set_delegate_nil() {
-    objc_setAssociatedObject(self, delegateKey.address, nil, .OBJC_ASSOCIATION_RETAIN)
-    delegate = nil
-  }
+func vz_virtual_machine_bridge_set_delegate_nil(this: VZVirtualMachine) {
+  objc_setAssociatedObject(this, delegateKey.address, nil, .OBJC_ASSOCIATION_RETAIN)
+  this.delegate = nil
+}
 
-  func vz_state() -> BridgedVZVirtualMachineState {
-    BridgedVZVirtualMachineState(state)
-  }
+func vz_virtual_machine_state(this: VZVirtualMachine) -> BridgedVZVirtualMachineState {
+  BridgedVZVirtualMachineState(this.state)
+}
 
-  func vz_can_start() -> Bool {
-    canStart
-  }
+func vz_virtual_machine_can_start(this: VZVirtualMachine) -> Bool {
+  this.canStart
+}
 
-  func vz_can_stop() -> Bool {
-    canStop
-  }
+func vz_virtual_machine_can_stop(this: VZVirtualMachine) -> Bool {
+  this.canStop
+}
 
-  func vz_can_pause() -> Bool {
-    canPause
-  }
+func vz_virtual_machine_can_pause(this: VZVirtualMachine) -> Bool {
+  this.canPause
+}
 
-  func vz_can_resume() -> Bool {
-    canResume
-  }
+func vz_virtual_machine_can_resume(this: VZVirtualMachine) -> Bool {
+  this.canResume
+}
 
-  func vz_can_request_stop() -> Bool {
-    canRequestStop
-  }
+func vz_virtual_machine_can_request_stop(this: VZVirtualMachine) -> Bool {
+  this.canRequestStop
+}
 
-  func vz_request_stop() throws(BridgedThrown) {
-    try bridging {
-      try requestStop()
-    }
+func vz_virtual_machine_request_stop(this: VZVirtualMachine) throws(BridgedThrown) {
+  try bridging {
+    try this.requestStop()
   }
 }
 

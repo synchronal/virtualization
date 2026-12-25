@@ -23,8 +23,6 @@ func vz_virtio_file_system_device_set_share(this: VZVirtioFileSystemDevice, shar
   this.share = bridging(borrowedAddress: share)
 }
 
-extension VZVirtioFileSystemDevice {
-  func vz_tag() -> RustString {
-    tag.intoRustString()
-  }
+func vz_virtio_file_system_device_tag(this: VZVirtioFileSystemDevice) -> RustString {
+  this.tag.intoRustString()
 }

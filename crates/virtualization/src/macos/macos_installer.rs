@@ -8,9 +8,9 @@ use crate::{Error, VirtualMachine, foundation};
 
 /// [`VZMacOSInstaller`](https://developer.apple.com/documentation/virtualization/vzmacosinstaller)
 ///
-/// `Send` and `Sync`, as [`VirtualMachine`] is: Virtualization takes every
-/// call on it on its machine's queue, which is the caller's to keep to, as in
-/// Swift. `completion_handler` is called on that queue.
+/// `Send` and `Sync`, as [`VirtualMachine`] is. [`Self::new`] and
+/// [`Self::install`] assert that they run on the machine's queue and trap
+/// otherwise. `completion_handler` is called on the same queue.
 pub struct MacOSInstaller {
   inner: ffi::VZMacOSInstaller,
 }

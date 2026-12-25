@@ -1,5 +1,9 @@
+use std::sync::mpsc;
+
 use virtualization::VirtioQueueElement;
-use virtualization_test::{CustomDevice, ENTROPY, READ_HWRNG, custom_device_machine, start};
+use virtualization_test::{
+  CustomDevice, CustomDeviceMachine, ENTROPY, READ_HWRNG, assert_traps, custom_device_machine, fill_with_entropy, start,
+};
 
 /// What Virtualization fails to read or write more than a buffer holds with:
 /// `internalError`.
@@ -21,6 +25,57 @@ fn answered(name: &str, answer: fn(&VirtioQueueElement) -> String) -> String {
   start(&machine.queue, &machine.machine);
 
   machine.event("element")
+}
+
+/// Without the queue assertion, concurrent reads and writes segfault.
+#[test]
+fn traps_off_its_device_queue() {
+  assert_traps::<(CustomDeviceMachine, VirtioQueueElement)>(
+    || {
+      let (sender, receiver) = mpsc::channel();
+      let machine = custom_device_machine(
+        "queue_element_traps_off_its_device_queue",
+        READ_HWRNG,
+        CustomDevice {
+          element: Box::new(move |_, _, element| {
+            sender.send(element.clone()).unwrap();
+            fill_with_entropy(element).to_string()
+          }),
+          ..CustomDevice::default()
+        },
+        |_| {},
+      );
+
+      start(&machine.queue, &machine.machine);
+      (machine, receiver.recv().unwrap())
+    },
+    &[
+      ("read_buffers_byte_count", |(_, element)| {
+        _ = element.read_buffers_byte_count();
+      }),
+      ("read_buffers_available_byte_count", |(_, element)| {
+        _ = element.read_buffers_available_byte_count();
+      }),
+      ("write_buffers_byte_count", |(_, element)| {
+        _ = element.write_buffers_byte_count();
+      }),
+      ("write_buffers_available_byte_count", |(_, element)| {
+        _ = element.write_buffers_available_byte_count();
+      }),
+      ("written_byte_count", |(_, element)| _ = element.written_byte_count()),
+      ("read_buffers", |(_, element)| _ = element.read_buffers()),
+      ("peek_into_read_buffers", |(_, element)| {
+        _ = element.peek_into_read_buffers(1);
+      }),
+      ("read_bytes", |(_, element)| _ = element.read_bytes(1)),
+      ("read_bytes_into_buffer", |(_, element)| {
+        _ = element.read_bytes_into_buffer(&mut [0]);
+      }),
+      ("write", |(_, element)| _ = element.write(&[ENTROPY])),
+      ("write_buffer", |(_, element)| _ = element.write_buffer(&[ENTROPY])),
+      ("return_to_queue", |(_, element)| element.return_to_queue()),
+    ],
+  );
 }
 
 /// `virtio_rng` asks for random bytes: an element of write buffers only.

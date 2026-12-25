@@ -7,12 +7,12 @@
 
 import Virtualization
 
-extension VZVirtioConsolePortArray {
-  func vz_maximum_port_count() -> UInt32 {
-    maximumPortCount
-  }
+func vz_virtio_console_port_array_maximum_port_count(this: VZVirtioConsolePortArray) -> UInt32 {
+  this.maximumPortCount
+}
 
-  func vz_subscript(port_index: Int) throws(BridgedNil) -> VZVirtioConsolePort {
-    try bridging(self[port_index])
-  }
+func vz_virtio_console_port_array_subscript(this: VZVirtioConsolePortArray, port_index: Int) throws(BridgedNil)
+  -> VZVirtioConsolePort
+{
+  try bridging(this[port_index])
 }

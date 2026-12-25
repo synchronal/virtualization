@@ -11,6 +11,12 @@ use crate::{
 };
 
 /// [`VZCustomVirtioDevice`](https://developer.apple.com/documentation/virtualization/vzcustomvirtiodevice)
+///
+/// `Send` and `Sync`, so it can move onto its device queue. Its methods, and
+/// those of its queues, their elements, and its shared memory regions, assert
+/// that they run on the device queue and trap otherwise, including on the
+/// machine's queue. [`Self::device_queue`], [`Self::delegate`], and
+/// [`Self::set_delegate`] are exempt.
 pub struct CustomVirtioDevice {
   pub(crate) inner: ffi::VZCustomVirtioDevice,
 }

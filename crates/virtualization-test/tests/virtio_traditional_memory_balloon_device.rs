@@ -3,7 +3,8 @@ use virtualization::{
   VirtualMachineConfiguration,
 };
 use virtualization_test::{
-  Console, booting_machine, initial_ramdisk, linux_configuration, on_queue, serial_queue, start,
+  Console, assert_traps, booting_machine, initial_ramdisk, linux_configuration, on_queue, serial_queue, start,
+  taken_off_queue,
 };
 
 const MIB: u64 = 1024 * 1024;
@@ -23,6 +24,38 @@ fn with_device(name: &str, check: impl FnOnce(&VirtioTraditionalMemoryBalloonDev
     assert_eq!(devices.len(), 1);
     check(devices[0].as_ref().unwrap());
   });
+}
+
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(VirtualMachine, VirtioTraditionalMemoryBalloonDevice)>(
+    || {
+      let name = "balloon_device_traps_off_its_machines_queue";
+      let queue = serial_queue(name);
+      let machine = on_queue(&queue, || {
+        let configuration = linux_configuration(name);
+
+        configuration.set_memory_balloon_devices(&[&VirtioTraditionalMemoryBalloonDeviceConfiguration::new().unwrap()]);
+        VirtualMachine::with_queue(&configuration, &queue).unwrap()
+      });
+      let device = taken_off_queue(&queue, || {
+        machine
+          .memory_balloon_devices::<VirtioTraditionalMemoryBalloonDevice>()
+          .remove(0)
+          .unwrap()
+      });
+
+      (machine, device)
+    },
+    &[
+      ("target_virtual_machine_memory_size", |(_, device)| {
+        _ = device.target_virtual_machine_memory_size();
+      }),
+      ("set_target_virtual_machine_memory_size", |(_, device)| {
+        device.set_target_virtual_machine_memory_size(300 * MIB);
+      }),
+    ],
+  );
 }
 
 #[test]

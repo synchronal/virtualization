@@ -71,14 +71,12 @@ func vz_virtio_shared_memory_region_unmap_memory(
   }
 }
 
-extension VZVirtioSharedMemoryRegion {
-  func vz_region_id() -> UInt8 {
-    regionID
-  }
+func vz_virtio_shared_memory_region_region_id(this: VZVirtioSharedMemoryRegion) -> UInt8 {
+  this.regionID
+}
 
-  func vz_size() -> UInt64 {
-    size
-  }
+func vz_virtio_shared_memory_region_size(this: VZVirtioSharedMemoryRegion) -> UInt64 {
+  this.size
 }
 
 /// Where a region keeps its `MappedMemoryPages`.

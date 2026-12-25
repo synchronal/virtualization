@@ -7,16 +7,14 @@
 
 import Virtualization
 
-extension VZVirtioQueue {
-  func vz_next_element() throws(BridgedNil) -> VZVirtioQueueElement {
-    try bridging(nextElement())
-  }
+func vz_virtio_queue_next_element(this: VZVirtioQueue) throws(BridgedNil) -> VZVirtioQueueElement {
+  try bridging(this.nextElement())
+}
 
-  func vz_queue_index() -> UInt16 {
-    queueIndex
-  }
+func vz_virtio_queue_queue_index(this: VZVirtioQueue) -> UInt16 {
+  this.queueIndex
+}
 
-  func vz_queue_size() -> UInt16 {
-    queueSize
-  }
+func vz_virtio_queue_queue_size(this: VZVirtioQueue) -> UInt16 {
+  this.queueSize
 }

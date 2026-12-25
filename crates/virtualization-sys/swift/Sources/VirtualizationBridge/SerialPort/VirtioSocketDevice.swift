@@ -27,12 +27,14 @@ func vz_virtio_socket_device_connect(
   }
 }
 
-extension VZVirtioSocketDevice {
-  func vz_set_socket_listener(listener: VZVirtioSocketListener, port: UInt32) {
-    setSocketListener(listener, forPort: port)
-  }
+func vz_virtio_socket_device_set_socket_listener(
+  this: VZVirtioSocketDevice,
+  listener: VZVirtioSocketListener,
+  port: UInt32
+) {
+  this.setSocketListener(listener, forPort: port)
+}
 
-  func vz_remove_socket_listener(port: UInt32) {
-    removeSocketListener(forPort: port)
-  }
+func vz_virtio_socket_device_remove_socket_listener(this: VZVirtioSocketDevice, port: UInt32) {
+  this.removeSocketListener(forPort: port)
 }

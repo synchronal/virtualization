@@ -5,7 +5,9 @@ use std::time::Duration;
 use virtualization::{
   CustomVirtioDevice, MemoryPages, VirtioSharedMemoryRegion, VirtioSharedMemoryRegionConfiguration, ns_page_size,
 };
-use virtualization_test::{CustomDevice, CustomDeviceMachine, READ_HWRNG, custom_device_machine, start};
+use virtualization_test::{
+  CustomDevice, CustomDeviceMachine, READ_HWRNG, assert_traps, custom_device_machine, on_queue, start,
+};
 
 /// The size of the region a device is configured with.
 const REGION_SIZE: u64 = 0x40_0000;
@@ -39,7 +41,7 @@ fn region_machine(
       }
     } else {
       CustomDevice {
-        created: Box::new(move |_, device| created(device)),
+        created: Box::new(move |_, device| on_queue(&device.device_queue(), || created(device))),
         ..CustomDevice::default()
       }
     },
@@ -95,6 +97,35 @@ fn operated(name: &str, count: usize, operate: fn(VirtioSharedMemoryRegion, Send
 /// A page of `MemoryPages`.
 fn page() -> MemoryPages {
   MemoryPages::new(ns_page_size().unwrap()).unwrap()
+}
+
+#[test]
+fn traps_off_its_device_queue() {
+  assert_traps::<(CustomDeviceMachine, VirtioSharedMemoryRegion)>(
+    || {
+      let (sender, receiver) = mpsc::channel();
+      let (_, machine) = region_machine(
+        "shared_memory_region_traps_off_its_device_queue",
+        false,
+        move |device| {
+          sender
+            .send(device.shared_memory_regions().remove(0))
+            .unwrap();
+          String::new()
+        },
+      );
+
+      (machine, receiver.recv().unwrap())
+    },
+    &[
+      ("region_id", |(_, region)| _ = region.region_id()),
+      ("size", |(_, region)| _ = region.size()),
+      ("map_memory", |(_, region)| region.map_memory(&page(), 0, |_| {})),
+      ("unmap_memory", |(_, region)| {
+        region.unmap_memory(0, ns_page_size().unwrap() as u64, |_| {});
+      }),
+    ],
+  );
 }
 
 #[test]

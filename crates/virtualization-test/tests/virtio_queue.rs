@@ -1,4 +1,38 @@
-use virtualization_test::{CustomDevice, READ_HWRNG, custom_device_machine, fill_with_entropy, start};
+use std::sync::mpsc;
+
+use virtualization::VirtioQueue;
+use virtualization_test::{
+  CustomDevice, CustomDeviceMachine, READ_HWRNG, assert_traps, custom_device_machine, fill_with_entropy, start,
+};
+
+#[test]
+fn traps_off_its_device_queue() {
+  assert_traps::<(CustomDeviceMachine, VirtioQueue)>(
+    || {
+      let (sender, receiver) = mpsc::channel();
+      let machine = custom_device_machine(
+        "virtio_queue_traps_off_its_device_queue",
+        READ_HWRNG,
+        CustomDevice {
+          driver_ok: Box::new(move |device| {
+            sender.send(device.queue(0).unwrap()).unwrap();
+            String::new()
+          }),
+          ..CustomDevice::default()
+        },
+        |_| {},
+      );
+
+      start(&machine.queue, &machine.machine);
+      (machine, receiver.recv().unwrap())
+    },
+    &[
+      ("next_element", |(_, queue)| _ = queue.next_element()),
+      ("queue_index", |(_, queue)| _ = queue.queue_index()),
+      ("queue_size", |(_, queue)| _ = queue.queue_size()),
+    ],
+  );
+}
 
 #[test]
 fn is_the_queue_an_element_came_from() {

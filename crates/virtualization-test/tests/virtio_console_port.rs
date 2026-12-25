@@ -2,10 +2,12 @@ use std::io::Write;
 
 use virtualization::{
   ConsolePortConfiguration, FileHandleSerialPortAttachment, VirtioConsoleDevice, VirtioConsoleDeviceConfiguration,
-  VirtioConsolePort, VirtioConsolePortConfiguration, VirtualMachine, VirtualMachineConfiguration,
+  VirtioConsolePort, VirtioConsolePortArray, VirtioConsolePortConfiguration, VirtualMachine,
+  VirtualMachineConfiguration,
 };
 use virtualization_test::{
-  Console, booting_machine, console_attachment, initial_ramdisk, linux_configuration, on_queue, serial_queue, start,
+  Console, assert_traps, booting_machine, console_attachment, initial_ramdisk, linux_configuration, on_queue,
+  serial_queue, start, taken_off_queue,
 };
 
 /// Gives `configuration` a console device whose port 0 is named `named`,
@@ -45,6 +47,45 @@ fn with_port(name: &str, check: impl FnOnce(&VirtioConsolePort, &FileHandleSeria
       &attachment,
     );
   });
+}
+
+/// Without the queue assertion, concurrent `set_attachment` calls segfault.
+/// Also covers the port array that contains the port.
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(VirtualMachine, VirtioConsolePortArray, VirtioConsolePort)>(
+    || {
+      let name = "console_port_traps_off_its_machines_queue";
+      let queue = serial_queue(name);
+      let machine = on_queue(&queue, || {
+        let configuration = linux_configuration(name);
+
+        add_port(
+          &configuration,
+          &FileHandleSerialPortAttachment::new(None, None).unwrap(),
+        );
+        VirtualMachine::with_queue(&configuration, &queue).unwrap()
+      });
+      let ports = taken_off_queue(&queue, || {
+        machine.console_devices::<VirtioConsoleDevice>()[0]
+          .as_ref()
+          .unwrap()
+          .ports()
+      });
+      let port = taken_off_queue(&queue, || port(&machine));
+
+      (machine, ports, port)
+    },
+    &[
+      ("name", |(_, _, port)| _ = port.name()),
+      ("attachment", |(_, _, port)| {
+        _ = port.attachment::<FileHandleSerialPortAttachment>();
+      }),
+      ("set_attachment", |(_, _, port)| port.set_attachment(None)),
+      ("maximum_port_count", |(_, ports, _)| _ = ports.maximum_port_count()),
+      ("get", |(_, ports, _)| _ = ports.get(0)),
+    ],
+  );
 }
 
 #[test]

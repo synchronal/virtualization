@@ -5,9 +5,9 @@ use virtualization::{
   VirtioSocketConnection, VirtioSocketDevice, VirtioSocketListener, VirtioSocketListenerDelegate, VirtualMachine,
 };
 use virtualization_test::{
-  add_socket_device, booting_machine, connect, connect_once_listening, initial_ramdisk, initial_ramdisk_with_programs,
-  linux_configuration, ns_error, on_queue, serial_queue, socket_device, start, stream, vsock_connecting,
-  vsock_listening,
+  add_socket_device, assert_traps, booting_machine, connect, connect_once_listening, initial_ramdisk,
+  initial_ramdisk_with_programs, linux_configuration, ns_error, on_queue, serial_queue, socket_device, start, stream,
+  taken_off_queue, vsock_connecting, vsock_listening,
 };
 
 /// The port the guest listens on, or connects to.
@@ -29,6 +29,34 @@ fn with_device(name: &str, check: impl FnOnce(&VirtioSocketDevice) + Send) {
     assert_eq!(devices.len(), 1);
     check(devices[0].as_ref().unwrap());
   });
+}
+
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(VirtualMachine, VirtioSocketDevice)>(
+    || {
+      let name = "socket_device_traps_off_its_machines_queue";
+      let queue = serial_queue(name);
+      let machine = on_queue(&queue, || {
+        let configuration = linux_configuration(name);
+
+        add_socket_device(&configuration);
+        VirtualMachine::with_queue(&configuration, &queue).unwrap()
+      });
+      let device = taken_off_queue(&queue, || socket_device(&machine));
+
+      (machine, device)
+    },
+    &[
+      ("set_socket_listener", |(_, device)| {
+        device.set_socket_listener(&VirtioSocketListener::new().unwrap(), PORT);
+      }),
+      ("remove_socket_listener", |(_, device)| {
+        device.remove_socket_listener(PORT)
+      }),
+      ("connect", |(_, device)| device.connect(PORT, |_| {})),
+    ],
+  );
 }
 
 #[test]

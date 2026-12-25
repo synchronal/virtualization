@@ -4,7 +4,9 @@
 
 ## v0.2.0
 
-- Breaking: stop re-exporting `dispatch2`. Depend on it directly.
+### Breaking changes
+
+- Stop re-exporting `dispatch2`. Depend on it directly.
 
 ## v0.1.1
 

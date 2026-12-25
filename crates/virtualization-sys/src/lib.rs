@@ -55,6 +55,7 @@ use apple_bridge_foundation::objc::{
   NSFileHandle, ns_file_handle_file_descriptor, ns_file_handle_init_file_descriptor_close_on_dealloc,
 };
 use dispatch2::{DispatchQueue, DispatchRetained};
+use objc2::ffi::{OBJC_ASSOCIATION_RETAIN_NONATOMIC, objc_getAssociatedObject, objc_setAssociatedObject};
 
 pub use self::ffi::{
   BridgedCGSize, BridgedNil, BridgedOperatingSystemVersion, BridgedThrown, BridgedVZVirtualMachineViewAdaptor,
@@ -230,15 +231,15 @@ mod ffi {
     fn ns_description(self: &VZVirtualMachine) -> String;
     fn vz_virtual_machine_is_supported() -> bool;
     fn vz_virtual_machine_queue(this: VZVirtualMachine) -> *mut c_void;
-    fn vz_state(self: &VZVirtualMachine) -> VZVirtualMachineState;
+    fn vz_virtual_machine_state(this: VZVirtualMachine) -> VZVirtualMachineState;
     fn vz_virtual_machine_delegate(this: VZVirtualMachine) -> usize;
     fn vz_virtual_machine_set_delegate(this: VZVirtualMachine, delegate: VZVirtualMachineDelegateBridge);
-    fn bridge_set_delegate_nil(self: &VZVirtualMachine);
-    fn vz_can_start(self: &VZVirtualMachine) -> bool;
-    fn vz_can_stop(self: &VZVirtualMachine) -> bool;
-    fn vz_can_pause(self: &VZVirtualMachine) -> bool;
-    fn vz_can_resume(self: &VZVirtualMachine) -> bool;
-    fn vz_can_request_stop(self: &VZVirtualMachine) -> bool;
+    fn vz_virtual_machine_bridge_set_delegate_nil(this: VZVirtualMachine);
+    fn vz_virtual_machine_can_start(this: VZVirtualMachine) -> bool;
+    fn vz_virtual_machine_can_stop(this: VZVirtualMachine) -> bool;
+    fn vz_virtual_machine_can_pause(this: VZVirtualMachine) -> bool;
+    fn vz_virtual_machine_can_resume(this: VZVirtualMachine) -> bool;
+    fn vz_virtual_machine_can_request_stop(this: VZVirtualMachine) -> bool;
     fn vz_virtual_machine_console_devices(this: VZVirtualMachine) -> *mut c_void;
     fn vz_virtual_machine_directory_sharing_devices(this: VZVirtualMachine) -> *mut c_void;
     fn vz_virtual_machine_graphics_devices(this: VZVirtualMachine) -> *mut c_void;
@@ -255,7 +256,7 @@ mod ffi {
     fn vz_virtual_machine_stop(this: VZVirtualMachine, completion_handler: Box<dyn FnOnce(usize)>);
     fn vz_virtual_machine_pause(this: VZVirtualMachine, completion_handler: Box<dyn FnOnce(usize)>);
     fn vz_virtual_machine_resume(this: VZVirtualMachine, completion_handler: Box<dyn FnOnce(usize)>);
-    fn vz_request_stop(self: &VZVirtualMachine) -> Result<(), BridgedThrown>;
+    fn vz_virtual_machine_request_stop(this: VZVirtualMachine) -> Result<(), BridgedThrown>;
     fn vz_virtual_machine_restore_machine_state_from(
       this: VZVirtualMachine,
       url: *const c_void,
@@ -389,7 +390,7 @@ mod ffi {
     fn bridge_borrowed(self: &VZVirtualMachineView) -> *const c_void;
     fn ns_description(self: &VZVirtualMachineView) -> String;
     fn vz_virtual_machine(self: &VZVirtualMachineView) -> Result<VZVirtualMachine, BridgedNil>;
-    fn vz_set_virtual_machine(self: &VZVirtualMachineView, virtual_machine: VZVirtualMachine);
+    fn vz_virtual_machine_view_set_virtual_machine(this: VZVirtualMachineView, virtual_machine: VZVirtualMachine);
     fn bridge_set_virtual_machine_nil(self: &VZVirtualMachineView);
     fn vz_captures_system_keys(self: &VZVirtualMachineView) -> bool;
     fn vz_set_captures_system_keys(self: &VZVirtualMachineView, captures_system_keys: bool);
@@ -575,15 +576,17 @@ mod ffi {
     fn vz_custom_virtio_device_set_delegate(this: VZCustomVirtioDevice, delegate: VZCustomVirtioDeviceDelegateBridge);
     fn bridge_set_delegate_nil(self: &VZCustomVirtioDevice);
     fn vz_custom_virtio_device_device_queue(this: VZCustomVirtioDevice) -> *mut c_void;
-    fn vz_negotiated_features(self: &VZCustomVirtioDevice) -> Result<VZNegotiatedVirtioFeatureSet, BridgedNil>;
+    fn vz_custom_virtio_device_negotiated_features(
+      this: VZCustomVirtioDevice,
+    ) -> Result<VZNegotiatedVirtioFeatureSet, BridgedNil>;
     fn vz_custom_virtio_device_shared_memory_regions(this: VZCustomVirtioDevice) -> *mut c_void;
-    fn vz_guest_memory_mapping(
-      self: &VZCustomVirtioDevice,
+    fn vz_custom_virtio_device_guest_memory_mapping(
+      this: VZCustomVirtioDevice,
       physical_address: u64,
       length: isize,
     ) -> Result<VZGuestMemoryMapping, BridgedNil>;
-    fn vz_queue(self: &VZCustomVirtioDevice, index: u16) -> Result<VZVirtioQueue, BridgedNil>;
-    fn vz_request_reset(self: &VZCustomVirtioDevice);
+    fn vz_custom_virtio_device_queue(this: VZCustomVirtioDevice, index: u16) -> Result<VZVirtioQueue, BridgedNil>;
+    fn vz_custom_virtio_device_request_reset(this: VZCustomVirtioDevice);
     fn vz_custom_virtio_device_update(
       this: VZCustomVirtioDevice,
       new_configuration: VZVirtioDeviceSpecificConfiguration,
@@ -738,10 +741,11 @@ mod ffi {
     type VZVirtioQueue;
 
     fn bridge_retained(self: &VZVirtioQueue) -> VZVirtioQueue;
+    fn bridge_borrowed(self: &VZVirtioQueue) -> *const c_void;
     fn ns_description(self: &VZVirtioQueue) -> String;
-    fn vz_next_element(self: &VZVirtioQueue) -> Result<VZVirtioQueueElement, BridgedNil>;
-    fn vz_queue_index(self: &VZVirtioQueue) -> u16;
-    fn vz_queue_size(self: &VZVirtioQueue) -> u16;
+    fn vz_virtio_queue_next_element(this: VZVirtioQueue) -> Result<VZVirtioQueueElement, BridgedNil>;
+    fn vz_virtio_queue_queue_index(this: VZVirtioQueue) -> u16;
+    fn vz_virtio_queue_queue_size(this: VZVirtioQueue) -> u16;
   }
 
   // CustomVirtioDevices/VirtioQueueElement.swift
@@ -750,12 +754,13 @@ mod ffi {
     type VZVirtioQueueElement;
 
     fn bridge_retained(self: &VZVirtioQueueElement) -> VZVirtioQueueElement;
+    fn bridge_borrowed(self: &VZVirtioQueueElement) -> *const c_void;
     fn ns_description(self: &VZVirtioQueueElement) -> String;
-    fn vz_read_buffers_byte_count(self: &VZVirtioQueueElement) -> isize;
-    fn vz_read_buffers_available_byte_count(self: &VZVirtioQueueElement) -> isize;
-    fn vz_write_buffers_byte_count(self: &VZVirtioQueueElement) -> isize;
-    fn vz_write_buffers_available_byte_count(self: &VZVirtioQueueElement) -> isize;
-    fn vz_written_byte_count(self: &VZVirtioQueueElement) -> isize;
+    fn vz_virtio_queue_element_read_buffers_byte_count(this: VZVirtioQueueElement) -> isize;
+    fn vz_virtio_queue_element_read_buffers_available_byte_count(this: VZVirtioQueueElement) -> isize;
+    fn vz_virtio_queue_element_write_buffers_byte_count(this: VZVirtioQueueElement) -> isize;
+    fn vz_virtio_queue_element_write_buffers_available_byte_count(this: VZVirtioQueueElement) -> isize;
+    fn vz_virtio_queue_element_written_byte_count(this: VZVirtioQueueElement) -> isize;
     fn vz_virtio_queue_element_read_buffers(this: VZVirtioQueueElement) -> *mut c_void;
     fn vz_virtio_queue_element_peek_into_read_buffers(
       this: VZVirtioQueueElement,
@@ -776,7 +781,7 @@ mod ffi {
       buffer: *const c_void,
       exact_length: isize,
     ) -> Result<(), BridgedThrown>;
-    fn vz_return_to_queue(self: &VZVirtioQueueElement);
+    fn vz_virtio_queue_element_return_to_queue(this: VZVirtioQueueElement);
   }
 
   // CustomVirtioDevices/VirtioSharedMemoryRegion.swift
@@ -786,9 +791,10 @@ mod ffi {
 
     fn vz_virtio_shared_memory_region_bridge_from(object: *const c_void) -> VZVirtioSharedMemoryRegion;
     fn bridge_retained(self: &VZVirtioSharedMemoryRegion) -> VZVirtioSharedMemoryRegion;
+    fn bridge_borrowed(self: &VZVirtioSharedMemoryRegion) -> *const c_void;
     fn ns_description(self: &VZVirtioSharedMemoryRegion) -> String;
-    fn vz_region_id(self: &VZVirtioSharedMemoryRegion) -> u8;
-    fn vz_size(self: &VZVirtioSharedMemoryRegion) -> u64;
+    fn vz_virtio_shared_memory_region_region_id(this: VZVirtioSharedMemoryRegion) -> u8;
+    fn vz_virtio_shared_memory_region_size(this: VZVirtioSharedMemoryRegion) -> u64;
     fn vz_virtio_shared_memory_region_map_memory(
       this: VZVirtioSharedMemoryRegion,
       memory: *mut c_void,
@@ -888,7 +894,7 @@ mod ffi {
     fn bridge_borrowed(self: &VZVirtioFileSystemDevice) -> *const c_void;
     fn vz_virtio_file_system_device_bridge_cast(object: *const c_void) -> Result<VZVirtioFileSystemDevice, BridgedNil>;
     fn ns_description(self: &VZVirtioFileSystemDevice) -> String;
-    fn vz_tag(self: &VZVirtioFileSystemDevice) -> String;
+    fn vz_virtio_file_system_device_tag(this: VZVirtioFileSystemDevice) -> String;
     fn vz_virtio_file_system_device_share(this: VZVirtioFileSystemDevice) -> usize;
     fn vz_virtio_file_system_device_set_share(this: VZVirtioFileSystemDevice, share: usize);
   }
@@ -1010,7 +1016,7 @@ mod ffi {
     fn bridge_borrowed(self: &VZMacGraphicsDisplay) -> *const c_void;
     fn vz_mac_graphics_display_bridge_cast(object: *const c_void) -> Result<VZMacGraphicsDisplay, BridgedNil>;
     fn ns_description(self: &VZMacGraphicsDisplay) -> String;
-    fn vz_pixels_per_inch(self: &VZMacGraphicsDisplay) -> isize;
+    fn vz_mac_graphics_display_pixels_per_inch(this: VZMacGraphicsDisplay) -> isize;
   }
 
   // Graphics/MacGraphicsDisplayConfiguration.swift
@@ -1494,6 +1500,7 @@ mod ffi {
 
     fn vz_network_device_bridge_from(object: *const c_void) -> VZNetworkDevice;
     fn bridge_retained(self: &VZNetworkDevice) -> VZNetworkDevice;
+    fn bridge_borrowed(self: &VZNetworkDevice) -> *const c_void;
     fn ns_description(self: &VZNetworkDevice) -> String;
     fn vz_network_device_attachment(this: VZNetworkDevice) -> usize;
     fn vz_network_device_set_attachment(this: VZNetworkDevice, attachment: usize);
@@ -1633,9 +1640,11 @@ mod ffi {
       object: *const c_void,
     ) -> Result<VZVirtioTraditionalMemoryBalloonDevice, BridgedNil>;
     fn ns_description(self: &VZVirtioTraditionalMemoryBalloonDevice) -> String;
-    fn vz_target_virtual_machine_memory_size(self: &VZVirtioTraditionalMemoryBalloonDevice) -> u64;
-    fn vz_set_target_virtual_machine_memory_size(
-      self: &VZVirtioTraditionalMemoryBalloonDevice,
+    fn vz_virtio_traditional_memory_balloon_device_target_virtual_machine_memory_size(
+      this: VZVirtioTraditionalMemoryBalloonDevice,
+    ) -> u64;
+    fn vz_virtio_traditional_memory_balloon_device_set_target_virtual_machine_memory_size(
+      this: VZVirtioTraditionalMemoryBalloonDevice,
       target_virtual_machine_memory_size: u64,
     );
   }
@@ -1765,8 +1774,8 @@ mod ffi {
       this: VZVirtioConsoleDevice,
       delegate: VZVirtioConsoleDeviceDelegateBridge,
     );
-    fn bridge_set_delegate_nil(self: &VZVirtioConsoleDevice);
-    fn vz_ports(self: &VZVirtioConsoleDevice) -> VZVirtioConsolePortArray;
+    fn vz_virtio_console_device_bridge_set_delegate_nil(this: VZVirtioConsoleDevice);
+    fn vz_virtio_console_device_ports(this: VZVirtioConsoleDevice) -> VZVirtioConsolePortArray;
   }
 
   extern "Rust" {
@@ -1822,8 +1831,9 @@ mod ffi {
     type VZVirtioConsolePort;
 
     fn bridge_retained(self: &VZVirtioConsolePort) -> VZVirtioConsolePort;
+    fn bridge_borrowed(self: &VZVirtioConsolePort) -> *const c_void;
     fn ns_description(self: &VZVirtioConsolePort) -> String;
-    fn vz_name(self: &VZVirtioConsolePort) -> Option<String>;
+    fn vz_virtio_console_port_name(this: VZVirtioConsolePort) -> Option<String>;
     fn vz_virtio_console_port_attachment(this: VZVirtioConsolePort) -> usize;
     fn vz_virtio_console_port_set_attachment(this: VZVirtioConsolePort, attachment: usize);
   }
@@ -1834,9 +1844,13 @@ mod ffi {
     type VZVirtioConsolePortArray;
 
     fn bridge_retained(self: &VZVirtioConsolePortArray) -> VZVirtioConsolePortArray;
+    fn bridge_borrowed(self: &VZVirtioConsolePortArray) -> *const c_void;
     fn ns_description(self: &VZVirtioConsolePortArray) -> String;
-    fn vz_maximum_port_count(self: &VZVirtioConsolePortArray) -> u32;
-    fn vz_subscript(self: &VZVirtioConsolePortArray, port_index: isize) -> Result<VZVirtioConsolePort, BridgedNil>;
+    fn vz_virtio_console_port_array_maximum_port_count(this: VZVirtioConsolePortArray) -> u32;
+    fn vz_virtio_console_port_array_subscript(
+      this: VZVirtioConsolePortArray,
+      port_index: isize,
+    ) -> Result<VZVirtioConsolePort, BridgedNil>;
   }
 
   // SerialPort/VirtioConsolePortConfiguration.swift
@@ -1901,8 +1915,12 @@ mod ffi {
     fn bridge_borrowed(self: &VZVirtioSocketDevice) -> *const c_void;
     fn vz_virtio_socket_device_bridge_cast(object: *const c_void) -> Result<VZVirtioSocketDevice, BridgedNil>;
     fn ns_description(self: &VZVirtioSocketDevice) -> String;
-    fn vz_set_socket_listener(self: &VZVirtioSocketDevice, listener: VZVirtioSocketListener, port: u32);
-    fn vz_remove_socket_listener(self: &VZVirtioSocketDevice, port: u32);
+    fn vz_virtio_socket_device_set_socket_listener(
+      this: VZVirtioSocketDevice,
+      listener: VZVirtioSocketListener,
+      port: u32,
+    );
+    fn vz_virtio_socket_device_remove_socket_listener(this: VZVirtioSocketDevice, port: u32);
     fn vz_virtio_socket_device_connect(
       this: VZVirtioSocketDevice,
       port: u32,
@@ -2379,6 +2397,75 @@ impl BridgedMemoryPages {
   }
 }
 
+// Dispatch's queues, through dispatch2 and the Objective-C runtime: no Swift.
+//
+// Virtualization requires calls on a machine and its devices to run on the
+// machine's queue, and calls on a custom Virtio device to run on the device's
+// queue, but checks this in only some of them. The others could cause data
+// races from safe Rust, so each wrapper here asserts the queue first and traps
+// on failure, as Virtualization's own checks do.
+
+/// The associated object key for an object's queue. Only its address is used.
+static QUEUE_KEY: u8 = 0;
+
+/// The queue [`bridge_keep_queue`] associated with `object`.
+fn bridge_queue(object: &NSObject) -> Option<&DispatchQueue> {
+  // SAFETY: only `bridge_keep_queue` sets the key's object: a queue, once, so
+  // `object` retains it as long as it lives.
+  unsafe {
+    objc_getAssociatedObject(ptr::from_ref(object).cast(), (&raw const QUEUE_KEY).cast())
+      .cast::<DispatchQueue>()
+      .as_ref()
+  }
+}
+
+/// Associates `object` with the queue its methods must run on, for
+/// [`bridge_assert_queue`]. Only the first call for an object has an effect,
+/// since objects never move between machines. Must be called on `queue`.
+fn bridge_keep_queue(object: &NSObject, queue: &DispatchQueue) {
+  if bridge_queue(object).is_none() {
+    // SAFETY: both are live Objective-C objects, as a dispatch queue is on
+    // macOS. The runtime retains the queue.
+    unsafe {
+      objc_setAssociatedObject(
+        ptr::from_ref(object).cast_mut().cast(),
+        (&raw const QUEUE_KEY).cast(),
+        ptr::from_ref(queue).cast_mut().cast(),
+        OBJC_ASSOCIATION_RETAIN_NONATOMIC,
+      );
+    }
+  }
+}
+
+/// Asserts that the caller is running on `object`'s queue, and returns the
+/// queue. Traps otherwise. Virtualization requires a serial queue, so on a
+/// concurrent queue only barrier blocks pass.
+///
+/// # Panics
+///
+/// If `object` has no associated queue.
+fn bridge_assert_queue(object: &NSObject) -> &DispatchQueue {
+  let queue = bridge_queue(object).expect("an object is handed out with its queue");
+
+  queue.assert_barrier();
+  queue
+}
+
+/// [`bridge_objects`], with each object associated with `queue`.
+///
+/// # Safety
+///
+/// As for [`bridge_objects`].
+unsafe fn bridge_objects_keeping_queue(pointer: *mut c_void, queue: &DispatchQueue) -> Vec<Retained<NSObject>> {
+  // SAFETY: the caller's.
+  let objects = unsafe { bridge_objects(pointer) };
+
+  for object in &objects {
+    bridge_keep_queue(object, queue);
+  }
+  objects
+}
+
 // VirtualMachine.swift
 
 pub fn vz_virtual_machine_init(configuration: &VZVirtualMachineConfiguration) -> VZVirtualMachine {
@@ -2392,12 +2479,13 @@ pub fn vz_virtual_machine_init_queue(
   ffi::vz_virtual_machine_init_queue(configuration.bridge_retained(), ptr::from_ref(queue).cast())
 }
 
-// SAFETY: Virtualization takes every call on a machine on its queue, and
-// dispatch runs that queue on any thread, so a machine must move between them.
-// Calling it off that queue is the caller's to avoid, as in Swift.
+// SAFETY: dispatch can run a queue's blocks on any thread, so a machine must be
+// able to move between threads. Every method asserts that it runs on the
+// machine's queue, except `queue`, which Apple documents as readable from any
+// thread, and the `bridge_retained` and `ns_description` every object has.
 unsafe impl Send for VZVirtualMachine {}
 
-// SAFETY: as for `Send`: the machine's queue, not Rust, serializes its calls.
+// SAFETY: as for `Send`: the queue assertion admits only one caller at a time.
 unsafe impl Sync for VZVirtualMachine {}
 
 /// A completion handler as Swift calls it: with what failed by address, `0`
@@ -2420,8 +2508,47 @@ impl VZVirtualMachine {
     unsafe { DispatchRetained::from_raw(queue) }
   }
 
+  /// [`bridge_assert_queue`] for the machine's own `queue`.
+  fn bridge_assert_queue(&self) -> DispatchRetained<DispatchQueue> {
+    let queue = self.vz_queue();
+
+    queue.assert_barrier();
+    queue
+  }
+
+  pub fn vz_state(&self) -> VZVirtualMachineState {
+    self.bridge_assert_queue();
+    ffi::vz_virtual_machine_state(self.bridge_retained())
+  }
+
+  pub fn vz_can_start(&self) -> bool {
+    self.bridge_assert_queue();
+    ffi::vz_virtual_machine_can_start(self.bridge_retained())
+  }
+
+  pub fn vz_can_stop(&self) -> bool {
+    self.bridge_assert_queue();
+    ffi::vz_virtual_machine_can_stop(self.bridge_retained())
+  }
+
+  pub fn vz_can_pause(&self) -> bool {
+    self.bridge_assert_queue();
+    ffi::vz_virtual_machine_can_pause(self.bridge_retained())
+  }
+
+  pub fn vz_can_resume(&self) -> bool {
+    self.bridge_assert_queue();
+    ffi::vz_virtual_machine_can_resume(self.bridge_retained())
+  }
+
+  pub fn vz_can_request_stop(&self) -> bool {
+    self.bridge_assert_queue();
+    ffi::vz_virtual_machine_can_request_stop(self.bridge_retained())
+  }
+
   /// The delegate set with [`Self::vz_set_delegate`].
   pub fn vz_delegate(&self) -> Option<Arc<dyn VZVirtualMachineDelegate>> {
+    self.bridge_assert_queue();
     let address = ffi::vz_virtual_machine_delegate(self.bridge_retained());
 
     // SAFETY: `VZVirtualMachineDelegateBridge::bridge_retained`'s address,
@@ -2430,45 +2557,62 @@ impl VZVirtualMachine {
   }
 
   pub fn vz_set_delegate(&self, delegate: Option<Arc<dyn VZVirtualMachineDelegate>>) {
+    self.bridge_assert_queue();
     match delegate {
       Some(delegate) => {
         ffi::vz_virtual_machine_set_delegate(self.bridge_retained(), VZVirtualMachineDelegateBridge { delegate });
       }
-      None => self.bridge_set_delegate_nil(),
+      None => ffi::vz_virtual_machine_bridge_set_delegate_nil(self.bridge_retained()),
     }
   }
 
   /// Each element is any `VZConsoleDevice`.
   pub fn vz_console_devices(&self) -> Vec<Retained<NSObject>> {
+    let queue = self.bridge_assert_queue();
+
     // SAFETY: `consoleDevices`, a retained `NSArray`.
-    unsafe { bridge_objects(ffi::vz_virtual_machine_console_devices(self.bridge_retained())) }
+    unsafe { bridge_objects_keeping_queue(ffi::vz_virtual_machine_console_devices(self.bridge_retained()), &queue) }
   }
 
   /// Each element is any `VZDirectorySharingDevice`.
   pub fn vz_directory_sharing_devices(&self) -> Vec<Retained<NSObject>> {
+    let queue = self.bridge_assert_queue();
+
     // SAFETY: `directorySharingDevices`, a retained `NSArray`.
     unsafe {
-      bridge_objects(ffi::vz_virtual_machine_directory_sharing_devices(
-        self.bridge_retained(),
-      ))
+      bridge_objects_keeping_queue(
+        ffi::vz_virtual_machine_directory_sharing_devices(self.bridge_retained()),
+        &queue,
+      )
     }
   }
 
   /// Each element is any `VZGraphicsDevice`.
   pub fn vz_graphics_devices(&self) -> Vec<Retained<NSObject>> {
+    let queue = self.bridge_assert_queue();
+
     // SAFETY: `graphicsDevices`, a retained `NSArray`.
-    unsafe { bridge_objects(ffi::vz_virtual_machine_graphics_devices(self.bridge_retained())) }
+    unsafe { bridge_objects_keeping_queue(ffi::vz_virtual_machine_graphics_devices(self.bridge_retained()), &queue) }
   }
 
   /// Each element is any `VZMemoryBalloonDevice`.
   pub fn vz_memory_balloon_devices(&self) -> Vec<Retained<NSObject>> {
+    let queue = self.bridge_assert_queue();
+
     // SAFETY: `memoryBalloonDevices`, a retained `NSArray`.
-    unsafe { bridge_objects(ffi::vz_virtual_machine_memory_balloon_devices(self.bridge_retained())) }
+    unsafe {
+      bridge_objects_keeping_queue(
+        ffi::vz_virtual_machine_memory_balloon_devices(self.bridge_retained()),
+        &queue,
+      )
+    }
   }
 
   pub fn vz_network_devices(&self) -> Vec<VZNetworkDevice> {
+    let queue = self.bridge_assert_queue();
+
     // SAFETY: `networkDevices`, a retained `NSArray`.
-    unsafe { bridge_objects(ffi::vz_virtual_machine_network_devices(self.bridge_retained())) }
+    unsafe { bridge_objects_keeping_queue(ffi::vz_virtual_machine_network_devices(self.bridge_retained()), &queue) }
       .iter()
       .map(|device| ffi::vz_network_device_bridge_from(borrowed(&**device)))
       .collect()
@@ -2476,17 +2620,22 @@ impl VZVirtualMachine {
 
   /// Each element is any `VZSocketDevice`.
   pub fn vz_socket_devices(&self) -> Vec<Retained<NSObject>> {
+    let queue = self.bridge_assert_queue();
+
     // SAFETY: `socketDevices`, a retained `NSArray`.
-    unsafe { bridge_objects(ffi::vz_virtual_machine_socket_devices(self.bridge_retained())) }
+    unsafe { bridge_objects_keeping_queue(ffi::vz_virtual_machine_socket_devices(self.bridge_retained()), &queue) }
   }
 
   /// Each element is any `VZUSBController`.
   pub fn vz_usb_controllers(&self) -> Vec<Retained<NSObject>> {
+    let queue = self.bridge_assert_queue();
+
     // SAFETY: `usbControllers`, a retained `NSArray`.
-    unsafe { bridge_objects(ffi::vz_virtual_machine_usb_controllers(self.bridge_retained())) }
+    unsafe { bridge_objects_keeping_queue(ffi::vz_virtual_machine_usb_controllers(self.bridge_retained()), &queue) }
   }
 
   pub fn vz_start(&self, completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static) {
+    self.bridge_assert_queue();
     ffi::vz_virtual_machine_start(self.bridge_retained(), bridge_completion_handler(completion_handler));
   }
 
@@ -2496,6 +2645,7 @@ impl VZVirtualMachine {
     options: &NSObject,
     completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static,
   ) {
+    self.bridge_assert_queue();
     ffi::vz_virtual_machine_start_options(
       self.bridge_retained(),
       borrowed(options),
@@ -2504,15 +2654,23 @@ impl VZVirtualMachine {
   }
 
   pub fn vz_stop(&self, completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static) {
+    self.bridge_assert_queue();
     ffi::vz_virtual_machine_stop(self.bridge_retained(), bridge_completion_handler(completion_handler));
   }
 
   pub fn vz_pause(&self, completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static) {
+    self.bridge_assert_queue();
     ffi::vz_virtual_machine_pause(self.bridge_retained(), bridge_completion_handler(completion_handler));
   }
 
   pub fn vz_resume(&self, completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static) {
+    self.bridge_assert_queue();
     ffi::vz_virtual_machine_resume(self.bridge_retained(), bridge_completion_handler(completion_handler));
+  }
+
+  pub fn vz_request_stop(&self) -> Result<(), BridgedThrown> {
+    self.bridge_assert_queue();
+    ffi::vz_virtual_machine_request_stop(self.bridge_retained())
   }
 
   pub fn vz_restore_machine_state_from(
@@ -2520,6 +2678,7 @@ impl VZVirtualMachine {
     url: &NSURL,
     completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static,
   ) {
+    self.bridge_assert_queue();
     ffi::vz_virtual_machine_restore_machine_state_from(
       self.bridge_retained(),
       borrowed(url),
@@ -2532,6 +2691,7 @@ impl VZVirtualMachine {
     url: &NSURL,
     completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static,
   ) {
+    self.bridge_assert_queue();
     ffi::vz_virtual_machine_save_machine_state_to(
       self.bridge_retained(),
       borrowed(url),
@@ -2590,6 +2750,7 @@ impl VZVirtualMachineDelegateBridge {
     // SAFETY: `error`, a retained `NSError`.
     let error = unsafe { retained(error) };
 
+    bridge_keep_queue(network_device.bridge_object(), &virtual_machine.vz_queue());
     self
       .delegate
       .virtual_machine_network_device_attachment_was_disconnected_with_error(virtual_machine, network_device, error);
@@ -2881,9 +3042,21 @@ pub fn vz_virtual_machine_view_init(_mtm: MainThreadMarker) -> VZVirtualMachineV
   ffi::vz_virtual_machine_view_init()
 }
 
+impl VZVirtualMachineView {
+  /// Asserts that it runs on the machine's queue. A view is confined to the
+  /// main thread, so a machine on any other queue needs an adaptor.
+  pub fn vz_set_virtual_machine(&self, virtual_machine: &VZVirtualMachine) {
+    virtual_machine.bridge_assert_queue();
+    ffi::vz_virtual_machine_view_set_virtual_machine(self.bridge_retained(), virtual_machine.bridge_retained());
+  }
+}
+
+/// Asserts that it runs on the machine's queue. The adaptor can then be moved to
+/// the main thread and assigned to a view.
 pub fn vz_virtual_machine_view_adaptor_init_virtual_machine(
   virtual_machine: &VZVirtualMachine,
 ) -> BridgedVZVirtualMachineViewAdaptor {
+  virtual_machine.bridge_assert_queue();
   ffi::vz_virtual_machine_view_adaptor_init_virtual_machine(virtual_machine.bridge_retained())
 }
 
@@ -3139,15 +3312,25 @@ impl VZGenericMachineIdentifier {
 
 // CustomVirtioDevices/CustomVirtioDevice.swift
 
-// SAFETY: as for `VZVirtualMachine`: Virtualization takes every call on a
-// device on its queue, which dispatch runs on any thread. Calling it off that
-// queue is the caller's to avoid, as in Swift.
+// SAFETY: as for `VZVirtualMachine`: every method asserts that it runs on the
+// device's queue, except `deviceQueue`, which never changes, and `delegate`,
+// which is set on the machine's queue when the device is created. `delegate` is
+// weak and atomic, so the Objective-C runtime makes it safe to access from any
+// thread.
 unsafe impl Send for VZCustomVirtioDevice {}
 
 // SAFETY: as for `Send`.
 unsafe impl Sync for VZCustomVirtioDevice {}
 
 impl VZCustomVirtioDevice {
+  /// [`bridge_assert_queue`] for the device's own `deviceQueue`.
+  fn bridge_assert_queue(&self) -> DispatchRetained<DispatchQueue> {
+    let queue = self.vz_device_queue();
+
+    queue.assert_barrier();
+    queue
+  }
+
   /// The delegate set with [`Self::vz_set_delegate`].
   pub fn vz_delegate(&self) -> Option<Arc<dyn VZCustomVirtioDeviceDelegate>> {
     let address = ffi::vz_custom_virtio_device_delegate(self.bridge_retained());
@@ -3177,16 +3360,46 @@ impl VZCustomVirtioDevice {
     unsafe { DispatchRetained::from_raw(queue) }
   }
 
+  pub fn vz_negotiated_features(&self) -> Result<VZNegotiatedVirtioFeatureSet, BridgedNil> {
+    self.bridge_assert_queue();
+    ffi::vz_custom_virtio_device_negotiated_features(self.bridge_retained())
+  }
+
   pub fn vz_shared_memory_regions(&self) -> Vec<VZVirtioSharedMemoryRegion> {
+    let queue = self.bridge_assert_queue();
+
     // SAFETY: `sharedMemoryRegions`, a retained `NSArray`.
     unsafe {
-      bridge_objects(ffi::vz_custom_virtio_device_shared_memory_regions(
-        self.bridge_retained(),
-      ))
+      bridge_objects_keeping_queue(
+        ffi::vz_custom_virtio_device_shared_memory_regions(self.bridge_retained()),
+        &queue,
+      )
     }
     .iter()
     .map(|region| ffi::vz_virtio_shared_memory_region_bridge_from(borrowed(&**region)))
     .collect()
+  }
+
+  pub fn vz_guest_memory_mapping(
+    &self,
+    physical_address: u64,
+    length: isize,
+  ) -> Result<VZGuestMemoryMapping, BridgedNil> {
+    self.bridge_assert_queue();
+    ffi::vz_custom_virtio_device_guest_memory_mapping(self.bridge_retained(), physical_address, length)
+  }
+
+  pub fn vz_queue(&self, index: u16) -> Result<VZVirtioQueue, BridgedNil> {
+    let device_queue = self.bridge_assert_queue();
+    let queue = ffi::vz_custom_virtio_device_queue(self.bridge_retained(), index)?;
+
+    bridge_keep_queue(queue.bridge_object(), &device_queue);
+    Ok(queue)
+  }
+
+  pub fn vz_request_reset(&self) {
+    self.bridge_assert_queue();
+    ffi::vz_custom_virtio_device_request_reset(self.bridge_retained());
   }
 
   /// `completion_handler` is called on the device's queue.
@@ -3195,6 +3408,7 @@ impl VZCustomVirtioDevice {
     new_configuration: &VZVirtioDeviceSpecificConfiguration,
     completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static,
   ) {
+    self.bridge_assert_queue();
     ffi::vz_custom_virtio_device_update(
       self.bridge_retained(),
       new_configuration.bridge_retained(),
@@ -3239,6 +3453,7 @@ impl VZCustomVirtioDeviceDelegateBridge {
   }
 
   fn custom_virtio_device_did_receive_notification_for(&self, device: VZCustomVirtioDevice, queue: VZVirtioQueue) {
+    bridge_keep_queue(queue.bridge_object(), &device.vz_device_queue());
     self
       .delegate
       .custom_virtio_device_did_receive_notification_for(device, queue);
@@ -3440,25 +3655,82 @@ impl VZVirtioDeviceSpecificConfiguration {
 
 // CustomVirtioDevices/VirtioQueue.swift
 
-// SAFETY: as for `VZCustomVirtioDevice`, whose queue takes every call on its
-// queues.
+// SAFETY: as for `VZCustomVirtioDevice`: every method asserts that it runs on
+// the device's queue.
 unsafe impl Send for VZVirtioQueue {}
 
 // SAFETY: as for `Send`.
 unsafe impl Sync for VZVirtioQueue {}
 
+impl VZVirtioQueue {
+  fn bridge_object(&self) -> &NSObject {
+    // SAFETY: this one's own object.
+    unsafe { bridge_object(self, self.bridge_borrowed()) }
+  }
+
+  pub fn vz_next_element(&self) -> Result<VZVirtioQueueElement, BridgedNil> {
+    let queue = bridge_assert_queue(self.bridge_object());
+    let element = ffi::vz_virtio_queue_next_element(self.bridge_retained())?;
+
+    bridge_keep_queue(element.bridge_object(), queue);
+    Ok(element)
+  }
+
+  pub fn vz_queue_index(&self) -> u16 {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_queue_queue_index(self.bridge_retained())
+  }
+
+  pub fn vz_queue_size(&self) -> u16 {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_queue_queue_size(self.bridge_retained())
+  }
+}
+
 // CustomVirtioDevices/VirtioQueueElement.swift
 
-// SAFETY: as for `VZCustomVirtioDevice`, whose queue takes every call on its
-// queues' elements.
+// SAFETY: as for `VZVirtioQueue`: every method asserts that it runs on the
+// device's queue.
 unsafe impl Send for VZVirtioQueueElement {}
 
 // SAFETY: as for `Send`.
 unsafe impl Sync for VZVirtioQueueElement {}
 
 impl VZVirtioQueueElement {
+  fn bridge_object(&self) -> &NSObject {
+    // SAFETY: this one's own object.
+    unsafe { bridge_object(self, self.bridge_borrowed()) }
+  }
+
+  pub fn vz_read_buffers_byte_count(&self) -> isize {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_queue_element_read_buffers_byte_count(self.bridge_retained())
+  }
+
+  pub fn vz_read_buffers_available_byte_count(&self) -> isize {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_queue_element_read_buffers_available_byte_count(self.bridge_retained())
+  }
+
+  pub fn vz_write_buffers_byte_count(&self) -> isize {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_queue_element_write_buffers_byte_count(self.bridge_retained())
+  }
+
+  pub fn vz_write_buffers_available_byte_count(&self) -> isize {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_queue_element_write_buffers_available_byte_count(self.bridge_retained())
+  }
+
+  pub fn vz_written_byte_count(&self) -> isize {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_queue_element_written_byte_count(self.bridge_retained())
+  }
+
   /// Each `Data` is its bytes, copied.
   pub fn vz_read_buffers(&self) -> Vec<Vec<u8>> {
+    bridge_assert_queue(self.bridge_object());
+
     // SAFETY: `readBuffers()`, a retained `NSArray` of `NSData`.
     let buffers =
       unsafe { retained::<NSArray<NSData>>(ffi::vz_virtio_queue_element_read_buffers(self.bridge_retained())) };
@@ -3471,6 +3743,7 @@ impl VZVirtioQueueElement {
 
   /// `Data` is its bytes.
   pub fn vz_peek_into_read_buffers(&self, exact_length: isize) -> Result<Vec<u8>, BridgedThrown> {
+    bridge_assert_queue(self.bridge_object());
     let address = ffi::vz_virtio_queue_element_peek_into_read_buffers(self.bridge_retained(), exact_length)?;
 
     // SAFETY: `bridging(retainedAddress:)`, a retained `NSData`.
@@ -3481,6 +3754,7 @@ impl VZVirtioQueueElement {
 
   /// `Data` is its bytes.
   pub fn vz_read_bytes(&self, exact_length: isize) -> Result<Vec<u8>, BridgedThrown> {
+    bridge_assert_queue(self.bridge_object());
     let address = ffi::vz_virtio_queue_element_read_bytes(self.bridge_retained(), exact_length)?;
 
     // SAFETY: `bridging(retainedAddress:)`, a retained `NSData`.
@@ -3491,6 +3765,7 @@ impl VZVirtioQueueElement {
 
   /// `buffer` is the buffer, and its length the exact length.
   pub fn vz_read_bytes_into_buffer(&self, buffer: &mut [u8]) -> Result<(), BridgedThrown> {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_virtio_queue_element_read_bytes_into_buffer(
       self.bridge_retained(),
       buffer.as_mut_ptr().cast(),
@@ -3500,29 +3775,51 @@ impl VZVirtioQueueElement {
 
   /// `Data` is its bytes.
   pub fn vz_write(&self, data: &[u8]) -> Result<(), BridgedThrown> {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_virtio_queue_element_write(self.bridge_retained(), borrowed(&*ns_data(data)))
   }
 
   /// `buffer` is the buffer, and its length the exact length.
   pub fn vz_write_buffer(&self, buffer: &[u8]) -> Result<(), BridgedThrown> {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_virtio_queue_element_write_buffer(
       self.bridge_retained(),
       buffer.as_ptr().cast(),
       buffer.len().cast_signed(),
     )
   }
+
+  pub fn vz_return_to_queue(&self) {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_queue_element_return_to_queue(self.bridge_retained());
+  }
 }
 
 // CustomVirtioDevices/VirtioSharedMemoryRegion.swift
 
-// SAFETY: as for `VZCustomVirtioDevice`, whose queue takes every call on its
-// regions, and calls their completion handlers.
+// SAFETY: as for `VZCustomVirtioDevice`: every method asserts that it runs on
+// the device's queue, and completion handlers are called on the same queue.
 unsafe impl Send for VZVirtioSharedMemoryRegion {}
 
 // SAFETY: as for `Send`.
 unsafe impl Sync for VZVirtioSharedMemoryRegion {}
 
 impl VZVirtioSharedMemoryRegion {
+  fn bridge_object(&self) -> &NSObject {
+    // SAFETY: this one's own object.
+    unsafe { bridge_object(self, self.bridge_borrowed()) }
+  }
+
+  pub fn vz_region_id(&self) -> u8 {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_shared_memory_region_region_id(self.bridge_retained())
+  }
+
+  pub fn vz_size(&self) -> u64 {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_shared_memory_region_size(self.bridge_retained())
+  }
+
   /// `completion_handler` is called on the device's queue.
   ///
   /// # Safety
@@ -3537,6 +3834,7 @@ impl VZVirtioSharedMemoryRegion {
     size: u64,
     completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static,
   ) {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_virtio_shared_memory_region_map_memory(
       self.bridge_retained(),
       memory.as_ptr(),
@@ -3555,6 +3853,7 @@ impl VZVirtioSharedMemoryRegion {
     offset: u64,
     completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static,
   ) {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_virtio_shared_memory_region_map_memory_pages(
       self.bridge_retained(),
       BridgedMemoryPages { memory: memory.clone() },
@@ -3572,6 +3871,7 @@ impl VZVirtioSharedMemoryRegion {
     size: u64,
     completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static,
   ) {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_virtio_shared_memory_region_unmap_memory(
       self.bridge_retained(),
       offset,
@@ -3676,14 +3976,22 @@ impl VZVirtioFileSystemDevice {
     unsafe { bridge_object(self, self.bridge_borrowed()) }
   }
 
+  pub fn vz_tag(&self) -> String {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_file_system_device_tag(self.bridge_retained())
+  }
+
   /// Any `VZDirectoryShare`.
   pub fn vz_share(&self) -> Option<Retained<NSObject>> {
+    bridge_assert_queue(self.bridge_object());
+
     // SAFETY: `share`, a retained `VZDirectoryShare` or `nil`.
     unsafe { retained_or_nil(ffi::vz_virtio_file_system_device_share(self.bridge_retained())) }
   }
 
   /// `share` is any `VZDirectoryShare`.
   pub fn vz_set_share(&self, share: Option<&NSObject>) {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_virtio_file_system_device_set_share(self.bridge_retained(), borrowed_or_nil(share));
   }
 }
@@ -3722,14 +4030,17 @@ impl VZVirtioFileSystemDeviceConfiguration {
 
 /// `this` is any `VZGraphicsDevice`. Each element is any `VZGraphicsDisplay`.
 pub fn vz_graphics_device_displays(this: &NSObject) -> Vec<Retained<NSObject>> {
+  let queue = bridge_assert_queue(this);
+
   // SAFETY: `displays`, a retained `NSArray`.
-  unsafe { bridge_objects(ffi::vz_graphics_device_displays(borrowed(this))) }
+  unsafe { bridge_objects_keeping_queue(ffi::vz_graphics_device_displays(borrowed(this)), queue) }
 }
 
 // Graphics/GraphicsDisplay.swift
 
 /// `this` is any `VZGraphicsDisplay`.
 pub fn vz_graphics_display_size_in_pixels(this: &NSObject) -> BridgedCGSize {
+  bridge_assert_queue(this);
   ffi::vz_graphics_display_size_in_pixels(borrowed(this))
 }
 
@@ -3738,6 +4049,7 @@ pub fn vz_graphics_display_reconfigure_size_in_pixels(
   this: &NSObject,
   size_in_pixels: BridgedCGSize,
 ) -> Result<(), BridgedThrown> {
+  bridge_assert_queue(this);
   ffi::vz_graphics_display_reconfigure_size_in_pixels(borrowed(this), size_in_pixels)
 }
 
@@ -3747,6 +4059,7 @@ pub fn vz_graphics_display_reconfigure_configuration(
   this: &NSObject,
   configuration: &NSObject,
 ) -> Result<(), BridgedThrown> {
+  bridge_assert_queue(this);
   ffi::vz_graphics_display_reconfigure_configuration(borrowed(this), borrowed(configuration))
 }
 
@@ -3754,12 +4067,14 @@ pub fn vz_graphics_display_reconfigure_configuration(
 /// which passes the display the same object for each observer with the same
 /// key, and keeps it until it is removed or no longer live.
 pub fn vz_graphics_display_add_observer(this: &NSObject, observer: Arc<dyn VZGraphicsDisplayObserver>, key: usize) {
+  bridge_assert_queue(this);
   ffi::vz_graphics_display_add_observer(borrowed(this), VZGraphicsDisplayObserverBridge { observer }, key);
 }
 
 /// `this` is any `VZGraphicsDisplay`. `key` names `observer` as
 /// [`vz_graphics_display_add_observer`] did.
 pub fn vz_graphics_display_remove_observer(this: &NSObject, observer: Arc<dyn VZGraphicsDisplayObserver>, key: usize) {
+  bridge_assert_queue(this);
   ffi::vz_graphics_display_remove_observer(borrowed(this), VZGraphicsDisplayObserverBridge { observer }, key);
 }
 
@@ -3882,6 +4197,11 @@ impl VZMacGraphicsDisplay {
   pub fn bridge_object(&self) -> &NSObject {
     // SAFETY: this one's own object.
     unsafe { bridge_object(self, self.bridge_borrowed()) }
+  }
+
+  pub fn vz_pixels_per_inch(&self) -> isize {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_mac_graphics_display_pixels_per_inch(self.bridge_retained())
   }
 }
 
@@ -4226,15 +4546,15 @@ pub fn vz_macos_installer_init_restoring_from_image_at(
   virtual_machine: &VZVirtualMachine,
   restore_image_file_url: &NSURL,
 ) -> VZMacOSInstaller {
+  virtual_machine.bridge_assert_queue();
   ffi::vz_macos_installer_init_restoring_from_image_at(
     virtual_machine.bridge_retained(),
     borrowed(restore_image_file_url),
   )
 }
 
-// SAFETY: as for `VZVirtualMachine`: Virtualization takes every call on an
-// installer on its machine's queue, which dispatch runs on any thread.
-// Calling it off that queue is the caller's to avoid, as in Swift.
+// SAFETY: as for `VZVirtualMachine`: `install` asserts that it runs on the
+// machine's queue. The other members are properties that never change.
 unsafe impl Send for VZMacOSInstaller {}
 
 // SAFETY: as for `Send`.
@@ -4242,6 +4562,7 @@ unsafe impl Sync for VZMacOSInstaller {}
 
 impl VZMacOSInstaller {
   pub fn vz_install(&self, completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static) {
+    self.vz_virtual_machine().bridge_assert_queue();
     ffi::vz_macos_installer_install(self.bridge_retained(), bridge_completion_handler(completion_handler));
   }
 
@@ -4435,14 +4756,22 @@ impl VZNATNetworkDeviceAttachment {
 // Network/NetworkDevice.swift
 
 impl VZNetworkDevice {
+  fn bridge_object(&self) -> &NSObject {
+    // SAFETY: this one's own object.
+    unsafe { bridge_object(self, self.bridge_borrowed()) }
+  }
+
   /// Any `VZNetworkDeviceAttachment`.
   pub fn vz_attachment(&self) -> Option<Retained<NSObject>> {
+    bridge_assert_queue(self.bridge_object());
+
     // SAFETY: `attachment`, a retained `VZNetworkDeviceAttachment` or `nil`.
     unsafe { retained_or_nil(ffi::vz_network_device_attachment(self.bridge_retained())) }
   }
 
   /// `attachment` is any `VZNetworkDeviceAttachment`.
   pub fn vz_set_attachment(&self, attachment: Option<&NSObject>) {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_network_device_set_attachment(self.bridge_retained(), borrowed_or_nil(attachment));
   }
 }
@@ -4525,6 +4854,8 @@ pub fn vz_usb_controller_attach(
   device: &NSObject,
   completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static,
 ) {
+  bridge_assert_queue(this);
+  bridge_assert_usb_device_queue(device);
   ffi::vz_usb_controller_attach(
     borrowed(this),
     borrowed(device),
@@ -4538,6 +4869,8 @@ pub fn vz_usb_controller_detach(
   device: &NSObject,
   completion_handler: impl FnOnce(Option<Retained<NSError>>) + Send + 'static,
 ) {
+  bridge_assert_queue(this);
+  bridge_assert_usb_device_queue(device);
   ffi::vz_usb_controller_detach(
     borrowed(this),
     borrowed(device),
@@ -4547,6 +4880,8 @@ pub fn vz_usb_controller_detach(
 
 /// `this` is any `VZUSBController`. Each element is any `VZUSBDevice`.
 pub fn vz_usb_controller_usb_devices(this: &NSObject) -> Vec<Retained<NSObject>> {
+  bridge_assert_queue(this);
+
   // SAFETY: `usbDevices`, a retained `NSArray`.
   unsafe { bridge_objects(ffi::vz_usb_controller_usb_devices(borrowed(this))) }
 }
@@ -4554,6 +4889,7 @@ pub fn vz_usb_controller_usb_devices(this: &NSObject) -> Vec<Retained<NSObject>>
 /// `this` is any `VZUSBController`. The delegate set with
 /// [`vz_usb_controller_set_delegate`].
 pub fn vz_usb_controller_delegate(this: &NSObject) -> Option<Arc<dyn VZUSBControllerDelegate>> {
+  bridge_assert_queue(this);
   let address = ffi::vz_usb_controller_delegate(borrowed(this));
 
   // SAFETY: `VZUSBControllerDelegateBridge::bridge_retained`'s address, taken
@@ -4563,6 +4899,7 @@ pub fn vz_usb_controller_delegate(this: &NSObject) -> Option<Arc<dyn VZUSBContro
 
 /// `this` is any `VZUSBController`.
 pub fn vz_usb_controller_set_delegate(this: &NSObject, delegate: Option<Arc<dyn VZUSBControllerDelegate>>) {
+  bridge_assert_queue(this);
   match delegate {
     Some(delegate) => ffi::vz_usb_controller_set_delegate(borrowed(this), VZUSBControllerDelegateBridge { delegate }),
     None => ffi::vz_usb_controller_bridge_set_delegate_nil(borrowed(this)),
@@ -4623,14 +4960,28 @@ pub fn vz_usb_controller_configuration_set_usb_devices(this: &NSObject, usb_devi
 
 // OtherDevices/USBDevice.swift
 
+/// Returns the controller that `device`, any `VZUSBDevice`, is attached to,
+/// after asserting that the caller is on the queue of the controller's machine
+/// ([`bridge_assert_queue`]). A detached device has no queue, because it can be
+/// attached to a different machine. `usbController` is weak and atomic, so the
+/// Objective-C runtime makes it safe to read from any thread.
+fn bridge_assert_usb_device_queue(device: &NSObject) -> Option<Retained<NSObject>> {
+  // SAFETY: `usbController`, a retained `VZUSBController` or `nil`.
+  let controller = unsafe { retained_or_nil::<NSObject>(ffi::vz_usb_device_usb_controller(borrowed(device))) }?;
+
+  bridge_assert_queue(&controller);
+  Some(controller)
+}
+
 /// `this` is any `VZUSBDevice`; the controller, any `VZUSBController`.
 pub fn vz_usb_device_usb_controller(this: &NSObject) -> Option<Retained<NSObject>> {
-  // SAFETY: `usbController`, a retained `VZUSBController` or `nil`.
-  unsafe { retained_or_nil(ffi::vz_usb_device_usb_controller(borrowed(this))) }
+  bridge_assert_usb_device_queue(this)
 }
 
 /// `this` is any `VZUSBDevice`.
 pub fn vz_usb_device_uuid(this: &NSObject) -> Retained<NSUUID> {
+  bridge_assert_usb_device_queue(this);
+
   // SAFETY: `uuid`, a retained `NSUUID`.
   unsafe { retained(ffi::vz_usb_device_uuid(borrowed(this))) }
 }
@@ -4716,6 +5067,19 @@ impl VZVirtioTraditionalMemoryBalloonDevice {
   pub fn bridge_object(&self) -> &NSObject {
     // SAFETY: this one's own object.
     unsafe { bridge_object(self, self.bridge_borrowed()) }
+  }
+
+  pub fn vz_target_virtual_machine_memory_size(&self) -> u64 {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_traditional_memory_balloon_device_target_virtual_machine_memory_size(self.bridge_retained())
+  }
+
+  pub fn vz_set_target_virtual_machine_memory_size(&self, target_virtual_machine_memory_size: u64) {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_traditional_memory_balloon_device_set_target_virtual_machine_memory_size(
+      self.bridge_retained(),
+      target_virtual_machine_memory_size,
+    );
   }
 }
 
@@ -4900,6 +5264,7 @@ impl VZVirtioConsoleDevice {
 
   /// The delegate set with [`Self::vz_set_delegate`].
   pub fn vz_delegate(&self) -> Option<Arc<dyn VZVirtioConsoleDeviceDelegate>> {
+    bridge_assert_queue(self.bridge_object());
     let address = ffi::vz_virtio_console_device_delegate(self.bridge_retained());
 
     // SAFETY: `VZVirtioConsoleDeviceDelegateBridge::bridge_retained`'s
@@ -4908,6 +5273,7 @@ impl VZVirtioConsoleDevice {
   }
 
   pub fn vz_set_delegate(&self, delegate: Option<Arc<dyn VZVirtioConsoleDeviceDelegate>>) {
+    bridge_assert_queue(self.bridge_object());
     match delegate {
       Some(delegate) => {
         ffi::vz_virtio_console_device_set_delegate(
@@ -4915,8 +5281,16 @@ impl VZVirtioConsoleDevice {
           VZVirtioConsoleDeviceDelegateBridge { delegate },
         );
       }
-      None => self.bridge_set_delegate_nil(),
+      None => ffi::vz_virtio_console_device_bridge_set_delegate_nil(self.bridge_retained()),
     }
+  }
+
+  pub fn vz_ports(&self) -> VZVirtioConsolePortArray {
+    let queue = bridge_assert_queue(self.bridge_object());
+    let ports = ffi::vz_virtio_console_device_ports(self.bridge_retained());
+
+    bridge_keep_queue(ports.bridge_object(), queue);
+    ports
   }
 }
 
@@ -4942,12 +5316,20 @@ impl VZVirtioConsoleDeviceDelegateBridge {
   }
 
   fn console_device_did_open(&self, console_device: VZVirtioConsoleDevice, console_port: VZVirtioConsolePort) {
+    bridge_keep_queue(
+      console_port.bridge_object(),
+      bridge_assert_queue(console_device.bridge_object()),
+    );
     self
       .delegate
       .console_device_did_open(console_device, console_port);
   }
 
   fn console_device_did_close(&self, console_device: VZVirtioConsoleDevice, console_port: VZVirtioConsolePort) {
+    bridge_keep_queue(
+      console_port.bridge_object(),
+      bridge_assert_queue(console_device.bridge_object()),
+    );
     self
       .delegate
       .console_device_did_close(console_device, console_port);
@@ -4987,15 +5369,50 @@ impl VZVirtioConsoleDeviceSerialPortConfiguration {
 // SerialPort/VirtioConsolePort.swift
 
 impl VZVirtioConsolePort {
+  fn bridge_object(&self) -> &NSObject {
+    // SAFETY: this one's own object.
+    unsafe { bridge_object(self, self.bridge_borrowed()) }
+  }
+
+  pub fn vz_name(&self) -> Option<String> {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_console_port_name(self.bridge_retained())
+  }
+
   /// Any `VZSerialPortAttachment`.
   pub fn vz_attachment(&self) -> Option<Retained<NSObject>> {
+    bridge_assert_queue(self.bridge_object());
+
     // SAFETY: `attachment`, a retained `VZSerialPortAttachment` or `nil`.
     unsafe { retained_or_nil(ffi::vz_virtio_console_port_attachment(self.bridge_retained())) }
   }
 
   /// `attachment` is any `VZSerialPortAttachment`.
   pub fn vz_set_attachment(&self, attachment: Option<&NSObject>) {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_virtio_console_port_set_attachment(self.bridge_retained(), borrowed_or_nil(attachment));
+  }
+}
+
+// SerialPort/VirtioConsolePortArray.swift
+
+impl VZVirtioConsolePortArray {
+  fn bridge_object(&self) -> &NSObject {
+    // SAFETY: this one's own object.
+    unsafe { bridge_object(self, self.bridge_borrowed()) }
+  }
+
+  pub fn vz_maximum_port_count(&self) -> u32 {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_console_port_array_maximum_port_count(self.bridge_retained())
+  }
+
+  pub fn vz_subscript(&self, port_index: isize) -> Result<VZVirtioConsolePort, BridgedNil> {
+    let queue = bridge_assert_queue(self.bridge_object());
+    let port = ffi::vz_virtio_console_port_array_subscript(self.bridge_retained(), port_index)?;
+
+    bridge_keep_queue(port.bridge_object(), queue);
+    Ok(port)
   }
 }
 
@@ -5024,11 +5441,22 @@ impl VZVirtioSocketDevice {
     unsafe { bridge_object(self, self.bridge_borrowed()) }
   }
 
+  pub fn vz_set_socket_listener(&self, listener: VZVirtioSocketListener, port: u32) {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_socket_device_set_socket_listener(self.bridge_retained(), listener, port);
+  }
+
+  pub fn vz_remove_socket_listener(&self, port: u32) {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_virtio_socket_device_remove_socket_listener(self.bridge_retained(), port);
+  }
+
   pub fn vz_connect(
     &self,
     port: u32,
     completion_handler: impl FnOnce(Result<VZVirtioSocketConnection, Retained<NSError>>) + Send + 'static,
   ) {
+    bridge_assert_queue(self.bridge_object());
     ffi::vz_virtio_socket_device_connect(
       self.bridge_retained(),
       port,

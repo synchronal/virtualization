@@ -7,7 +7,7 @@ use virtualization::{
   USBMassStorageDevice, VirtualMachine, XHCIController, XHCIControllerConfiguration,
 };
 use virtualization_test::{
-  Console, booting_machine, completed, initial_ramdisk, ns_error, on_queue, start,
+  Console, assert_traps, booting_machine, completed, initial_ramdisk, ns_error, on_queue, start, taken_off_queue,
   usb_mass_storage_device_configuration, with_usb_mass_storage_device, xhci_controller,
 };
 
@@ -71,6 +71,47 @@ fn with_controller(name: &str, check: impl FnOnce(&XHCIController) + Send) {
   });
 
   on_queue(&queue, || check(&xhci_controller(&machine)));
+}
+
+/// Also covers a USB device attached to the controller.
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(VirtualMachine, XHCIController, USBMassStorageDevice)>(
+    || {
+      let (queue, machine, _console) = machine("usb_controller_traps_off_its_machines_queue");
+      let controller = taken_off_queue(&queue, || xhci_controller(&machine));
+      let device = taken_off_queue(&queue, || {
+        xhci_controller(&machine)
+          .usb_devices::<USBMassStorageDevice>()
+          .remove(0)
+          .unwrap()
+      });
+
+      (machine, controller, device)
+    },
+    &[
+      ("attach", |(_, controller, _)| {
+        with_usb_mass_storage_device(|device| controller.attach(device, |_| {}));
+      }),
+      ("detach", |(_, controller, device)| controller.detach(device, |_| {})),
+      ("usb_devices", |(_, controller, _)| {
+        _ = controller.usb_devices::<USBMassStorageDevice>();
+      }),
+      ("delegate", |(_, controller, _)| _ = controller.delegate()),
+      ("set_delegate", |(_, controller, _)| {
+        let delegate: Arc<dyn USBControllerDelegate> = Arc::new(Delegate);
+
+        controller.set_delegate(Some(&delegate));
+      }),
+      ("set_delegate to none", |(_, controller, _)| {
+        controller.set_delegate(None);
+      }),
+      ("a device's usb_controller", |(_, _, device)| {
+        _ = device.usb_controller::<XHCIController>();
+      }),
+      ("a device's uuid", |(_, _, device)| _ = device.uuid()),
+    ],
+  );
 }
 
 #[test]

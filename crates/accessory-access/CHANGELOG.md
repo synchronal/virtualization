@@ -4,8 +4,9 @@
 
 ## v0.2.0
 
-- Breaking: stop re-exporting `io_usb_host` and `dispatch2`. Depend on them
-  directly.
+### Breaking changes
+
+- Stop re-exporting `io_usb_host` and `dispatch2`. Depend on them directly.
 
 ## v0.1.1
 

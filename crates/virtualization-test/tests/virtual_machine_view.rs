@@ -3,20 +3,25 @@
 
 use virtualization::{
   MainThreadMarker, VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanoutConfiguration, VirtualMachine,
-  VirtualMachineView, VirtualMachineViewAdaptor,
+  VirtualMachineConfiguration, VirtualMachineView, VirtualMachineViewAdaptor,
 };
-use virtualization_test::{linux_configuration, main_thread_tests};
+use virtualization_test::{assert_traps, linux_configuration, main_thread_tests, on_queue, serial_queue};
 
-/// A machine with a graphics device to show, on the main queue, as a view
-/// needs.
-fn machine(name: &str) -> VirtualMachine {
+/// The configuration of a machine with a graphics device to show.
+fn graphics_configuration(name: &str) -> VirtualMachineConfiguration {
   let configuration = linux_configuration(name);
   let device = VirtioGraphicsDeviceConfiguration::new().unwrap();
 
   device.set_scanouts(&[&VirtioGraphicsScanoutConfiguration::new(1920, 1080).unwrap()]);
   configuration.set_graphics_devices(&[&device]);
 
-  VirtualMachine::new(&configuration).unwrap()
+  configuration
+}
+
+/// A machine with a graphics device to show, on the main queue, as a view
+/// needs.
+fn machine(name: &str) -> VirtualMachine {
+  VirtualMachine::new(&graphics_configuration(name)).unwrap()
 }
 
 fn has_no_virtual_machine_when_new(mtm: MainThreadMarker) {
@@ -145,8 +150,35 @@ fn an_adaptor_is_send_and_sync(_mtm: MainThreadMarker) {
   assert_send_sync::<VirtualMachineViewAdaptor>();
 }
 
+/// Covers assigning a machine to a view directly, and creating an adaptor for
+/// one.
+fn a_view_and_an_adaptor_trap_off_their_machines_queue(_mtm: MainThreadMarker) {
+  assert_traps::<VirtualMachine>(
+    || {
+      let name = "a_view_and_an_adaptor_trap_off_their_machines_queue";
+      let queue = serial_queue(name);
+
+      on_queue(&queue, || {
+        VirtualMachine::with_queue(&graphics_configuration(name), &queue).unwrap()
+      })
+    },
+    &[
+      ("set_virtual_machine", |machine| {
+        VirtualMachineView::new(MainThreadMarker::new().unwrap().unwrap()).set_virtual_machine(Some(machine));
+      }),
+      ("an adaptor's new", |machine| {
+        _ = VirtualMachineViewAdaptor::new(machine);
+      }),
+    ],
+  );
+}
+
 fn main() {
   main_thread_tests(&[
+    (
+      "a_view_and_an_adaptor_trap_off_their_machines_queue",
+      a_view_and_an_adaptor_trap_off_their_machines_queue,
+    ),
     ("has_no_virtual_machine_when_new", has_no_virtual_machine_when_new),
     (
       "has_no_virtual_machine_when_given_one_without_graphics",

@@ -16,8 +16,6 @@ func vz_virtio_console_port_set_attachment(this: VZVirtioConsolePort, attachment
   this.attachment = bridging(borrowedAddress: attachment)
 }
 
-extension VZVirtioConsolePort {
-  func vz_name() -> RustString? {
-    name?.intoRustString()
-  }
+func vz_virtio_console_port_name(this: VZVirtioConsolePort) -> RustString? {
+  this.name?.intoRustString()
 }

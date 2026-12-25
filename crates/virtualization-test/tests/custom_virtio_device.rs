@@ -7,8 +7,8 @@ use virtualization::{
   GenericPlatformConfiguration, VirtioDeviceSpecificConfiguration, VirtualMachineConfiguration,
 };
 use virtualization_test::{
-  CustomDevice, CustomDeviceMachine, ENTROPY, READ_HWRNG, completed, custom_device_machine,
-  custom_device_machine_configured, new_file_url, ns_error, start, stop,
+  CustomDevice, CustomDeviceMachine, ENTROPY, READ_HWRNG, assert_traps, completed, custom_device_machine,
+  custom_device_machine_configured, new_file_url, ns_error, on_queue, start, stop,
 };
 
 /// Reads the guest's hardware random number generator, then waits for a line
@@ -76,11 +76,13 @@ fn has_no_negotiated_features_or_queues_until_the_driver_is_ok() {
     READ_HWRNG,
     CustomDevice {
       created: Box::new(|_, device| {
-        format!(
-          "{}:{}",
-          device.negotiated_features().is_some(),
-          device.queue(0).is_some()
-        )
+        on_queue(&device.device_queue(), || {
+          format!(
+            "{}:{}",
+            device.negotiated_features().is_some(),
+            device.queue(0).is_some()
+          )
+        })
       }),
       ..CustomDevice::default()
     },
@@ -88,6 +90,47 @@ fn has_no_negotiated_features_or_queues_until_the_driver_is_ok() {
   );
 
   assert_eq!(machine.event("created"), "false:false");
+}
+
+/// The machine's queue, on which the device is created, traps too.
+#[test]
+fn traps_off_its_device_queue() {
+  assert_traps::<(CustomDeviceMachine, CustomVirtioDevice)>(
+    || {
+      let (sender, receiver) = mpsc::channel();
+      let machine = custom_device_machine(
+        "custom_device_traps_off_its_device_queue",
+        READ_HWRNG,
+        CustomDevice {
+          created: Box::new(move |_, device| {
+            sender.send(device.clone()).unwrap();
+            String::new()
+          }),
+          ..CustomDevice::default()
+        },
+        |_| {},
+      );
+
+      (machine, receiver.recv().unwrap())
+    },
+    &[
+      ("negotiated_features", |(_, device)| _ = device.negotiated_features()),
+      ("negotiated_features on the machine's queue", |(machine, device)| {
+        _ = on_queue(&machine.queue, || device.negotiated_features().is_some());
+      }),
+      ("shared_memory_regions", |(_, device)| {
+        _ = device.shared_memory_regions();
+      }),
+      ("guest_memory_mapping", |(_, device)| {
+        _ = device.guest_memory_mapping(0, 1);
+      }),
+      ("queue", |(_, device)| _ = device.queue(0)),
+      ("request_reset", |(_, device)| device.request_reset()),
+      ("update", |(_, device)| {
+        device.update(&VirtioDeviceSpecificConfiguration::new(&[]).unwrap(), |_| {});
+      }),
+    ],
+  );
 }
 
 #[test]
@@ -136,7 +179,11 @@ fn has_no_shared_memory_regions_unless_configured() {
     "has_no_shared_memory_regions_unless_configured",
     READ_HWRNG,
     CustomDevice {
-      created: Box::new(|_, device| device.shared_memory_regions().len().to_string()),
+      created: Box::new(|_, device| {
+        on_queue(&device.device_queue(), || {
+          device.shared_memory_regions().len().to_string()
+        })
+      }),
       ..CustomDevice::default()
     },
     |_| {},

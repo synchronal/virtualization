@@ -5,7 +5,9 @@ use virtualization::{
   VirtioConsoleDevice, VirtioConsoleDeviceConfiguration, VirtioConsoleDeviceDelegate, VirtioConsolePort,
   VirtioConsolePortConfiguration, VirtualMachine, VirtualMachineConfiguration,
 };
-use virtualization_test::{booting_machine, initial_ramdisk, linux_configuration, on_queue, serial_queue, start};
+use virtualization_test::{
+  assert_traps, booting_machine, initial_ramdisk, linux_configuration, on_queue, serial_queue, start, taken_off_queue,
+};
 
 /// Gives `configuration` a console device whose port 0 is named `named`.
 fn add_device(configuration: &VirtualMachineConfiguration) {
@@ -45,6 +47,40 @@ fn has_the_ports_of_its_configuration() {
 struct Delegate;
 
 impl VirtioConsoleDeviceDelegate for Delegate {}
+
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(VirtualMachine, VirtioConsoleDevice)>(
+    || {
+      let name = "console_device_traps_off_its_machines_queue";
+      let queue = serial_queue(name);
+      let machine = on_queue(&queue, || {
+        let configuration = linux_configuration(name);
+
+        add_device(&configuration);
+        VirtualMachine::with_queue(&configuration, &queue).unwrap()
+      });
+      let device = taken_off_queue(&queue, || {
+        machine
+          .console_devices::<VirtioConsoleDevice>()
+          .remove(0)
+          .unwrap()
+      });
+
+      (machine, device)
+    },
+    &[
+      ("delegate", |(_, device)| _ = device.delegate()),
+      ("set_delegate", |(_, device)| {
+        let delegate: Arc<dyn VirtioConsoleDeviceDelegate> = Arc::new(Delegate);
+
+        device.set_delegate(Some(&delegate));
+      }),
+      ("set_delegate to none", |(_, device)| device.set_delegate(None)),
+      ("ports", |(_, device)| _ = device.ports()),
+    ],
+  );
+}
 
 #[test]
 fn has_the_delegate_it_was_given() {

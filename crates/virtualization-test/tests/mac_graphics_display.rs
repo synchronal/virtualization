@@ -1,28 +1,52 @@
+use dispatch2::{DispatchQueue, DispatchRetained};
 use virtualization::{
   CGSize, GraphicsDevice, GraphicsDisplay, MacGraphicsDevice, MacGraphicsDeviceConfiguration, MacGraphicsDisplay,
-  MacGraphicsDisplayConfiguration,
+  MacGraphicsDisplayConfiguration, VirtualMachine,
 };
-use virtualization_test::{macos_machine, on_queue};
+use virtualization_test::{assert_traps, macos_machine, on_queue, taken_off_queue};
 
-/// Runs `check` on the display of a macOS machine with one, 1920 by 1080 at
-/// 80 pixels per inch, on its queue and not started.
-fn with_display(name: &str, check: impl FnOnce(&MacGraphicsDisplay) + Send) {
-  let (queue, machine) = macos_machine(name, |configuration| {
+/// A macOS machine with one display, 1920 by 1080 at 80 pixels per inch.
+fn machine(name: &str) -> (DispatchRetained<DispatchQueue>, VirtualMachine) {
+  macos_machine(name, |configuration| {
     let device = MacGraphicsDeviceConfiguration::new().unwrap();
 
     device.set_displays(&[&MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap()]);
     configuration.set_graphics_devices(&[&device]);
-  });
+  })
+}
 
-  on_queue(&queue, || {
-    let devices = machine.graphics_devices::<MacGraphicsDevice>();
-    let displays = devices[0]
-      .as_ref()
-      .unwrap()
-      .displays::<MacGraphicsDisplay>();
+/// `machine`'s display. Call it on the machine's queue.
+fn display(machine: &VirtualMachine) -> MacGraphicsDisplay {
+  let devices = machine.graphics_devices::<MacGraphicsDevice>();
 
-    check(displays[0].as_ref().unwrap());
-  });
+  devices[0]
+    .as_ref()
+    .unwrap()
+    .displays::<MacGraphicsDisplay>()
+    .remove(0)
+    .unwrap()
+}
+
+/// Runs `check` on the display of a `machine`, on its queue and not started.
+fn with_display(name: &str, check: impl FnOnce(&MacGraphicsDisplay) + Send) {
+  let (queue, machine) = machine(name);
+
+  on_queue(&queue, || check(&display(&machine)));
+}
+
+/// Covers only what `MacGraphicsDisplay` adds. `virtio_graphics_scanout` covers
+/// the methods common to all displays.
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(VirtualMachine, MacGraphicsDisplay)>(
+    || {
+      let (queue, machine) = machine("mac_graphics_display_traps_off_its_machines_queue");
+      let display = taken_off_queue(&queue, || display(&machine));
+
+      (machine, display)
+    },
+    &[("pixels_per_inch", |(_, display)| _ = display.pixels_per_inch())],
+  );
 }
 
 #[test]

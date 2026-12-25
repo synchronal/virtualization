@@ -4,7 +4,7 @@
 use dispatch2::{DispatchQueue, DispatchRetained};
 use url::Url;
 use virtualization::{ErrorCode, MacOSInstaller, VirtualMachine};
-use virtualization_test::{completed, file, macos_machine, ns_error, on_queue};
+use virtualization_test::{assert_traps, completed, file, macos_machine, ns_error, on_queue};
 
 /// An installer for a machine from `macos_machine`, restoring from a file
 /// that isn't a restore image.
@@ -57,6 +57,17 @@ fn fails_as_virtualization_does_to_install_a_file_that_is_not_a_restore_image() 
     ErrorCode::new(error.code).unwrap(),
     ErrorCode::RestoreImageLoadFailed,
     "{error:#?}"
+  );
+}
+
+#[test]
+fn traps_off_its_machines_queue() {
+  assert_traps::<(DispatchRetained<DispatchQueue>, VirtualMachine, MacOSInstaller, Url)>(
+    || installer("installer_traps_off_its_machines_queue"),
+    &[
+      ("new", |(_, machine, _, url)| _ = MacOSInstaller::new(machine, url)),
+      ("install", |(_, _, installer, _)| installer.install(|_| {})),
+    ],
   );
 }
 

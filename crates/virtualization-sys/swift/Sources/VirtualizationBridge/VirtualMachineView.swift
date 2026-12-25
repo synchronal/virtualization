@@ -19,6 +19,14 @@ func vz_virtual_machine_view_init() -> VZVirtualMachineView {
   }
 }
 
+func vz_virtual_machine_view_set_virtual_machine(this: VZVirtualMachineView, virtual_machine: VZVirtualMachine) {
+  nonisolated(unsafe) let virtualMachine = virtual_machine
+
+  MainActor.assumeIsolated {
+    this.virtualMachine = virtualMachine
+  }
+}
+
 extension VZVirtualMachineView {
   /// `virtualMachine` isn't `Sendable`, so leaves the main actor unchecked:
   /// Rust holds the view only on the main thread.
@@ -30,14 +38,6 @@ extension VZVirtualMachineView {
     }
 
     return try bridging(virtualMachine)
-  }
-
-  nonisolated func vz_set_virtual_machine(virtual_machine: VZVirtualMachine) {
-    nonisolated(unsafe) let virtualMachine = virtual_machine
-
-    MainActor.assumeIsolated {
-      self.virtualMachine = virtualMachine
-    }
   }
 
   nonisolated func bridge_set_virtual_machine_nil() {
