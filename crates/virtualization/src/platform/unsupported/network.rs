@@ -267,7 +267,7 @@ pub(crate) struct VZVmnetNetworkDeviceAttachment {
 }
 
 pub(crate) fn vz_vmnet_network_device_attachment_init(
-  _network: &vmnet_framework::Network,
+  _network: &vmnet_framework::network::Network,
 ) -> VZVmnetNetworkDeviceAttachment {
   unreachable!("{GUARDED}")
 }
@@ -291,7 +291,7 @@ impl VZVmnetNetworkDeviceAttachment {
     match self.never {}
   }
 
-  pub(crate) fn vz_network(&self) -> vmnet_framework::Network {
+  pub(crate) fn vz_network(&self) -> vmnet_framework::network::Network {
     match self.never {}
   }
 }

@@ -1,7 +1,7 @@
 //! accessory-access-sys on macOS, stand-ins elsewhere, so every type is
 //! written once.
 
-use crate::Error;
+use crate::error::Error;
 
 #[cfg(not(target_os = "macos"))]
 pub(crate) mod unsupported;

@@ -3,12 +3,15 @@ use std::ptr::NonNull;
 use std::sync::{Arc, Mutex, mpsc};
 
 use dispatch2::{DispatchQueue, DispatchQueueAttr, DispatchRetained};
-use virtualization::{
-  Error, ErrorCode, GenericMachineIdentifier, GenericPlatformConfiguration, MacOSVirtualMachineStartOptions,
-  VirtioConsoleDevice, VirtioFileSystemDevice, VirtioGraphicsDevice, VirtioSocketDevice,
-  VirtioTraditionalMemoryBalloonDevice, VirtualMachine, VirtualMachineConfiguration, VirtualMachineDelegate,
-  VirtualMachineState, XHCIController,
-};
+use virtualization::boot_loader::{GenericMachineIdentifier, GenericPlatformConfiguration};
+use virtualization::directory_sharing::VirtioFileSystemDevice;
+use virtualization::error::{Error, ErrorCode};
+use virtualization::graphics::VirtioGraphicsDevice;
+use virtualization::macos::MacOSVirtualMachineStartOptions;
+use virtualization::other_devices::{VirtioTraditionalMemoryBalloonDevice, XHCIController};
+use virtualization::serial_port::{VirtioConsoleDevice, VirtioSocketDevice};
+use virtualization::virtual_machine::{VirtualMachine, VirtualMachineDelegate, VirtualMachineState};
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{
   assert_traps, booting_machine, completed, initial_ramdisk, linux_configuration, new_file_url, ns_error, on_queue,
   serial_queue, start, stop,

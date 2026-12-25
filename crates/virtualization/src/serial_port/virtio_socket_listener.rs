@@ -2,8 +2,9 @@ use std::any::Any;
 use std::fmt;
 use std::sync::{Arc, Weak};
 
+use crate::error::Error;
 use crate::platform::{self, ffi};
-use crate::{Error, VirtioSocketConnection, VirtioSocketDevice};
+use crate::serial_port::{VirtioSocketConnection, VirtioSocketDevice};
 
 /// [`VZVirtioSocketListener`](https://developer.apple.com/documentation/virtualization/vzvirtiosocketlistener)
 pub struct VirtioSocketListener {

@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::graphics::PointingDeviceConfiguration;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, PointingDeviceConfiguration};
 
 /// [`VZUSBScreenCoordinatePointingDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzusbscreencoordinatepointingdeviceconfiguration)
 pub struct USBScreenCoordinatePointingDeviceConfiguration {

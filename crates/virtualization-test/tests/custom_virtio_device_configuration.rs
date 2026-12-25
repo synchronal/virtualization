@@ -1,9 +1,10 @@
 use std::sync::Arc;
 
-use virtualization::{
+use virtualization::custom_virtio_devices::{
   CustomVirtioDeviceConfiguration, CustomVirtioDeviceConfigurationDelegate, CustomVirtioDeviceDelegateProvider,
-  ErrorCode, VirtioDeviceSpecificConfiguration, VirtioSharedMemoryRegionConfiguration,
+  VirtioDeviceSpecificConfiguration, VirtioSharedMemoryRegionConfiguration,
 };
+use virtualization::error::ErrorCode;
 use virtualization_test::{custom_virtio_device_provider, linux_configuration, ns_error, serial_queue};
 
 #[test]

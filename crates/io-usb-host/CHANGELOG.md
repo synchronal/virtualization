@@ -5,6 +5,13 @@
 ### Breaking changes
 
 - Raise the minimum macOS version from 27.0 to 27.3.
+- Remove all re-exports from the crate root and make its modules public. Import
+  each item from its module, such as `io_usb_host::device::Device`.
+- Remove the re-exports of `NSError`, `NSMutableData`, and `PropertyListValue`.
+  Add a dependency on `apple-bridge-foundation` and import
+  `apple_bridge_foundation::error::NSError`,
+  `apple_bridge_foundation::mutable_data::NSMutableData`, and
+  `apple_bridge_foundation::property_list::PropertyListValue`.
 
 ## v0.2.0
 

@@ -1,8 +1,10 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::ffi;
 use crate::sealed::Sealed;
-use crate::{Error, SocketDevice, VirtioSocketConnection, VirtioSocketListener, foundation};
+use crate::serial_port::{SocketDevice, VirtioSocketConnection, VirtioSocketListener};
 
 /// [`VZVirtioSocketDevice`](https://developer.apple.com/documentation/virtualization/vzvirtiosocketdevice)
 pub struct VirtioSocketDevice {

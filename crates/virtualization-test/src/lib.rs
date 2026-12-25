@@ -15,21 +15,38 @@ use std::process::Command;
 use std::sync::{Arc, Mutex, mpsc};
 use std::time::Duration;
 
+use apple_bridge_foundation::error::NSError;
+use apple_bridge_foundation::property_list::PropertyListValue;
 use dispatch2::{DispatchQueue, DispatchRetained};
-use io_usb_host::{Device, DeviceMatchingDictionaryArguments, PropertyListValue};
+use io_usb_host::device::{Device, DeviceMatchingDictionaryArguments};
 use url::Url;
-use virtualization::{
+use virtualization::app_kit::MainThreadMarker;
+use virtualization::boot_loader::{EFIVariableStore, EFIVariableStoreInitializationOptions, LinuxBootLoader};
+use virtualization::custom_virtio_devices::{
   CustomVirtioDevice, CustomVirtioDeviceConfiguration, CustomVirtioDeviceConfigurationDelegate,
-  CustomVirtioDeviceDelegate, CustomVirtioDeviceDelegateProvider, DiskImageStorageDeviceAttachment, EFIVariableStore,
-  EFIVariableStoreInitializationOptions, Error, FileHandleSerialPortAttachment, LinuxBootLoader, MacAuxiliaryStorage,
-  MacAuxiliaryStorageInitializationOptions, MacHardwareModel, MacOSBootLoader, MacOSRestoreImage,
-  MacPlatformConfiguration, MainThreadMarker, NSError, NetworkDeviceConfiguration, SerialPortConfiguration,
-  USBMassStorageDevice, USBMassStorageDeviceConfiguration, VirtioConsoleDeviceSerialPortConfiguration,
-  VirtioNetworkDeviceConfiguration, VirtioQueue, VirtioQueueElement, VirtioSocketConnection, VirtioSocketDevice,
-  VirtioSocketDeviceConfiguration, VirtualMachine, VirtualMachineConfiguration, VmnetNetworkDeviceAttachment,
-  XHCIController,
+  CustomVirtioDeviceDelegate, CustomVirtioDeviceDelegateProvider, VirtioQueue, VirtioQueueElement,
 };
-use vmnet_framework::{Mode, Network, NetworkConfiguration};
+use virtualization::error::Error;
+use virtualization::macos::{
+  MacAuxiliaryStorage, MacAuxiliaryStorageInitializationOptions, MacHardwareModel, MacOSBootLoader, MacOSRestoreImage,
+  MacPlatformConfiguration,
+};
+use virtualization::network::{
+  NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration, VmnetNetworkDeviceAttachment,
+};
+use virtualization::other_devices::XHCIController;
+use virtualization::serial_port::{
+  FileHandleSerialPortAttachment, SerialPortConfiguration, VirtioConsoleDeviceSerialPortConfiguration,
+  VirtioSocketConnection, VirtioSocketDevice, VirtioSocketDeviceConfiguration,
+};
+use virtualization::storage::{
+  DiskImageStorageDeviceAttachment, USBMassStorageDevice, USBMassStorageDeviceConfiguration,
+};
+use virtualization::virtual_machine::VirtualMachine;
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
+use vmnet_framework::mode::Mode;
+use vmnet_framework::network::Network;
+use vmnet_framework::network_configuration::NetworkConfiguration;
 
 /// A path in the suites' scratch directory, named for the test that uses it.
 pub fn scratch_path(name: &str) -> PathBuf {

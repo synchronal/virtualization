@@ -1,12 +1,14 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
+use apple_bridge_foundation::property_list::PropertyListValue;
 use dispatch2::DispatchQueue;
 
+use crate::error::Error;
 use crate::foundation;
+use crate::object::{Object, ObjectInitOptions};
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, Object, ObjectInitOptions, PropertyListValue};
 
 /// [`IOUSBHostDevice`](https://developer.apple.com/documentation/iousbhost/iousbhostdevice)
 pub struct Device {

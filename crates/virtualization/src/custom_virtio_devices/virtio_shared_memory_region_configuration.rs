@@ -1,6 +1,6 @@
 use std::fmt;
 
-use crate::Error;
+use crate::error::Error;
 use crate::platform::{self, ffi};
 
 /// [`VZVirtioSharedMemoryRegionConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtiosharedmemoryregionconfiguration)

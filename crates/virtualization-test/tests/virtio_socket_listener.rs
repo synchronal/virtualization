@@ -3,7 +3,9 @@ use std::io::{BufRead, BufReader};
 use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Mutex};
 
-use virtualization::{VirtioSocketConnection, VirtioSocketDevice, VirtioSocketListener, VirtioSocketListenerDelegate};
+use virtualization::serial_port::{
+  VirtioSocketConnection, VirtioSocketDevice, VirtioSocketListener, VirtioSocketListenerDelegate,
+};
 use virtualization_test::{
   add_socket_device, booting_machine, initial_ramdisk_with_programs, on_queue, socket_device, start, stream,
   vsock_connecting,

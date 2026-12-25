@@ -31,12 +31,12 @@ use std::ffi::c_void;
 use std::ptr;
 use std::sync::Arc;
 
-use apple_bridge_foundation::PropertyListValue;
 use apple_bridge_foundation::objc::{
   NSArray, NSData, NSObject, borrowed, borrowed_or_nil, ns_array, ns_array_objects, ns_data_bytes,
   ns_property_list_dictionary, retained, retained_or_nil,
 };
 pub use apple_bridge_foundation::objc::{NSError, Retained};
+use apple_bridge_foundation::property_list::PropertyListValue;
 use dispatch2::DispatchQueue;
 use io_usb_host_sys::IOUSBHostDevice;
 

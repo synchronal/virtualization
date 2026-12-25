@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::boot_loader::{GenericMachineIdentifier, PlatformConfiguration};
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, GenericMachineIdentifier, PlatformConfiguration};
 
 /// [`VZGenericPlatformConfiguration`](https://developer.apple.com/documentation/virtualization/vzgenericplatformconfiguration)
 pub struct GenericPlatformConfiguration {

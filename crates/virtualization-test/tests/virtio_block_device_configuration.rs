@@ -1,9 +1,10 @@
 use dispatch2::{DispatchQueue, DispatchRetained};
 use url::Url;
-use virtualization::{
-  DiskImageStorageDeviceAttachment, ErrorCode, StorageDeviceConfiguration, VirtioBlockDeviceConfiguration,
-  VirtualMachine,
+use virtualization::error::ErrorCode;
+use virtualization::storage::{
+  DiskImageStorageDeviceAttachment, StorageDeviceConfiguration, VirtioBlockDeviceConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{Console, booting_machine, disk_image, initial_ramdisk, ns_error, raw_image, start, stop};
 
 fn attachment(name: &str) -> DiskImageStorageDeviceAttachment {

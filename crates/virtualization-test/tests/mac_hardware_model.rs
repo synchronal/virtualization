@@ -1,4 +1,4 @@
-use virtualization::{MacHardwareModel, MacPlatformConfiguration};
+use virtualization::macos::{MacHardwareModel, MacPlatformConfiguration};
 use virtualization_test::{mac_hardware_model, macos_requirements};
 
 #[test]

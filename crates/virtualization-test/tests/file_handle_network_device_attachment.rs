@@ -4,10 +4,11 @@ use std::os::unix::net::UnixDatagram;
 use std::time::Duration;
 
 use dispatch2::{DispatchQueue, DispatchRetained};
-use virtualization::{
-  Error, ErrorCode, FileHandleNetworkDeviceAttachment, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration,
-  VirtualMachine,
+use virtualization::error::{Error, ErrorCode};
+use virtualization::network::{
+  FileHandleNetworkDeviceAttachment, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{Console, booting_machine, initial_ramdisk, linux_configuration, ns_error, start};
 
 /// An attachment of one end of a datagram socket pair, and the other end.

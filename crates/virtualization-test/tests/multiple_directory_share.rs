@@ -1,7 +1,8 @@
 use std::collections::BTreeMap;
 
 use url::Url;
-use virtualization::{ErrorCode, MultipleDirectoryShare, SharedDirectory};
+use virtualization::directory_sharing::{MultipleDirectoryShare, SharedDirectory};
+use virtualization::error::ErrorCode;
 use virtualization_test::{directory, ns_error};
 
 #[test]

@@ -5,6 +5,10 @@
 ### Breaking changes
 
 - Raise the minimum macOS version from 27.0 to 27.3.
+- Remove all re-exports from the crate root and make its modules public. Import
+  each item from its module, such as `vmnet_framework::network::Network`. The
+  path to `Return` contains a raw identifier:
+  `vmnet_framework::r#return::Return`.
 
 ## v0.1.1
 

@@ -3,8 +3,10 @@ use std::fmt;
 
 use url::Url;
 
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::{self, ffi};
-use crate::{Error, VirtualMachine, foundation};
+use crate::virtual_machine::VirtualMachine;
 
 /// [`VZMacOSInstaller`](https://developer.apple.com/documentation/virtualization/vzmacosinstaller)
 ///

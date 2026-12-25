@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{ConsolePortConfiguration, Error};
+use crate::serial_port::ConsolePortConfiguration;
 
 /// [`VZVirtioConsolePortConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtioconsoleportconfiguration)
 pub struct VirtioConsolePortConfiguration {

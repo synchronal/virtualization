@@ -1,8 +1,10 @@
 //! With no USB accessory to open, only failing to open a device is tested.
 
-use io_usb_host::{
-  Device, DeviceMatchingDictionaryArguments, Error, ObjectInitOptions, PropertyListValue, error_domain,
-};
+use apple_bridge_foundation::property_list::PropertyListValue;
+use io_usb_host::definitions::error_domain;
+use io_usb_host::device::{Device, DeviceMatchingDictionaryArguments};
+use io_usb_host::error::Error;
+use io_usb_host::object::ObjectInitOptions;
 use virtualization_test::apple_device_matching_dictionary;
 
 #[test]

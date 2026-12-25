@@ -91,7 +91,7 @@ pub(crate) fn vz_disk_image_storage_device_attachment_init_caching_mode_synchron
 }
 
 pub(crate) fn vz_disk_image_storage_device_attachment_init_disk_image_caching_mode_synchronization_mode(
-  _disk_image: &disk_image_kit::DiskImage,
+  _disk_image: &disk_image_kit::disk_image::DiskImage,
   _caching_mode: VZDiskImageCachingMode,
   _synchronization_mode: VZDiskImageSynchronizationMode,
 ) -> Result<VZDiskImageStorageDeviceAttachment, BridgedThrown> {

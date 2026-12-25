@@ -1,10 +1,11 @@
 use std::io::Write;
 
-use virtualization::{
+use virtualization::serial_port::{
   ConsolePortConfiguration, FileHandleSerialPortAttachment, VirtioConsoleDevice, VirtioConsoleDeviceConfiguration,
-  VirtioConsolePort, VirtioConsolePortArray, VirtioConsolePortConfiguration, VirtualMachine,
-  VirtualMachineConfiguration,
+  VirtioConsolePort, VirtioConsolePortArray, VirtioConsolePortConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{
   Console, assert_traps, booting_machine, console_attachment, initial_ramdisk, linux_configuration, on_queue,
   serial_queue, start, taken_off_queue,

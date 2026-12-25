@@ -2,10 +2,12 @@ use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Mutex};
 
 use url::Url;
-use virtualization::{
-  CustomVirtioDevice, CustomVirtioDeviceConfiguration, CustomVirtioDeviceDelegate, ErrorCode, GenericMachineIdentifier,
-  GenericPlatformConfiguration, VirtioDeviceSpecificConfiguration, VirtualMachineConfiguration,
+use virtualization::boot_loader::{GenericMachineIdentifier, GenericPlatformConfiguration};
+use virtualization::custom_virtio_devices::{
+  CustomVirtioDevice, CustomVirtioDeviceConfiguration, CustomVirtioDeviceDelegate, VirtioDeviceSpecificConfiguration,
 };
+use virtualization::error::{Error, ErrorCode};
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{
   CustomDevice, CustomDeviceMachine, ENTROPY, READ_HWRNG, assert_traps, completed, custom_device_machine,
   custom_device_machine_configured, new_file_url, ns_error, on_queue, start, stop,
@@ -291,7 +293,7 @@ fn saving(
 }
 
 /// Saves `machine`, paused, once its device's driver is ok.
-fn save(machine: &CustomDeviceMachine, url: &Url) -> Result<(), virtualization::Error> {
+fn save(machine: &CustomDeviceMachine, url: &Url) -> Result<(), Error> {
   let virtual_machine = &machine.machine;
 
   start(&machine.queue, virtual_machine);

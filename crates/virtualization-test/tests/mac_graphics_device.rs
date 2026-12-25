@@ -1,4 +1,4 @@
-use virtualization::{
+use virtualization::graphics::{
   GraphicsDevice, MacGraphicsDevice, MacGraphicsDeviceConfiguration, MacGraphicsDisplay,
   MacGraphicsDisplayConfiguration,
 };

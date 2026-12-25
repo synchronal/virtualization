@@ -3,7 +3,7 @@
 use url::Url;
 use uuid::Uuid;
 
-use crate::Error;
+use crate::error::Error;
 use crate::platform::ffi;
 
 /// `NSURL(string:)`.

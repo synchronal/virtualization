@@ -1,4 +1,5 @@
-use virtualization::{CustomVirtioDeviceConfiguration, ErrorCode, VirtioSharedMemoryRegionConfiguration};
+use virtualization::custom_virtio_devices::{CustomVirtioDeviceConfiguration, VirtioSharedMemoryRegionConfiguration};
+use virtualization::error::{Error, ErrorCode};
 use virtualization_test::{custom_virtio_device_provider, linux_configuration, ns_error};
 
 #[test]
@@ -9,7 +10,7 @@ fn has_the_id_and_size_it_was_made_with() {
 }
 
 /// A device with `regions`, in a Linux machine's configuration, validated.
-fn validated(name: &str, regions: &[&VirtioSharedMemoryRegionConfiguration]) -> Result<(), virtualization::Error> {
+fn validated(name: &str, regions: &[&VirtioSharedMemoryRegionConfiguration]) -> Result<(), Error> {
   let configuration = linux_configuration(name);
   let device = CustomVirtioDeviceConfiguration::new().unwrap();
 

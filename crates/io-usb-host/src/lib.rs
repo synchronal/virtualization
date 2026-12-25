@@ -33,49 +33,45 @@
 //! constant fails with [`Error::Unsupported`].
 //!
 //! [IOUSBHost]: https://developer.apple.com/documentation/iousbhost
+//! [`Device`]: device::Device
+//! [`DeviceRequest`]: definitions::DeviceRequest
+//! [`Error::Unsupported`]: error::Error::Unsupported
+//! [`NSMutableData`]: apple_bridge_foundation::mutable_data::NSMutableData
+//! [`Object`]: object::Object
+//! [`Object::send_device_request`]: object::Object::send_device_request
+//! [`PropertyListValue`]: apple_bridge_foundation::property_list::PropertyListValue
 
-mod definitions;
-mod device;
-mod error;
+pub mod definitions;
+pub mod device;
+pub mod error;
 mod foundation;
-mod object;
+pub mod object;
 mod platform;
 mod sealed;
-
-pub use apple_bridge_foundation::{NSMutableData, PropertyListValue};
-
-pub use crate::definitions::{
-  DescriptorType, DevicePropertyKey, DeviceRequest, DeviceRequestDirectionValue, DeviceRequestRecipientValue,
-  DeviceRequestTypeValue, MatchingPropertyKey, default_control_completion_timeout, device_request_type, error_domain,
-  property_key_location_id,
-};
-pub use crate::device::{Device, DeviceMatchingDictionaryArguments, InterestHandler};
-pub use crate::error::{Error, NSError};
-pub use crate::object::{
-  AbortOption, CompletionHandler, Object, ObjectDataOptions, ObjectDestroyOptions, ObjectInitOptions,
-};
 
 // Each type is `Send + Sync` off macOS exactly where io-usb-host-sys makes it
 // so on macOS.
 #[cfg(test)]
 apple_bridge_foundation::assert_auto_traits! {
   send_sync: [],
-  local: [Device, NSMutableData],
+  local: [device::Device],
 }
 
 /// What another crate's bridge passes on, e.g. AccessoryAccess's
 /// `open(serviceQueue:completionHandler:)`. Not for callers.
 #[doc(hidden)]
 pub mod bridge {
+  use crate::device::Device;
+
   /// A `Device` of the `io-usb-host-sys` object another bridge returned.
   #[cfg(target_os = "macos")]
-  pub fn device_from(inner: io_usb_host_sys::IOUSBHostDevice) -> crate::Device {
-    crate::Device { inner }
+  pub fn device_from(inner: io_usb_host_sys::IOUSBHostDevice) -> Device {
+    Device { inner }
   }
 
   /// Off macOS no `Device` exists: this is never called.
   #[cfg(not(target_os = "macos"))]
-  pub fn device_from(device: crate::Device) -> crate::Device {
+  pub fn device_from(device: Device) -> Device {
     device
   }
 }

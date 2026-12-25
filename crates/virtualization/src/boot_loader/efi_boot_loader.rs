@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::boot_loader::{BootLoader, EFIVariableStore};
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{BootLoader, EFIVariableStore, Error};
 
 /// [`VZEFIBootLoader`](https://developer.apple.com/documentation/virtualization/vzefibootloader)
 pub struct EFIBootLoader {

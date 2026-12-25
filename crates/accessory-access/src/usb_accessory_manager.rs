@@ -1,9 +1,12 @@
 use std::fmt;
 use std::sync::Arc;
 
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::{self, ffi};
-use crate::usb_accessory_listener::listening;
-use crate::{Error, USBAccessory, USBAccessoryListener, USBAccessoryMatchingCriteria, foundation};
+use crate::usb_accessory::USBAccessory;
+use crate::usb_accessory_listener::{USBAccessoryListener, listening};
+use crate::usb_accessory_matching_criteria::USBAccessoryMatchingCriteria;
 
 /// [`AAUSBAccessoryManager`](https://developer.apple.com/documentation/accessoryaccess/aausbaccessorymanager)
 pub struct USBAccessoryManager {

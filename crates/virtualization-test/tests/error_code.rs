@@ -1,4 +1,5 @@
-use virtualization::{ErrorCode, VirtualMachineConfiguration, error_domain};
+use virtualization::error::{ErrorCode, error_domain};
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::ns_error;
 
 #[test]

@@ -4,10 +4,11 @@ use std::ops::Deref;
 use url::Url;
 use uuid::Uuid;
 
+use crate::creation_configuration::{CreationConfiguration, StackableLayer};
+use crate::error::Error;
+use crate::foundation;
+use crate::open_configuration::{OpenConfigurationMode, OpenConfigurationProtocol};
 use crate::platform::{self, ffi};
-use crate::{
-  CreationConfiguration, Error, OpenConfigurationMode, OpenConfigurationProtocol, StackableLayer, foundation,
-};
 
 /// [`DiskImage`](https://developer.apple.com/documentation/diskimagekit/diskimage)
 pub struct DiskImage {

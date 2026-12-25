@@ -1,4 +1,6 @@
-use virtualization::{ConsolePortConfiguration, FileHandleSerialPortAttachment, VirtioConsolePortConfiguration};
+use virtualization::serial_port::{
+  ConsolePortConfiguration, FileHandleSerialPortAttachment, VirtioConsolePortConfiguration,
+};
 
 #[test]
 fn has_no_name_at_first() {

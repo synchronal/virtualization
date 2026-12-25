@@ -5,6 +5,10 @@
 ### Breaking changes
 
 - Raise the minimum macOS version from 27.0 to 27.3.
+- Remove all re-exports from the crate root and make its modules public. Import
+  each item from its module, such as `disk_image_kit::disk_image::DiskImage`.
+- Remove the re-export of `NSError`. Add a dependency on
+  `apple-bridge-foundation` and import `apple_bridge_foundation::error::NSError`.
 
 ## v0.2.0
 

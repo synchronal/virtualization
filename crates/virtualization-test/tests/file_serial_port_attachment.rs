@@ -1,4 +1,4 @@
-use virtualization::FileSerialPortAttachment;
+use virtualization::serial_port::FileSerialPortAttachment;
 use virtualization_test::{file_url, new_file_url, ns_error};
 
 #[test]

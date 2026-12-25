@@ -1,9 +1,10 @@
 use std::net::Ipv4Addr;
 
 use dispatch2::{DispatchQueue, DispatchRetained};
-use virtualization::{
-  MACAddress, NATNetworkDeviceAttachment, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration, VirtualMachine,
+use virtualization::network::{
+  MACAddress, NATNetworkDeviceAttachment, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{Console, booting_machine, initial_ramdisk, linux_configuration, start};
 
 #[test]

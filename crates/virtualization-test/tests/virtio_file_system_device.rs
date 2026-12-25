@@ -1,8 +1,9 @@
 use url::Url;
-use virtualization::{
+use virtualization::directory_sharing::{
   MultipleDirectoryShare, SharedDirectory, SingleDirectoryShare, VirtioFileSystemDevice,
-  VirtioFileSystemDeviceConfiguration, VirtualMachine,
+  VirtioFileSystemDeviceConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{
   assert_traps, booting_machine, directory, initial_ramdisk, linux_configuration, on_queue, serial_queue, start,
   taken_off_queue,

@@ -1,8 +1,11 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::foundation;
+use crate::macos::MacGuestProvisioningOptions;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, MacGuestProvisioningOptions, VirtualMachineStartOptions, foundation};
+use crate::virtual_machine::VirtualMachineStartOptions;
 
 /// [`VZMacOSVirtualMachineStartOptions`](https://developer.apple.com/documentation/virtualization/vzmacosvirtualmachinestartoptions)
 pub struct MacOSVirtualMachineStartOptions {

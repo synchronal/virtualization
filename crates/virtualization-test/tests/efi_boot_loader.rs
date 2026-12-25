@@ -1,7 +1,7 @@
-use virtualization::{
-  BootLoader, EFIBootLoader, ErrorCode, LinuxBootLoader, VirtualMachine, VirtualMachineConfiguration,
-  VirtualMachineState,
-};
+use virtualization::boot_loader::{BootLoader, EFIBootLoader, LinuxBootLoader};
+use virtualization::error::ErrorCode;
+use virtualization::virtual_machine::{VirtualMachine, VirtualMachineState};
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{ns_error, on_queue, serial_queue, start, stop, variable_store};
 
 #[test]

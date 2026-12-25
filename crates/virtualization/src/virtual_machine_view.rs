@@ -1,8 +1,10 @@
 use std::ffi::c_void;
 use std::fmt;
 
+use crate::app_kit::MainThreadMarker;
+use crate::error::Error;
 use crate::platform::{self, ffi};
-use crate::{Error, MainThreadMarker, VirtualMachine};
+use crate::virtual_machine::VirtualMachine;
 
 /// [`VZVirtualMachineView`](https://developer.apple.com/documentation/virtualization/vzvirtualmachineview)
 ///

@@ -1,4 +1,4 @@
-use virtualization::{GraphicsDisplayConfiguration, VirtioGraphicsScanoutConfiguration};
+use virtualization::graphics::{GraphicsDisplayConfiguration, VirtioGraphicsScanoutConfiguration};
 
 #[test]
 fn has_the_size_it_was_made_with() {

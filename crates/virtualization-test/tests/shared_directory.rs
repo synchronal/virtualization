@@ -1,5 +1,5 @@
 use url::Url;
-use virtualization::SharedDirectory;
+use virtualization::directory_sharing::SharedDirectory;
 use virtualization_test::directory;
 
 #[test]

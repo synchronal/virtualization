@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::other_devices::MemoryBalloonDeviceConfiguration;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, MemoryBalloonDeviceConfiguration};
 
 /// [`VZVirtioTraditionalMemoryBalloonDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtiotraditionalmemoryballoondeviceconfiguration)
 pub struct VirtioTraditionalMemoryBalloonDeviceConfiguration {

@@ -1,4 +1,4 @@
-use virtualization::NegotiatedVirtioFeatureSet;
+use virtualization::custom_virtio_devices::NegotiatedVirtioFeatureSet;
 use virtualization_test::{CustomDevice, READ_HWRNG, custom_device_machine, start};
 
 /// What `inspect` made of the features the device negotiated with the

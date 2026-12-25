@@ -30,7 +30,7 @@ impl AAUSBAccessory {
   pub(crate) fn aa_open(
     &self,
     _service_queue: Option<&DispatchQueue>,
-    _completion_handler: impl FnOnce(Result<io_usb_host::Device, Retained<NSError>>) + Send + 'static,
+    _completion_handler: impl FnOnce(Result<io_usb_host::device::Device, Retained<NSError>>) + Send + 'static,
   ) {
     match self.never {}
   }

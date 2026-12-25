@@ -1,4 +1,4 @@
-use virtualization::{MacTrackpadConfiguration, PointingDeviceConfiguration};
+use virtualization::graphics::{MacTrackpadConfiguration, PointingDeviceConfiguration};
 use virtualization_test::{guest_pci_devices, linux_configuration};
 
 #[test]

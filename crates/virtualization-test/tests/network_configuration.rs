@@ -1,8 +1,12 @@
 use std::net::{IpAddr, Ipv4Addr};
 
-use virtualization::NetworkDeviceConfiguration;
+use virtualization::network::NetworkDeviceConfiguration;
 use virtualization_test::guest_network;
-use vmnet_framework::{Error, Mode, Network, NetworkConfiguration, Return};
+use vmnet_framework::error::Error;
+use vmnet_framework::mode::Mode;
+use vmnet_framework::network::Network;
+use vmnet_framework::network_configuration::NetworkConfiguration;
+use vmnet_framework::r#return::Return;
 
 const IPPROTO_ICMP: u8 = 1;
 const IPPROTO_TCP: u8 = 6;

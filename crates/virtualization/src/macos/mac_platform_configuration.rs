@@ -1,8 +1,10 @@
 use std::fmt;
 
+use crate::boot_loader::PlatformConfiguration;
+use crate::error::Error;
+use crate::macos::{MacAuxiliaryStorage, MacHardwareModel, MacMachineIdentifier};
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, MacAuxiliaryStorage, MacHardwareModel, MacMachineIdentifier, PlatformConfiguration};
 
 /// [`VZMacPlatformConfiguration`](https://developer.apple.com/documentation/virtualization/vzmacplatformconfiguration)
 pub struct MacPlatformConfiguration {

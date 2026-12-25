@@ -8,7 +8,10 @@ use std::sync::mpsc;
 
 use dispatch2::DispatchQueue;
 use url::Url;
-use virtualization::{Error, LinuxBootLoader, VirtualMachine, VirtualMachineConfiguration};
+use virtualization::boot_loader::LinuxBootLoader;
+use virtualization::error::Error;
+use virtualization::virtual_machine::VirtualMachine;
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 
 fn main() -> Result<(), Error> {
   let kernel = std::env::args().nth(1).expect("usage: boot_linux <kernel>");

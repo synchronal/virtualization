@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::network::NetworkDeviceAttachment;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, NetworkDeviceAttachment};
 
 /// [`VZNATNetworkDeviceAttachment`](https://developer.apple.com/documentation/virtualization/vznatnetworkdeviceattachment)
 pub struct NATNetworkDeviceAttachment {

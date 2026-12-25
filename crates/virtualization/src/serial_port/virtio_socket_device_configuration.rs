@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, SocketDeviceConfiguration};
+use crate::serial_port::SocketDeviceConfiguration;
 
 /// [`VZVirtioSocketDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtiosocketdeviceconfiguration)
 pub struct VirtioSocketDeviceConfiguration {

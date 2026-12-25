@@ -1,4 +1,4 @@
-use virtualization::SecCertificate;
+use virtualization::security::SecCertificate;
 use virtualization_test::certificate;
 
 #[test]

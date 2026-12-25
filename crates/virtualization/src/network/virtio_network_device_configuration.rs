@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::network::NetworkDeviceConfiguration;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, NetworkDeviceConfiguration};
 
 /// [`VZVirtioNetworkDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtionetworkdeviceconfiguration)
 pub struct VirtioNetworkDeviceConfiguration {

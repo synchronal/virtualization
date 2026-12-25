@@ -1,7 +1,9 @@
-use disk_image_kit::{
-  ASIFCreationConfiguration, ASIFLayerCreationConfiguration, DiskImage, DiskImageBlockSize, DiskImageFormat,
-  DiskImageLayerType, Error, OpenConfiguration, OpenConfigurationMode, RAWCreationConfiguration,
+use disk_image_kit::creation_configuration::{
+  ASIFCreationConfiguration, ASIFLayerCreationConfiguration, RAWCreationConfiguration,
 };
+use disk_image_kit::disk_image::{DiskImage, DiskImageBlockSize, DiskImageFormat, DiskImageLayerType};
+use disk_image_kit::error::Error;
+use disk_image_kit::open_configuration::{OpenConfiguration, OpenConfigurationMode};
 use url::Url;
 use virtualization_test::{file, file_url, new_file_url};
 

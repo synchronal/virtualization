@@ -25,52 +25,53 @@
 //! reference fails with [`Error::Unsupported`].
 //!
 //! [vmnet]: https://developer.apple.com/documentation/vmnet
+//! [`Error`]: error::Error
+//! [`Error::Unsupported`]: error::Error::Unsupported
+//! [`Network`]: network::Network
+//! [`NetworkConfiguration::set_mtu`]: network_configuration::NetworkConfiguration::set_mtu
+//! [`Return`]: return::Return
 
-mod error;
-mod mode;
-mod network;
-mod network_configuration;
+pub mod error;
+pub mod mode;
+pub mod network;
+pub mod network_configuration;
 mod platform;
-mod r#return;
-
-pub use crate::error::Error;
-pub use crate::mode::Mode;
-pub use crate::network::Network;
-pub use crate::network_configuration::NetworkConfiguration;
-pub use crate::r#return::Return;
+pub mod r#return;
 
 // Neither reference type is `Send` or `Sync`, on macOS or off it.
 #[cfg(test)]
 apple_bridge_foundation::assert_auto_traits! {
   send_sync: [],
-  local: [Network, NetworkConfiguration],
+  local: [network::Network, network_configuration::NetworkConfiguration],
 }
 
 /// What another crate's bridge passes on, e.g. `virtualization`'s
 /// `VZVmnetNetworkDeviceAttachment(network:)`. Not for callers.
 #[doc(hidden)]
 pub mod bridge {
+  use crate::network::Network;
+
   /// The `vmnet-framework-sys` object behind `network`.
   #[cfg(target_os = "macos")]
-  pub fn network(network: &crate::Network) -> &vmnet_framework_sys::VmnetNetwork {
+  pub fn network(network: &Network) -> &vmnet_framework_sys::VmnetNetwork {
     &network.inner
   }
 
   /// A `Network` of the `vmnet-framework-sys` object another bridge returned.
   #[cfg(target_os = "macos")]
-  pub fn network_from(inner: vmnet_framework_sys::VmnetNetwork) -> crate::Network {
-    crate::Network { inner }
+  pub fn network_from(inner: vmnet_framework_sys::VmnetNetwork) -> Network {
+    Network { inner }
   }
 
   /// Off macOS no `Network` exists: this is never called.
   #[cfg(not(target_os = "macos"))]
-  pub fn network(network: &crate::Network) -> &crate::Network {
+  pub fn network(network: &Network) -> &Network {
     network
   }
 
   /// Off macOS no `Network` exists: this is never called.
   #[cfg(not(target_os = "macos"))]
-  pub fn network_from(network: crate::Network) -> crate::Network {
+  pub fn network_from(network: Network) -> Network {
     network
   }
 }

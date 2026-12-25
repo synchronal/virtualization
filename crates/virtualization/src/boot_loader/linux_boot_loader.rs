@@ -2,10 +2,11 @@ use std::fmt;
 
 use url::Url;
 
+use crate::boot_loader::BootLoader;
+use crate::error::Error;
 use crate::foundation;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{BootLoader, Error};
 
 /// [`VZLinuxBootLoader`](https://developer.apple.com/documentation/virtualization/vzlinuxbootloader)
 pub struct LinuxBootLoader {

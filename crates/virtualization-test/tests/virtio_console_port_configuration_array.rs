@@ -1,4 +1,4 @@
-use virtualization::{VirtioConsoleDeviceConfiguration, VirtioConsolePortConfiguration};
+use virtualization::serial_port::{VirtioConsoleDeviceConfiguration, VirtioConsolePortConfiguration};
 
 #[test]
 fn allocates_one_port_but_has_none_at_first() {

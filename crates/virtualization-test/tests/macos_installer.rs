@@ -3,7 +3,9 @@
 
 use dispatch2::{DispatchQueue, DispatchRetained};
 use url::Url;
-use virtualization::{ErrorCode, MacOSInstaller, VirtualMachine};
+use virtualization::error::ErrorCode;
+use virtualization::macos::MacOSInstaller;
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{assert_traps, completed, file, macos_machine, ns_error, on_queue};
 
 /// An installer for a machine from `macos_machine`, restoring from a file

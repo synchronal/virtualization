@@ -1,6 +1,6 @@
 //! `IOUSBHostDefinitions.h`, and the IOKit USB definitions its members take.
 
-use crate::Error;
+use crate::error::Error;
 use crate::platform::{self, ffi};
 
 /// [`IOUSBDeviceRequest`](https://developer.apple.com/documentation/kernel/iousbdevicerequest):

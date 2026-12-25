@@ -5,12 +5,16 @@ use std::sync::{Arc, Weak};
 use dispatch2::{DispatchQueue, DispatchRetained};
 use url::Url;
 
+use crate::directory_sharing::DirectorySharingDevice;
+use crate::error::Error;
+use crate::foundation;
+use crate::graphics::GraphicsDevice;
+use crate::network::NetworkDevice;
+use crate::other_devices::{MemoryBalloonDevice, USBController};
 use crate::platform::{self, ffi};
 use crate::sealed::{Sealed, bridge_cast_each};
-use crate::{
-  ConsoleDevice, DirectorySharingDevice, Error, GraphicsDevice, MemoryBalloonDevice, NetworkDevice, SocketDevice,
-  USBController, VirtualMachineConfiguration, foundation,
-};
+use crate::serial_port::{ConsoleDevice, SocketDevice};
+use crate::virtual_machine_configuration::VirtualMachineConfiguration;
 
 /// [`VZVirtualMachine`](https://developer.apple.com/documentation/virtualization/vzvirtualmachine)
 ///

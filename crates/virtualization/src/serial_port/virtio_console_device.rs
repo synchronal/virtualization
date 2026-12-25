@@ -4,7 +4,7 @@ use std::sync::{Arc, Weak};
 
 use crate::platform::ffi;
 use crate::sealed::Sealed;
-use crate::{ConsoleDevice, VirtioConsolePort, VirtioConsolePortArray};
+use crate::serial_port::{ConsoleDevice, VirtioConsolePort, VirtioConsolePortArray};
 
 /// [`VZVirtioConsoleDevice`](https://developer.apple.com/documentation/virtualization/vzvirtioconsoledevice)
 pub struct VirtioConsoleDevice {

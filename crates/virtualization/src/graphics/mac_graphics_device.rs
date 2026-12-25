@@ -1,6 +1,6 @@
 use std::fmt;
 
-use crate::GraphicsDevice;
+use crate::graphics::GraphicsDevice;
 use crate::platform::ffi;
 use crate::sealed::Sealed;
 

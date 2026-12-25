@@ -1,6 +1,6 @@
 use std::fmt;
 
-use crate::USBController;
+use crate::other_devices::USBController;
 use crate::platform::ffi;
 use crate::sealed::Sealed;
 

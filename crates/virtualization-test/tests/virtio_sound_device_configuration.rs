@@ -1,4 +1,4 @@
-use virtualization::{
+use virtualization::graphics::{
   AudioDeviceConfiguration, VirtioSoundDeviceConfiguration, VirtioSoundDeviceInputStreamConfiguration,
   VirtioSoundDeviceOutputStreamConfiguration,
 };

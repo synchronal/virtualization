@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use virtualization::{
+use virtualization::custom_virtio_devices::{
   CustomVirtioDeviceConfiguration, CustomVirtioDeviceConfigurationDelegate, CustomVirtioDeviceDelegateProvider,
 };
 use virtualization_test::serial_queue;

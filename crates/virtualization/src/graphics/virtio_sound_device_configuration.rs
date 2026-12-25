@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::graphics::{AudioDeviceConfiguration, VirtioSoundDeviceStreamConfiguration};
 use crate::platform::{self, ffi};
 use crate::sealed::{Sealed, bridge_cast_each, bridge_objects};
-use crate::{AudioDeviceConfiguration, Error, VirtioSoundDeviceStreamConfiguration};
 
 /// [`VZVirtioSoundDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtiosounddeviceconfiguration)
 pub struct VirtioSoundDeviceConfiguration {

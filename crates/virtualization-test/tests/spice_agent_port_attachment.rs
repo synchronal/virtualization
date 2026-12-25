@@ -1,6 +1,6 @@
-use virtualization::{
-  ConsolePortConfiguration, Error, SpiceAgentPortAttachment, VirtioConsoleDeviceConfiguration,
-  VirtioConsolePortConfiguration,
+use virtualization::error::Error;
+use virtualization::serial_port::{
+  ConsolePortConfiguration, SpiceAgentPortAttachment, VirtioConsoleDeviceConfiguration, VirtioConsolePortConfiguration,
 };
 use virtualization_test::linux_configuration;
 

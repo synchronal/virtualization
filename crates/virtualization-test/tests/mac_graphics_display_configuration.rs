@@ -2,9 +2,9 @@
 //! the screen a display is made for. That test needs a screen, so is named
 //! `screen::…`.
 
-use virtualization::{
-  CGSize, GraphicsDisplayConfiguration, MacGraphicsDisplayConfiguration, MainThreadMarker, NSScreen,
-};
+use virtualization::app_kit::{MainThreadMarker, NSScreen};
+use virtualization::core_graphics::CGSize;
+use virtualization::graphics::{GraphicsDisplayConfiguration, MacGraphicsDisplayConfiguration};
 use virtualization_test::main_thread_tests;
 
 fn has_the_size_and_density_it_was_made_with(_mtm: MainThreadMarker) {

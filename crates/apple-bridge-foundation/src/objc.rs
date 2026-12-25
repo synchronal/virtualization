@@ -28,7 +28,7 @@ pub use objc2_foundation::{
   NSArray, NSData, NSDictionary, NSError, NSFileHandle, NSMutableData, NSNull, NSNumber, NSString, NSURL, NSUUID,
 };
 
-use crate::PropertyListValue;
+use crate::property_list::PropertyListValue;
 
 /// A Foundation object, lent to Swift for one call.
 pub fn borrowed<T: objc2::Message>(object: &T) -> *const c_void {

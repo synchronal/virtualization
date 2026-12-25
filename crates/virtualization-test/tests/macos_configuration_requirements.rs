@@ -1,7 +1,7 @@
 //! The latest supported restore image's, fetched from Apple's catalog over
 //! the network.
 
-use virtualization::MacOSRestoreImage;
+use virtualization::macos::MacOSRestoreImage;
 use virtualization_test::{macos_requirements, restore_image};
 
 #[test]

@@ -1,4 +1,4 @@
-use virtualization::GenericMachineIdentifier;
+use virtualization::boot_loader::GenericMachineIdentifier;
 
 #[test]
 fn is_unique_when_new() {

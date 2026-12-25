@@ -94,7 +94,7 @@ pub(crate) struct VZUSBPassthroughDeviceConfiguration {
 }
 
 pub(crate) fn vz_usb_passthrough_device_configuration_init(
-  _device: &accessory_access::USBAccessory,
+  _device: &accessory_access::usb_accessory::USBAccessory,
 ) -> VZUSBPassthroughDeviceConfiguration {
   unreachable!("{GUARDED}")
 }

@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::directory_sharing::{DirectoryShare, SharedDirectory};
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{DirectoryShare, Error, SharedDirectory};
 
 /// [`VZSingleDirectoryShare`](https://developer.apple.com/documentation/virtualization/vzsingledirectoryshare)
 pub struct SingleDirectoryShare {

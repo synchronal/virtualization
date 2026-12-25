@@ -3,7 +3,7 @@
 
 use std::fmt;
 
-use crate::Error;
+use crate::error::Error;
 use crate::platform::{self, ffi};
 
 /// Proof of being on the main thread, where Swift's `@MainActor` members

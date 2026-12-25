@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, StorageDeviceAttachment, StorageDeviceConfiguration};
+use crate::storage::{StorageDeviceAttachment, StorageDeviceConfiguration};
 
 /// [`VZNVMExpressControllerDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vznvmexpresscontrollerdeviceconfiguration)
 pub struct NVMExpressControllerDeviceConfiguration {

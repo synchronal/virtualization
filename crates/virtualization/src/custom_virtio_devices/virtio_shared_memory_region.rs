@@ -1,7 +1,8 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::foundation::{self, MemoryPages};
 use crate::platform::ffi;
-use crate::{Error, MemoryPages, foundation};
 
 /// [`VZVirtioSharedMemoryRegion`](https://developer.apple.com/documentation/virtualization/vzvirtiosharedmemoryregion)
 pub struct VirtioSharedMemoryRegion {

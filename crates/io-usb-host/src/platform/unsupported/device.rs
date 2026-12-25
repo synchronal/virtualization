@@ -1,9 +1,10 @@
 use std::collections::BTreeMap;
 
+use apple_bridge_foundation::property_list::PropertyListValue;
 use dispatch2::DispatchQueue;
 
 use super::{GUARDED, Local, NSError, NSObject, Never, Retained};
-use crate::{DeviceMatchingDictionaryArguments, PropertyListValue};
+use crate::device::DeviceMatchingDictionaryArguments;
 
 pub(crate) struct IOUSBHostDevice {
   never: Never,

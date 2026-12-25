@@ -2,8 +2,10 @@ use std::fmt;
 
 use url::Url;
 
+use crate::error::Error;
+use crate::foundation::{self, OperatingSystemVersion};
+use crate::macos::MacOSConfigurationRequirements;
 use crate::platform::{self, ffi};
-use crate::{Error, MacOSConfigurationRequirements, OperatingSystemVersion, foundation};
 
 /// [`VZMacOSRestoreImage`](https://developer.apple.com/documentation/virtualization/vzmacosrestoreimage)
 pub struct MacOSRestoreImage {

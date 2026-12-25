@@ -1,7 +1,7 @@
 //! On the main thread, where AppKit's members run (`main_thread_tests`).
 //! Each needs a screen, so is named `screen::…`.
 
-use virtualization::{MainThreadMarker, NSScreen};
+use virtualization::app_kit::{MainThreadMarker, NSScreen};
 use virtualization_test::main_thread_tests;
 
 fn has_its_main_screen_among_its_screens(mtm: MainThreadMarker) {

@@ -1,6 +1,7 @@
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::ffi;
 use crate::sealed::{Sealed, bridge_copy};
-use crate::{Error, foundation};
 
 /// [`VZGuestProvisioningOptions`](https://developer.apple.com/documentation/virtualization/vzguestprovisioningoptions)
 pub trait GuestProvisioningOptions: Sealed {

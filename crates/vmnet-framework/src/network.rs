@@ -1,8 +1,9 @@
 use std::fmt;
 use std::net::{Ipv4Addr, Ipv6Addr};
 
+use crate::error::Error;
+use crate::network_configuration::NetworkConfiguration;
 use crate::platform::{self, ffi};
-use crate::{Error, NetworkConfiguration};
 
 /// [`vmnet_network_ref`](https://developer.apple.com/documentation/vmnet/vmnet_network_ref)
 pub struct Network {

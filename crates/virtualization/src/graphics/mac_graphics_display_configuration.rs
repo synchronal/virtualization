@@ -1,8 +1,11 @@
 use std::fmt;
 
+use crate::app_kit::NSScreen;
+use crate::core_graphics::CGSize;
+use crate::error::Error;
+use crate::graphics::GraphicsDisplayConfiguration;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{CGSize, Error, GraphicsDisplayConfiguration, NSScreen};
 
 /// [`VZMacGraphicsDisplayConfiguration`](https://developer.apple.com/documentation/virtualization/vzmacgraphicsdisplayconfiguration)
 pub struct MacGraphicsDisplayConfiguration {

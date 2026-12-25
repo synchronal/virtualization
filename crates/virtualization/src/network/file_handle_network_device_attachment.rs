@@ -1,9 +1,10 @@
 use std::fmt;
 use std::os::fd::{BorrowedFd, OwnedFd};
 
+use crate::error::Error;
+use crate::network::NetworkDeviceAttachment;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, NetworkDeviceAttachment};
 
 /// [`VZFileHandleNetworkDeviceAttachment`](https://developer.apple.com/documentation/virtualization/vzfilehandlenetworkdeviceattachment)
 ///

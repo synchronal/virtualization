@@ -1,9 +1,9 @@
 use std::fmt;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 
-use crate::error::returned;
+use crate::error::{Error, returned};
+use crate::mode::Mode;
 use crate::platform::{self, ffi};
-use crate::{Error, Mode};
 
 /// [`vmnet_network_configuration_ref`](https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_ref)
 pub struct NetworkConfiguration {

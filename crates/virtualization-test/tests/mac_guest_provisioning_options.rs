@@ -1,4 +1,6 @@
-use virtualization::{ErrorCode, GuestProvisioningOptions, MacGuestProvisioningOptions};
+use virtualization::error::ErrorCode;
+use virtualization::guest_provisioning_options::GuestProvisioningOptions;
+use virtualization::macos::MacGuestProvisioningOptions;
 use virtualization_test::ns_error;
 
 /// Options that validate: a full name, a username, and a password.

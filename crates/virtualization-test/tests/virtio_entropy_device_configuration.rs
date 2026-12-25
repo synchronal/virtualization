@@ -1,4 +1,5 @@
-use virtualization::{EntropyDeviceConfiguration, VirtioEntropyDeviceConfiguration, VirtualMachineConfiguration};
+use virtualization::other_devices::{EntropyDeviceConfiguration, VirtioEntropyDeviceConfiguration};
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{booting_machine, initial_ramdisk, linux_configuration, start};
 
 #[test]

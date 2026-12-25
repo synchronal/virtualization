@@ -1,7 +1,8 @@
 use std::fmt;
 
+use crate::boot_loader::EFISignatureList;
+use crate::error::Error;
 use crate::platform::{self, ffi};
-use crate::{EFISignatureList, Error};
 
 /// [`VZEFISignatureDatabaseConfiguration`](https://developer.apple.com/documentation/virtualization/vzefisignaturedatabaseconfiguration)
 ///

@@ -1,9 +1,11 @@
+use apple_bridge_foundation::mutable_data::NSMutableData;
 use dispatch2::{DispatchQueue, DispatchRetained};
 
+use crate::definitions::{DescriptorType, DeviceRequest, DeviceRequestRecipientValue, DeviceRequestTypeValue};
+use crate::error::Error;
 use crate::foundation;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{DescriptorType, DeviceRequest, DeviceRequestRecipientValue, DeviceRequestTypeValue, Error, NSMutableData};
 
 /// [`IOUSBHostObject`](https://developer.apple.com/documentation/iousbhost/iousbhostobject)
 pub trait Object: Sealed {

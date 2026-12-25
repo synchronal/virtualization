@@ -1,6 +1,10 @@
-use virtualization::{NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration, VmnetNetworkDeviceAttachment};
+use virtualization::network::{
+  NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration, VmnetNetworkDeviceAttachment,
+};
 use virtualization_test::{guest_network, linux_configuration};
-use vmnet_framework::{Mode, Network, NetworkConfiguration};
+use vmnet_framework::mode::Mode;
+use vmnet_framework::network::Network;
+use vmnet_framework::network_configuration::NetworkConfiguration;
 
 fn network() -> Network {
   Network::new(&NetworkConfiguration::new(Mode::Host).unwrap()).unwrap()

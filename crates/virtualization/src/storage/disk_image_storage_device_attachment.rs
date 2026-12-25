@@ -1,12 +1,13 @@
 use std::fmt;
 
-use disk_image_kit::DiskImage;
+use disk_image_kit::disk_image::DiskImage;
 use url::Url;
 
+use crate::error::Error;
 use crate::foundation;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, StorageDeviceAttachment};
+use crate::storage::StorageDeviceAttachment;
 
 /// [`VZDiskImageStorageDeviceAttachment`](https://developer.apple.com/documentation/virtualization/vzdiskimagestoragedeviceattachment)
 pub struct DiskImageStorageDeviceAttachment {

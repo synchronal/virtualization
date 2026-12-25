@@ -6,7 +6,7 @@ project.)
 
 - macOS 27.3+, Xcode, Rust 1.98+. Elsewhere, calls fail with
   `Error::Unsupported`.
-- Re-exported by [`virtualization`].
+- Used in the public API of [`virtualization`].
 
 Development and testing: see the [main README].
 

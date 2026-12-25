@@ -1,7 +1,7 @@
 use std::fmt;
 
-use crate::VirtioConsolePort;
 use crate::platform::ffi;
+use crate::serial_port::VirtioConsolePort;
 
 /// [`VZVirtioConsolePortArray`](https://developer.apple.com/documentation/virtualization/vzvirtioconsoleportarray)
 pub struct VirtioConsolePortArray {

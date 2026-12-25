@@ -3,10 +3,12 @@ use std::path::Path;
 
 use dispatch2::{DispatchQueue, DispatchRetained};
 use url::Url;
-use virtualization::{
-  DirectorySharingDeviceConfiguration, ErrorCode, MultipleDirectoryShare, SharedDirectory, SingleDirectoryShare,
-  VirtioFileSystemDeviceConfiguration, VirtualMachine,
+use virtualization::directory_sharing::{
+  DirectorySharingDeviceConfiguration, MultipleDirectoryShare, SharedDirectory, SingleDirectoryShare,
+  VirtioFileSystemDeviceConfiguration,
 };
+use virtualization::error::ErrorCode;
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{Console, booting_machine, directory, initial_ramdisk, linux_configuration, ns_error, start};
 
 #[test]

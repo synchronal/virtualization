@@ -1,8 +1,10 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::other_devices::USBDeviceConfiguration;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, StorageDeviceAttachment, StorageDeviceConfiguration, USBDeviceConfiguration};
+use crate::storage::{StorageDeviceAttachment, StorageDeviceConfiguration};
 
 /// [`VZUSBMassStorageDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzusbmassstoragedeviceconfiguration)
 pub struct USBMassStorageDeviceConfiguration {

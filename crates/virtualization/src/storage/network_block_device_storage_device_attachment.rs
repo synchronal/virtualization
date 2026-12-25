@@ -4,9 +4,11 @@ use std::sync::{Arc, Weak};
 
 use url::Url;
 
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{DiskSynchronizationMode, Error, StorageDeviceAttachment, foundation};
+use crate::storage::{DiskSynchronizationMode, StorageDeviceAttachment};
 
 /// [`VZNetworkBlockDeviceStorageDeviceAttachment`](https://developer.apple.com/documentation/virtualization/vznetworkblockdevicestoragedeviceattachment)
 pub struct NetworkBlockDeviceStorageDeviceAttachment {

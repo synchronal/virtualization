@@ -1,4 +1,5 @@
-use virtualization::{EFISignature, EFISignatureDatabaseConfiguration, EFISignatureList, SecCertificate};
+use virtualization::boot_loader::{EFISignature, EFISignatureDatabaseConfiguration, EFISignatureList};
+use virtualization::security::SecCertificate;
 use virtualization_test::certificate;
 
 /// A list of one hash, of 32 of `byte`.

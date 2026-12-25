@@ -2,9 +2,11 @@ use std::fmt;
 
 use url::Url;
 
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, SerialPortAttachment, foundation};
+use crate::serial_port::SerialPortAttachment;
 
 /// [`VZFileSerialPortAttachment`](https://developer.apple.com/documentation/virtualization/vzfileserialportattachment)
 pub struct FileSerialPortAttachment {

@@ -1,4 +1,4 @@
-use accessory_access::{
+use accessory_access::usb_accessory_matching_criteria::{
   USBAccessoryMatchingCriteria, USBAccessoryMatchingCriteriaDeviceMatchingCriteria,
   USBAccessoryMatchingCriteriaInterfaceMatchingCriteria, USBAccessoryMatchingCriteriaInterfaceMatchingOption,
 };

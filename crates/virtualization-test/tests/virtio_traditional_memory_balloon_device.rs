@@ -1,7 +1,8 @@
-use virtualization::{
-  VirtioTraditionalMemoryBalloonDevice, VirtioTraditionalMemoryBalloonDeviceConfiguration, VirtualMachine,
-  VirtualMachineConfiguration,
+use virtualization::other_devices::{
+  VirtioTraditionalMemoryBalloonDevice, VirtioTraditionalMemoryBalloonDeviceConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{
   Console, assert_traps, booting_machine, initial_ramdisk, linux_configuration, on_queue, serial_queue, start,
   taken_off_queue,

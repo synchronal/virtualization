@@ -1,4 +1,4 @@
-use virtualization::VirtioDeviceSpecificConfiguration;
+use virtualization::custom_virtio_devices::VirtioDeviceSpecificConfiguration;
 
 #[test]
 fn has_the_data_it_was_made_with() {

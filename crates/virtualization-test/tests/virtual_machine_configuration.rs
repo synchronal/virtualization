@@ -1,7 +1,9 @@
-use virtualization::{
-  DiskImageStorageDeviceAttachment, ErrorCode, LinuxBootLoader, StorageDeviceConfiguration,
-  VirtioBlockDeviceConfiguration, VirtualMachineConfiguration,
+use virtualization::boot_loader::LinuxBootLoader;
+use virtualization::error::ErrorCode;
+use virtualization::storage::{
+  DiskImageStorageDeviceAttachment, StorageDeviceConfiguration, VirtioBlockDeviceConfiguration,
 };
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{disk_image, file, ns_error};
 
 fn storage_device(name: &str) -> VirtioBlockDeviceConfiguration {

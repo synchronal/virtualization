@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, SerialPortAttachment};
+use crate::serial_port::SerialPortAttachment;
 
 /// [`VZSpiceAgentPortAttachment`](https://developer.apple.com/documentation/virtualization/vzspiceagentportattachment)
 pub struct SpiceAgentPortAttachment {

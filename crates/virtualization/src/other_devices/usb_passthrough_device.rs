@@ -1,8 +1,10 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::foundation;
+use crate::other_devices::{USBDevice, USBPassthroughDeviceConfiguration};
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, USBDevice, USBPassthroughDeviceConfiguration, foundation};
 
 /// [`VZUSBPassthroughDevice`](https://developer.apple.com/documentation/virtualization/vzusbpassthroughdevice)
 pub struct USBPassthroughDevice {

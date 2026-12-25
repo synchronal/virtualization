@@ -1,7 +1,8 @@
 use std::io::Write;
 
-use virtualization::{
-  ConsoleDeviceConfiguration, ConsolePortConfiguration, ErrorCode, VirtioConsoleDeviceConfiguration,
+use virtualization::error::ErrorCode;
+use virtualization::serial_port::{
+  ConsoleDeviceConfiguration, ConsolePortConfiguration, VirtioConsoleDeviceConfiguration,
   VirtioConsolePortConfiguration,
 };
 use virtualization_test::{booting_machine, console_attachment, initial_ramdisk, linux_configuration, ns_error, start};

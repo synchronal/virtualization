@@ -2,8 +2,9 @@ use std::fmt;
 
 use dispatch2::DispatchQueue;
 
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::ffi;
-use crate::{Error, foundation};
 
 /// [`AAUSBAccessory`](https://developer.apple.com/documentation/accessoryaccess/aausbaccessory)
 pub struct USBAccessory {
@@ -31,7 +32,7 @@ impl USBAccessory {
   pub fn open(
     &self,
     service_queue: Option<&DispatchQueue>,
-    completion_handler: impl FnOnce(Result<io_usb_host::Device, Error>) + Send + 'static,
+    completion_handler: impl FnOnce(Result<io_usb_host::device::Device, Error>) + Send + 'static,
   ) {
     self.inner.aa_open(service_queue, move |result| {
       completion_handler(

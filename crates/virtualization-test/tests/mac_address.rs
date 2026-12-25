@@ -1,4 +1,4 @@
-use virtualization::MACAddress;
+use virtualization::network::MACAddress;
 
 #[test]
 fn has_the_ethernet_address_it_was_made_with() {

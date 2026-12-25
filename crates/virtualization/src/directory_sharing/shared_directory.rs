@@ -2,7 +2,7 @@ use std::fmt;
 
 use url::Url;
 
-use crate::Error;
+use crate::error::Error;
 use crate::foundation;
 use crate::platform::{self, ffi};
 

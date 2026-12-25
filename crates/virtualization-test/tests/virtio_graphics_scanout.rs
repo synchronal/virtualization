@@ -3,11 +3,14 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use dispatch2::{DispatchQueue, DispatchRetained};
-use virtualization::{
-  CGSize, ErrorCode, GraphicsDevice, GraphicsDisplay, GraphicsDisplayObserver, VirtioGraphicsDevice,
-  VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanout, VirtioGraphicsScanoutConfiguration, VirtualMachine,
-  VirtualMachineConfiguration,
+use virtualization::core_graphics::CGSize;
+use virtualization::error::ErrorCode;
+use virtualization::graphics::{
+  GraphicsDevice, GraphicsDisplay, GraphicsDisplayObserver, VirtioGraphicsDevice, VirtioGraphicsDeviceConfiguration,
+  VirtioGraphicsScanout, VirtioGraphicsScanoutConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{
   assert_traps, booting_machine, initial_ramdisk, linux_configuration, ns_error, on_queue, serial_queue, start,
   taken_off_queue,

@@ -1,4 +1,4 @@
-use virtualization::HostAudioInputStreamSource;
+use virtualization::graphics::HostAudioInputStreamSource;
 
 #[test]
 fn a_clone_is_the_same_object() {

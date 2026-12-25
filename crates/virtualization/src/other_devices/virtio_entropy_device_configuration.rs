@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::other_devices::EntropyDeviceConfiguration;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{EntropyDeviceConfiguration, Error};
 
 /// [`VZVirtioEntropyDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtioentropydeviceconfiguration)
 pub struct VirtioEntropyDeviceConfiguration {

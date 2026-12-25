@@ -4,11 +4,13 @@ use std::sync::{Arc, Weak};
 
 use dispatch2::{DispatchQueue, DispatchRetained};
 
-use crate::platform::ffi;
-use crate::{
-  Error, GuestMemoryMapping, NegotiatedVirtioFeatureSet, VirtioDeviceSpecificConfiguration, VirtioQueue,
-  VirtioSharedMemoryRegion, foundation,
+use crate::custom_virtio_devices::{
+  NegotiatedVirtioFeatureSet, VirtioDeviceSpecificConfiguration, VirtioQueue, VirtioSharedMemoryRegion,
 };
+use crate::error::Error;
+use crate::foundation;
+use crate::guest_memory_mapping::GuestMemoryMapping;
+use crate::platform::ffi;
 
 /// [`VZCustomVirtioDevice`](https://developer.apple.com/documentation/virtualization/vzcustomvirtiodevice)
 ///

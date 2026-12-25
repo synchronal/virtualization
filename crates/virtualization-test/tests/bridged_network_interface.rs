@@ -1,4 +1,4 @@
-use virtualization::BridgedNetworkInterface;
+use virtualization::network::BridgedNetworkInterface;
 
 #[test]
 fn lists_the_hosts_interfaces_by_their_distinct_bsd_names() {

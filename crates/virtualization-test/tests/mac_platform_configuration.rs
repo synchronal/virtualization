@@ -1,7 +1,7 @@
-use virtualization::{
-  ErrorCode, MacAuxiliaryStorage, MacMachineIdentifier, MacPlatformConfiguration, PlatformConfiguration,
-  VirtualMachineConfiguration,
-};
+use virtualization::boot_loader::PlatformConfiguration;
+use virtualization::error::ErrorCode;
+use virtualization::macos::{MacAuxiliaryStorage, MacMachineIdentifier, MacPlatformConfiguration};
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{
   file_url, mac_auxiliary_storage, mac_hardware_model, macos_configuration, macos_requirements, ns_error,
 };

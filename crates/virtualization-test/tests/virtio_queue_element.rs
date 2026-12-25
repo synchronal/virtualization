@@ -1,6 +1,6 @@
 use std::sync::mpsc;
 
-use virtualization::VirtioQueueElement;
+use virtualization::custom_virtio_devices::VirtioQueueElement;
 use virtualization_test::{
   CustomDevice, CustomDeviceMachine, ENTROPY, READ_HWRNG, assert_traps, custom_device_machine, fill_with_entropy, start,
 };

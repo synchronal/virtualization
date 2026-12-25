@@ -1,4 +1,6 @@
-use virtualization::{NATNetworkDeviceAttachment, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration};
+use virtualization::network::{
+  NATNetworkDeviceAttachment, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration,
+};
 
 #[test]
 fn is_the_attachment_of_the_device_it_was_given_to() {

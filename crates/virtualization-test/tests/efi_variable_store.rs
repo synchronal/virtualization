@@ -1,7 +1,8 @@
-use virtualization::{
+use virtualization::boot_loader::{
   EFISignature, EFISignatureDatabaseConfiguration, EFISignatureList, EFIVariableStore,
-  EFIVariableStoreInitializationOptions, SecCertificate,
+  EFIVariableStoreInitializationOptions,
 };
+use virtualization::security::SecCertificate;
 use virtualization_test::{certificate, file_url, new_file_url, ns_error, variable_store};
 
 #[test]

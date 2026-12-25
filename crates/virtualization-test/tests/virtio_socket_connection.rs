@@ -1,4 +1,4 @@
-use virtualization::VirtioSocketConnection;
+use virtualization::serial_port::VirtioSocketConnection;
 use virtualization_test::{
   add_socket_device, booting_machine, connect_once_listening, initial_ramdisk_with_programs, start, vsock_listening,
 };

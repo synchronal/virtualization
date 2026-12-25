@@ -1,10 +1,12 @@
+use apple_bridge_foundation::mutable_data::NSMutableData;
 use dispatch2::{DispatchQueue, DispatchRetained};
 
 use super::{
   IOUSBDescriptorType, IOUSBDeviceRequestRecipientValue, IOUSBDeviceRequestTypeValue, IOUSBHostAbortOption, NSError,
   NSObject, Retained,
 };
-use crate::{CompletionHandler, DeviceRequest, NSMutableData};
+use crate::definitions::DeviceRequest;
+use crate::object::CompletionHandler;
 
 pub(crate) fn iousbhost_object_destroy(this: &NSObject) {
   this.never()

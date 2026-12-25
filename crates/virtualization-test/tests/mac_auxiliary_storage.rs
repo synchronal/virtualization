@@ -1,4 +1,4 @@
-use virtualization::{MacAuxiliaryStorage, MacAuxiliaryStorageInitializationOptions};
+use virtualization::macos::{MacAuxiliaryStorage, MacAuxiliaryStorageInitializationOptions};
 use virtualization_test::{file_url, mac_hardware_model, new_file_url, ns_error};
 
 #[test]

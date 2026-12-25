@@ -4,7 +4,7 @@ pub(crate) type DiskImageKitNil = Never;
 pub(crate) type DiskImageKitError = Never;
 
 /// `crate::error` reads what DiskImageKit threw on macOS.
-impl From<Never> for crate::Error {
+impl From<Never> for crate::error::Error {
   fn from(never: Never) -> Self {
     match never {}
   }

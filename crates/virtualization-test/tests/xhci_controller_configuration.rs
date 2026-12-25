@@ -1,6 +1,5 @@
-use virtualization::{
-  USBControllerConfiguration, USBDeviceConfiguration, USBMassStorageDeviceConfiguration, XHCIControllerConfiguration,
-};
+use virtualization::other_devices::{USBControllerConfiguration, USBDeviceConfiguration, XHCIControllerConfiguration};
+use virtualization::storage::USBMassStorageDeviceConfiguration;
 use virtualization_test::{linux_configuration, usb_mass_storage_device_configuration};
 
 #[test]

@@ -1,4 +1,4 @@
-use virtualization::{BootLoader, LinuxBootLoader};
+use virtualization::boot_loader::{BootLoader, LinuxBootLoader};
 use virtualization_test::file_url;
 
 #[test]

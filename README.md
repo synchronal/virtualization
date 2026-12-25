@@ -68,7 +68,8 @@ forbids `unsafe`.
 | `apple-bridge-build` | Build scripts shared by `-sys` crates: generates swift-bridge's glue, builds the Swift package, and links it. |
 | `virtualization-test` | Integration test suites, and the owner of `examples/`. Not published. |
 
-Depend on `virtualization`, plus the safe crates whose types you use with it.
+Depend on `virtualization`, plus the safe crates whose types you use with it,
+and `apple-bridge-foundation` if you name one of its types.
 
 ## Development
 

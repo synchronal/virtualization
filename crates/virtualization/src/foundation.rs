@@ -6,7 +6,7 @@ use std::fmt;
 use url::Url;
 use uuid::Uuid;
 
-use crate::Error;
+use crate::error::Error;
 use crate::platform::{self, ffi};
 
 /// `NSURL(string:)`.
@@ -63,8 +63,8 @@ impl From<ffi::BridgedOperatingSystemVersion> for OperatingSystemVersion {
 }
 
 /// [`NSPageSize()`](https://developer.apple.com/documentation/foundation/nspagesize()):
-/// what [`VirtioSharedMemoryRegion`](crate::VirtioSharedMemoryRegion) aligns
-/// offsets and sizes to.
+/// what [`VirtioSharedMemoryRegion`](crate::custom_virtio_devices::VirtioSharedMemoryRegion)
+/// aligns offsets and sizes to.
 pub fn ns_page_size() -> Result<usize, Error> {
   platform::supported()?;
 
@@ -74,7 +74,7 @@ pub fn ns_page_size() -> Result<usize, Error> {
 /// Host memory from
 /// [`NSAllocateMemoryPages(_:)`](https://developer.apple.com/documentation/foundation/nsallocatememorypages(_:)),
 /// page-aligned, for
-/// [`VirtioSharedMemoryRegion::map_memory`](crate::VirtioSharedMemoryRegion::map_memory).
+/// [`VirtioSharedMemoryRegion::map_memory`](crate::custom_virtio_devices::VirtioSharedMemoryRegion::map_memory).
 /// `NSDeallocateMemoryPages(_:_:)` frees it once nothing holds it, a region it
 /// is mapped into included.
 ///

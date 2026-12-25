@@ -1,6 +1,10 @@
 use std::net::{Ipv4Addr, Ipv6Addr};
 
-use vmnet_framework::{Error, Mode, Network, NetworkConfiguration, Return};
+use vmnet_framework::error::Error;
+use vmnet_framework::mode::Mode;
+use vmnet_framework::network::Network;
+use vmnet_framework::network_configuration::NetworkConfiguration;
+use vmnet_framework::r#return::Return;
 
 fn network(mode: Mode) -> Network {
   Network::new(&NetworkConfiguration::new(mode).unwrap()).unwrap()

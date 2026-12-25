@@ -1,6 +1,6 @@
-use virtualization::{
-  ErrorCode, SocketDeviceConfiguration, VirtioSocketDeviceConfiguration, VirtualMachineConfiguration,
-};
+use virtualization::error::ErrorCode;
+use virtualization::serial_port::{SocketDeviceConfiguration, VirtioSocketDeviceConfiguration};
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{add_socket_device, booting_machine, initial_ramdisk, linux_configuration, ns_error, start};
 
 #[test]

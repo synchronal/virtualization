@@ -1,6 +1,6 @@
 use std::fmt;
 
-use crate::VirtioQueueElement;
+use crate::custom_virtio_devices::VirtioQueueElement;
 use crate::platform::ffi;
 
 /// [`VZVirtioQueue`](https://developer.apple.com/documentation/virtualization/vzvirtioqueue)

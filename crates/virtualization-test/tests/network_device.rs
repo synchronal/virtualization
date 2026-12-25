@@ -1,7 +1,7 @@
-use virtualization::{
+use virtualization::network::{
   NATNetworkDeviceAttachment, NetworkDevice, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration,
-  VirtualMachine,
 };
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{
   assert_traps, booting_machine, initial_ramdisk, linux_configuration, on_queue, serial_queue, start, taken_off_queue,
 };

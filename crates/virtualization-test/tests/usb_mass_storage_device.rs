@@ -1,8 +1,9 @@
 use uuid::Uuid;
-use virtualization::{
-  USBController, USBControllerConfiguration, USBDevice, USBDeviceConfiguration, USBMassStorageDevice, XHCIController,
+use virtualization::other_devices::{
+  USBController, USBControllerConfiguration, USBDevice, USBDeviceConfiguration, XHCIController,
   XHCIControllerConfiguration,
 };
+use virtualization::storage::USBMassStorageDevice;
 use virtualization_test::{
   booting_machine, completed, initial_ramdisk, on_queue, start, usb_mass_storage_device_configuration,
   with_usb_mass_storage_device, xhci_controller,

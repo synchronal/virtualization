@@ -1,19 +1,22 @@
 use std::fmt;
 
+use vmnet_framework::network::Network;
+
+use crate::error::Error;
+use crate::network::NetworkDeviceAttachment;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, NetworkDeviceAttachment};
 
 /// [`VZVmnetNetworkDeviceAttachment`](https://developer.apple.com/documentation/virtualization/vzvmnetnetworkdeviceattachment)
 ///
-/// A `vmnet_network_ref` is [`vmnet_framework::Network`].
+/// A `vmnet_network_ref` is [`vmnet_framework::network::Network`].
 pub struct VmnetNetworkDeviceAttachment {
   inner: ffi::VZVmnetNetworkDeviceAttachment,
 }
 
 impl VmnetNetworkDeviceAttachment {
   /// [`init(network:)`](https://developer.apple.com/documentation/virtualization/vzvmnetnetworkdeviceattachment/init(network:))
-  pub fn new(network: &vmnet_framework::Network) -> Result<Self, Error> {
+  pub fn new(network: &Network) -> Result<Self, Error> {
     platform::supported()?;
 
     Ok(Self {
@@ -22,7 +25,7 @@ impl VmnetNetworkDeviceAttachment {
   }
 
   /// [`network`](https://developer.apple.com/documentation/virtualization/vzvmnetnetworkdeviceattachment/network)
-  pub fn network(&self) -> vmnet_framework::Network {
+  pub fn network(&self) -> Network {
     vmnet_framework::bridge::network_from(self.inner.vz_network())
   }
 }

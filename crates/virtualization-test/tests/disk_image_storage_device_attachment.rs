@@ -1,11 +1,10 @@
-use disk_image_kit::{
-  ASIFCreationConfiguration, ASIFLayerCreationConfiguration, DiskImage, DiskImageBlockSize, DiskImageLayerType,
-  OpenConfiguration, OpenConfigurationMode,
-};
+use disk_image_kit::creation_configuration::{ASIFCreationConfiguration, ASIFLayerCreationConfiguration};
+use disk_image_kit::disk_image::{DiskImage, DiskImageBlockSize, DiskImageLayerType};
+use disk_image_kit::open_configuration::{OpenConfiguration, OpenConfigurationMode};
 use url::Url;
-use virtualization::{
-  DiskImageCachingMode, DiskImageStorageDeviceAttachment, DiskImageSynchronizationMode, ErrorCode,
-  VirtioBlockDeviceConfiguration,
+use virtualization::error::ErrorCode;
+use virtualization::storage::{
+  DiskImageCachingMode, DiskImageStorageDeviceAttachment, DiskImageSynchronizationMode, VirtioBlockDeviceConfiguration,
 };
 use virtualization_test::{
   booting_machine, disk_image, file, file_url, initial_ramdisk, new_file_url, ns_error, start, stop,

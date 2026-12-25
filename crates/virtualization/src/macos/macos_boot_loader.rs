@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::boot_loader::BootLoader;
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{BootLoader, Error};
 
 /// [`VZMacOSBootLoader`](https://developer.apple.com/documentation/virtualization/vzmacosbootloader)
 pub struct MacOSBootLoader {

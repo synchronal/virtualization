@@ -1,4 +1,6 @@
-use virtualization::{BootLoader, LinuxBootLoader, MacOSBootLoader, VirtualMachineConfiguration};
+use virtualization::boot_loader::{BootLoader, LinuxBootLoader};
+use virtualization::macos::MacOSBootLoader;
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 
 #[test]
 fn is_the_boot_loader_of_the_configuration_it_was_given_to() {

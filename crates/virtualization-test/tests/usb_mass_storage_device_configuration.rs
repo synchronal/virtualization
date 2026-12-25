@@ -1,7 +1,8 @@
 use uuid::Uuid;
-use virtualization::{
-  DiskImageStorageDeviceAttachment, StorageDeviceConfiguration, USBDeviceConfiguration,
-  USBMassStorageDeviceConfiguration, VirtioBlockDeviceConfiguration,
+use virtualization::other_devices::USBDeviceConfiguration;
+use virtualization::storage::{
+  DiskImageStorageDeviceAttachment, StorageDeviceConfiguration, USBMassStorageDeviceConfiguration,
+  VirtioBlockDeviceConfiguration,
 };
 use virtualization_test::{disk_image, linux_configuration, usb_mass_storage_device_configuration};
 

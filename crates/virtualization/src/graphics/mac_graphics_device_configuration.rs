@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::graphics::{GraphicsDeviceConfiguration, MacGraphicsDisplayConfiguration};
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, GraphicsDeviceConfiguration, MacGraphicsDisplayConfiguration};
 
 /// [`VZMacGraphicsDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzmacgraphicsdeviceconfiguration)
 pub struct MacGraphicsDeviceConfiguration {

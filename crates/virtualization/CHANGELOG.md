@@ -13,6 +13,12 @@
 ### Breaking changes
 
 - Raise the minimum macOS version from 27.0 to 27.3.
+- Remove all re-exports from the crate root and make its modules public. Import
+  each item from its module, such as
+  `virtualization::virtual_machine::VirtualMachine` or
+  `virtualization::graphics::MacGraphicsDisplay`.
+- Remove the re-export of `NSError`. Add a dependency on
+  `apple-bridge-foundation` and import `apple_bridge_foundation::error::NSError`.
 - All `VirtualMachine` methods except `queue`, and all methods on its devices,
   now assert that they run on the machine's dispatch queue and trap otherwise.
   Previously, Virtualization enforced this for only some methods. In

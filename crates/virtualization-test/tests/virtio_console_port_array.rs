@@ -1,7 +1,7 @@
-use virtualization::{
+use virtualization::serial_port::{
   VirtioConsoleDevice, VirtioConsoleDeviceConfiguration, VirtioConsolePortArray, VirtioConsolePortConfiguration,
-  VirtualMachine,
 };
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{linux_configuration, on_queue, serial_queue};
 
 /// Runs `check` on the ports of a machine's console device, configured with

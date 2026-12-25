@@ -1,6 +1,6 @@
 //! Foundation's types across the bridge: errors.
 
-use crate::Error;
+use crate::error::Error;
 use crate::platform::ffi;
 
 /// An `NSError` AccessoryAccess failed with.

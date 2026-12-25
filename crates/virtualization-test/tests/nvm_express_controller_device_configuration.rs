@@ -1,4 +1,4 @@
-use virtualization::{
+use virtualization::storage::{
   DiskImageStorageDeviceAttachment, NVMExpressControllerDeviceConfiguration, StorageDeviceConfiguration,
   VirtioBlockDeviceConfiguration,
 };

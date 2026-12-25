@@ -1,14 +1,19 @@
 use std::fmt;
 
+use crate::boot_loader::{BootLoader, PlatformConfiguration};
+use crate::custom_virtio_devices::CustomVirtioDeviceConfiguration;
+use crate::directory_sharing::DirectorySharingDeviceConfiguration;
+use crate::error::Error;
+use crate::foundation;
+use crate::graphics::{
+  AudioDeviceConfiguration, GraphicsDeviceConfiguration, KeyboardConfiguration, PointingDeviceConfiguration,
+};
+use crate::network::NetworkDeviceConfiguration;
+use crate::other_devices::{EntropyDeviceConfiguration, MemoryBalloonDeviceConfiguration, USBControllerConfiguration};
 use crate::platform::{self, ffi};
 use crate::sealed::{bridge_cast_each, bridge_objects};
-use crate::{
-  AudioDeviceConfiguration, BootLoader, ConsoleDeviceConfiguration, CustomVirtioDeviceConfiguration,
-  DirectorySharingDeviceConfiguration, EntropyDeviceConfiguration, Error, GraphicsDeviceConfiguration,
-  KeyboardConfiguration, MemoryBalloonDeviceConfiguration, NetworkDeviceConfiguration, PlatformConfiguration,
-  PointingDeviceConfiguration, SerialPortConfiguration, SocketDeviceConfiguration, StorageDeviceConfiguration,
-  USBControllerConfiguration, foundation,
-};
+use crate::serial_port::{ConsoleDeviceConfiguration, SerialPortConfiguration, SocketDeviceConfiguration};
+use crate::storage::StorageDeviceConfiguration;
 
 /// [`VZVirtualMachineConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtualmachineconfiguration)
 pub struct VirtualMachineConfiguration {

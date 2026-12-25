@@ -1,6 +1,6 @@
 use std::fmt;
 
-use crate::NetworkDeviceAttachment;
+use crate::network::NetworkDeviceAttachment;
 use crate::platform::ffi;
 
 /// [`VZNetworkDevice`](https://developer.apple.com/documentation/virtualization/vznetworkdevice)

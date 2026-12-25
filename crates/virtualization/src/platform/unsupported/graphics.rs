@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use super::{BridgedCGSize, BridgedThrown, GUARDED, Local, NSObject, NSScreen, Never, Retained};
-use crate::GraphicsDisplayObserver;
+use crate::graphics::GraphicsDisplayObserver;
 
 pub(crate) fn vz_graphics_device_displays(this: &NSObject) -> Vec<Retained<NSObject>> {
   this.never()

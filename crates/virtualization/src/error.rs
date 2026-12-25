@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-pub use apple_bridge_foundation::NSError;
+use apple_bridge_foundation::error::NSError;
 use url::Url;
 
 use crate::platform::{self, ffi};

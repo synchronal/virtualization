@@ -1,5 +1,6 @@
-use virtualization::{
-  ErrorCode, GraphicsDeviceConfiguration, VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanoutConfiguration,
+use virtualization::error::ErrorCode;
+use virtualization::graphics::{
+  GraphicsDeviceConfiguration, VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanoutConfiguration,
 };
 use virtualization_test::{guest_pci_devices, linux_configuration, ns_error};
 

@@ -1,8 +1,10 @@
 use std::fmt;
 
+use crate::directory_sharing::{DirectoryShare, DirectorySharingDeviceConfiguration};
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{DirectoryShare, DirectorySharingDeviceConfiguration, Error, foundation};
 
 /// [`VZVirtioFileSystemDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtiofilesystemdeviceconfiguration)
 pub struct VirtioFileSystemDeviceConfiguration {

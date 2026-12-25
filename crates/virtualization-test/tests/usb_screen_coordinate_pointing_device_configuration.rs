@@ -1,4 +1,4 @@
-use virtualization::{PointingDeviceConfiguration, USBScreenCoordinatePointingDeviceConfiguration};
+use virtualization::graphics::{PointingDeviceConfiguration, USBScreenCoordinatePointingDeviceConfiguration};
 use virtualization_test::{guest_pci_devices, linux_configuration};
 
 #[test]

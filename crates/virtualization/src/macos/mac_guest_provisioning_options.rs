@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::guest_provisioning_options::GuestProvisioningOptions;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, GuestProvisioningOptions};
 
 /// [`VZMacGuestProvisioningOptions`](https://developer.apple.com/documentation/virtualization/vzmacguestprovisioningoptions)
 ///

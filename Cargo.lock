@@ -588,6 +588,7 @@ name = "virtualization-test"
 version = "0.1.1"
 dependencies = [
  "accessory-access",
+ "apple-bridge-foundation",
  "disk-image-kit",
  "dispatch2",
  "io-usb-host",

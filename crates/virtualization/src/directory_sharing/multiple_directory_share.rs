@@ -1,9 +1,11 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
+use crate::directory_sharing::{DirectoryShare, SharedDirectory};
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{DirectoryShare, Error, SharedDirectory, foundation};
 
 /// [`VZMultipleDirectoryShare`](https://developer.apple.com/documentation/virtualization/vzmultipledirectoryshare)
 ///

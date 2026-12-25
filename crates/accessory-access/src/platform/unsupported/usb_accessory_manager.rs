@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use super::{AAUSBAccessory, AAUSBAccessoryMatchingCriteria, GUARDED, NSError, Never, Retained};
-use crate::USBAccessoryListener;
+use crate::usb_accessory_listener::USBAccessoryListener;
 
 pub(crate) struct AAUSBAccessoryManager {
   never: Never,

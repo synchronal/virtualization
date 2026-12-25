@@ -49,199 +49,141 @@
 //! fails with [`Error::Unsupported`].
 //!
 //! [Virtualization]: https://developer.apple.com/documentation/virtualization
+//! [`CGSize`]: core_graphics::CGSize
+//! [`CustomVirtioDevice`]: custom_virtio_devices::CustomVirtioDevice
+//! [`Error::Unsupported`]: error::Error::Unsupported
+//! [`MacOSInstaller`]: macos::MacOSInstaller
+//! [`MainThreadMarker`]: app_kit::MainThreadMarker
+//! [`MemoryPages`]: foundation::MemoryPages
+//! [`NSScreen`]: app_kit::NSScreen
+//! [`OperatingSystemVersion`]: foundation::OperatingSystemVersion
+//! [`SecCertificate`]: security::SecCertificate
+//! [`USBMassStorageDeviceConfiguration`]: storage::USBMassStorageDeviceConfiguration
+//! [`VirtualMachine`]: virtual_machine::VirtualMachine
 
-mod app_kit;
-mod boot_loader;
-mod core_graphics;
-mod custom_virtio_devices;
-mod directory_sharing;
-mod error;
-mod foundation;
-mod graphics;
-mod guest_memory_mapping;
-mod guest_provisioning_options;
-mod macos;
-mod network;
-mod other_devices;
+pub mod app_kit;
+pub mod boot_loader;
+pub mod core_graphics;
+pub mod custom_virtio_devices;
+pub mod directory_sharing;
+pub mod error;
+pub mod foundation;
+pub mod graphics;
+pub mod guest_memory_mapping;
+pub mod guest_provisioning_options;
+pub mod macos;
+pub mod network;
+pub mod other_devices;
 mod platform;
 mod sealed;
-mod security;
-mod serial_port;
-mod storage;
-mod virtual_machine;
-mod virtual_machine_configuration;
-mod virtual_machine_view;
-
-pub use crate::app_kit::{MainThreadMarker, NSScreen};
-pub use crate::boot_loader::{
-  BootLoader, EFIBootLoader, EFISignature, EFISignatureDatabaseConfiguration, EFISignatureList, EFIVariableStore,
-  EFIVariableStoreInitializationOptions, GenericMachineIdentifier, GenericPlatformConfiguration, LinuxBootLoader,
-  PlatformConfiguration,
-};
-pub use crate::core_graphics::CGSize;
-pub use crate::custom_virtio_devices::{
-  CustomVirtioDevice, CustomVirtioDeviceConfiguration, CustomVirtioDeviceConfigurationDelegate,
-  CustomVirtioDeviceDelegate, CustomVirtioDeviceDelegateProvider, CustomVirtioDeviceProvider,
-  NegotiatedVirtioFeatureSet, VirtioDeviceSpecificConfiguration, VirtioFeatureSet, VirtioQueue, VirtioQueueElement,
-  VirtioSharedMemoryRegion, VirtioSharedMemoryRegionConfiguration,
-};
-pub use crate::directory_sharing::{
-  DirectoryShare, DirectorySharingDevice, DirectorySharingDeviceConfiguration, MultipleDirectoryShare, SharedDirectory,
-  SingleDirectoryShare, VirtioFileSystemDevice, VirtioFileSystemDeviceConfiguration,
-};
-pub use crate::error::{Error, ErrorCode, NSError, error_domain};
-pub use crate::foundation::{MemoryPages, OperatingSystemVersion, ns_page_size};
-pub use crate::graphics::{
-  AudioDeviceConfiguration, AudioInputStreamSource, AudioOutputStreamSink, GraphicsDevice, GraphicsDeviceConfiguration,
-  GraphicsDisplay, GraphicsDisplayConfiguration, GraphicsDisplayObserver, HostAudioInputStreamSource,
-  HostAudioOutputStreamSink, KeyboardConfiguration, MacGraphicsDevice, MacGraphicsDeviceConfiguration,
-  MacGraphicsDisplay, MacGraphicsDisplayConfiguration, MacKeyboardConfiguration, MacTrackpadConfiguration,
-  PointingDeviceConfiguration, USBKeyboardConfiguration, USBScreenCoordinatePointingDeviceConfiguration,
-  VirtioGraphicsDevice, VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanout, VirtioGraphicsScanoutConfiguration,
-  VirtioSoundDeviceConfiguration, VirtioSoundDeviceInputStreamConfiguration,
-  VirtioSoundDeviceOutputStreamConfiguration, VirtioSoundDeviceStreamConfiguration,
-};
-pub use crate::guest_memory_mapping::GuestMemoryMapping;
-pub use crate::guest_provisioning_options::GuestProvisioningOptions;
-pub use crate::macos::{
-  MacAuxiliaryStorage, MacAuxiliaryStorageInitializationOptions, MacGuestProvisioningOptions, MacHardwareModel,
-  MacMachineIdentifier, MacOSBootLoader, MacOSConfigurationRequirements, MacOSInstaller, MacOSRestoreImage,
-  MacOSVirtualMachineStartOptions, MacPlatformConfiguration,
-};
-pub use crate::network::{
-  BridgedNetworkDeviceAttachment, BridgedNetworkInterface, FileHandleNetworkDeviceAttachment, MACAddress,
-  NATNetworkDeviceAttachment, NetworkDevice, NetworkDeviceAttachment, NetworkDeviceConfiguration,
-  VirtioNetworkDeviceConfiguration, VmnetNetworkDeviceAttachment,
-};
-pub use crate::other_devices::{
-  EntropyDeviceConfiguration, MemoryBalloonDevice, MemoryBalloonDeviceConfiguration, USBController,
-  USBControllerConfiguration, USBControllerDelegate, USBDevice, USBDeviceConfiguration, USBPassthroughDevice,
-  USBPassthroughDeviceConfiguration, VirtioEntropyDeviceConfiguration, VirtioTraditionalMemoryBalloonDevice,
-  VirtioTraditionalMemoryBalloonDeviceConfiguration, XHCIController, XHCIControllerConfiguration,
-};
-pub use crate::security::SecCertificate;
-pub use crate::serial_port::{
-  ConsoleDevice, ConsoleDeviceConfiguration, ConsolePortConfiguration, FileHandleSerialPortAttachment,
-  FileSerialPortAttachment, SerialPortAttachment, SerialPortConfiguration, SocketDevice, SocketDeviceConfiguration,
-  SpiceAgentPortAttachment, VirtioConsoleDevice, VirtioConsoleDeviceConfiguration, VirtioConsoleDeviceDelegate,
-  VirtioConsoleDeviceSerialPortConfiguration, VirtioConsolePort, VirtioConsolePortArray,
-  VirtioConsolePortConfiguration, VirtioConsolePortConfigurationArray, VirtioSocketConnection, VirtioSocketDevice,
-  VirtioSocketDeviceConfiguration, VirtioSocketListener, VirtioSocketListenerDelegate,
-};
-pub use crate::storage::{
-  DiskBlockDeviceStorageDeviceAttachment, DiskImageCachingMode, DiskImageStorageDeviceAttachment,
-  DiskImageSynchronizationMode, DiskSynchronizationMode, NVMExpressControllerDeviceConfiguration,
-  NetworkBlockDeviceStorageDeviceAttachment, NetworkBlockDeviceStorageDeviceAttachmentDelegate, StorageDevice,
-  StorageDeviceAttachment, StorageDeviceConfiguration, USBMassStorageDevice, USBMassStorageDeviceConfiguration,
-  VirtioBlockDeviceConfiguration,
-};
-pub use crate::virtual_machine::{
-  VirtualMachine, VirtualMachineDelegate, VirtualMachineStartOptions, VirtualMachineState,
-};
-pub use crate::virtual_machine_configuration::VirtualMachineConfiguration;
-pub use crate::virtual_machine_view::{VirtualMachineView, VirtualMachineViewAdaptor};
+pub mod security;
+pub mod serial_port;
+pub mod storage;
+pub mod virtual_machine;
+pub mod virtual_machine_configuration;
+pub mod virtual_machine_view;
 
 // Each class is `Send + Sync` off macOS exactly where virtualization-sys makes
 // it so on macOS.
 #[cfg(test)]
 apple_bridge_foundation::assert_auto_traits! {
   send_sync: [
-    CustomVirtioDevice,
-    EFISignature,
-    EFISignatureDatabaseConfiguration,
-    EFISignatureList,
-    MacGuestProvisioningOptions,
-    MacOSInstaller,
-    MemoryPages,
-    SecCertificate,
-    VirtioQueue,
-    VirtioQueueElement,
-    VirtioSharedMemoryRegion,
-    VirtualMachine,
-    VirtualMachineViewAdaptor,
+    boot_loader::EFISignature,
+    boot_loader::EFISignatureDatabaseConfiguration,
+    boot_loader::EFISignatureList,
+    custom_virtio_devices::CustomVirtioDevice,
+    custom_virtio_devices::VirtioQueue,
+    custom_virtio_devices::VirtioQueueElement,
+    custom_virtio_devices::VirtioSharedMemoryRegion,
+    foundation::MemoryPages,
+    macos::MacGuestProvisioningOptions,
+    macos::MacOSInstaller,
+    security::SecCertificate,
+    virtual_machine::VirtualMachine,
+    virtual_machine_view::VirtualMachineViewAdaptor,
   ],
   local: [
-    BridgedNetworkDeviceAttachment,
-    BridgedNetworkInterface,
-    CustomVirtioDeviceConfiguration,
-    CustomVirtioDeviceDelegateProvider,
-    DiskBlockDeviceStorageDeviceAttachment,
-    DiskImageStorageDeviceAttachment,
-    EFIBootLoader,
-    EFIVariableStore,
-    FileHandleNetworkDeviceAttachment,
-    FileHandleSerialPortAttachment,
-    FileSerialPortAttachment,
-    GenericMachineIdentifier,
-    GenericPlatformConfiguration,
-    GuestMemoryMapping,
-    HostAudioInputStreamSource,
-    HostAudioOutputStreamSink,
-    LinuxBootLoader,
-    MACAddress,
-    MacAuxiliaryStorage,
-    MacGraphicsDevice,
-    MacGraphicsDeviceConfiguration,
-    MacGraphicsDisplay,
-    MacGraphicsDisplayConfiguration,
-    MacHardwareModel,
-    MacKeyboardConfiguration,
-    MacMachineIdentifier,
-    MacOSBootLoader,
-    MacOSConfigurationRequirements,
-    MacOSRestoreImage,
-    MacOSVirtualMachineStartOptions,
-    MacPlatformConfiguration,
-    MacTrackpadConfiguration,
-    MainThreadMarker,
-    MultipleDirectoryShare,
-    NATNetworkDeviceAttachment,
-    NSScreen,
-    NVMExpressControllerDeviceConfiguration,
-    NegotiatedVirtioFeatureSet,
-    NetworkBlockDeviceStorageDeviceAttachment,
-    NetworkDevice,
-    SharedDirectory,
-    SingleDirectoryShare,
-    SpiceAgentPortAttachment,
-    USBKeyboardConfiguration,
-    USBMassStorageDevice,
-    USBMassStorageDeviceConfiguration,
-    USBPassthroughDevice,
-    USBPassthroughDeviceConfiguration,
-    USBScreenCoordinatePointingDeviceConfiguration,
-    VirtioBlockDeviceConfiguration,
-    VirtioConsoleDevice,
-    VirtioConsoleDeviceConfiguration,
-    VirtioConsoleDeviceSerialPortConfiguration,
-    VirtioConsolePort,
-    VirtioConsolePortArray,
-    VirtioConsolePortConfiguration,
-    VirtioConsolePortConfigurationArray,
-    VirtioDeviceSpecificConfiguration,
-    VirtioEntropyDeviceConfiguration,
-    VirtioFeatureSet,
-    VirtioFileSystemDevice,
-    VirtioFileSystemDeviceConfiguration,
-    VirtioGraphicsDevice,
-    VirtioGraphicsDeviceConfiguration,
-    VirtioGraphicsScanout,
-    VirtioGraphicsScanoutConfiguration,
-    VirtioNetworkDeviceConfiguration,
-    VirtioSharedMemoryRegionConfiguration,
-    VirtioSocketConnection,
-    VirtioSocketDevice,
-    VirtioSocketDeviceConfiguration,
-    VirtioSocketListener,
-    VirtioSoundDeviceConfiguration,
-    VirtioSoundDeviceInputStreamConfiguration,
-    VirtioSoundDeviceOutputStreamConfiguration,
-    VirtioTraditionalMemoryBalloonDevice,
-    VirtioTraditionalMemoryBalloonDeviceConfiguration,
-    VirtualMachineConfiguration,
-    VirtualMachineView,
-    VmnetNetworkDeviceAttachment,
-    XHCIController,
-    XHCIControllerConfiguration,
+    app_kit::MainThreadMarker,
+    app_kit::NSScreen,
+    boot_loader::EFIBootLoader,
+    boot_loader::EFIVariableStore,
+    boot_loader::GenericMachineIdentifier,
+    boot_loader::GenericPlatformConfiguration,
+    boot_loader::LinuxBootLoader,
+    custom_virtio_devices::CustomVirtioDeviceConfiguration,
+    custom_virtio_devices::CustomVirtioDeviceDelegateProvider,
+    custom_virtio_devices::NegotiatedVirtioFeatureSet,
+    custom_virtio_devices::VirtioDeviceSpecificConfiguration,
+    custom_virtio_devices::VirtioFeatureSet,
+    custom_virtio_devices::VirtioSharedMemoryRegionConfiguration,
+    directory_sharing::MultipleDirectoryShare,
+    directory_sharing::SharedDirectory,
+    directory_sharing::SingleDirectoryShare,
+    directory_sharing::VirtioFileSystemDevice,
+    directory_sharing::VirtioFileSystemDeviceConfiguration,
+    graphics::HostAudioInputStreamSource,
+    graphics::HostAudioOutputStreamSink,
+    graphics::MacGraphicsDevice,
+    graphics::MacGraphicsDeviceConfiguration,
+    graphics::MacGraphicsDisplay,
+    graphics::MacGraphicsDisplayConfiguration,
+    graphics::MacKeyboardConfiguration,
+    graphics::MacTrackpadConfiguration,
+    graphics::USBKeyboardConfiguration,
+    graphics::USBScreenCoordinatePointingDeviceConfiguration,
+    graphics::VirtioGraphicsDevice,
+    graphics::VirtioGraphicsDeviceConfiguration,
+    graphics::VirtioGraphicsScanout,
+    graphics::VirtioGraphicsScanoutConfiguration,
+    graphics::VirtioSoundDeviceConfiguration,
+    graphics::VirtioSoundDeviceInputStreamConfiguration,
+    graphics::VirtioSoundDeviceOutputStreamConfiguration,
+    guest_memory_mapping::GuestMemoryMapping,
+    macos::MacAuxiliaryStorage,
+    macos::MacHardwareModel,
+    macos::MacMachineIdentifier,
+    macos::MacOSBootLoader,
+    macos::MacOSConfigurationRequirements,
+    macos::MacOSRestoreImage,
+    macos::MacOSVirtualMachineStartOptions,
+    macos::MacPlatformConfiguration,
+    network::BridgedNetworkDeviceAttachment,
+    network::BridgedNetworkInterface,
+    network::FileHandleNetworkDeviceAttachment,
+    network::MACAddress,
+    network::NATNetworkDeviceAttachment,
+    network::NetworkDevice,
+    network::VirtioNetworkDeviceConfiguration,
+    network::VmnetNetworkDeviceAttachment,
+    other_devices::USBPassthroughDevice,
+    other_devices::USBPassthroughDeviceConfiguration,
+    other_devices::VirtioEntropyDeviceConfiguration,
+    other_devices::VirtioTraditionalMemoryBalloonDevice,
+    other_devices::VirtioTraditionalMemoryBalloonDeviceConfiguration,
+    other_devices::XHCIController,
+    other_devices::XHCIControllerConfiguration,
+    serial_port::FileHandleSerialPortAttachment,
+    serial_port::FileSerialPortAttachment,
+    serial_port::SpiceAgentPortAttachment,
+    serial_port::VirtioConsoleDevice,
+    serial_port::VirtioConsoleDeviceConfiguration,
+    serial_port::VirtioConsoleDeviceSerialPortConfiguration,
+    serial_port::VirtioConsolePort,
+    serial_port::VirtioConsolePortArray,
+    serial_port::VirtioConsolePortConfiguration,
+    serial_port::VirtioConsolePortConfigurationArray,
+    serial_port::VirtioSocketConnection,
+    serial_port::VirtioSocketDevice,
+    serial_port::VirtioSocketDeviceConfiguration,
+    serial_port::VirtioSocketListener,
+    storage::DiskBlockDeviceStorageDeviceAttachment,
+    storage::DiskImageStorageDeviceAttachment,
+    storage::NVMExpressControllerDeviceConfiguration,
+    storage::NetworkBlockDeviceStorageDeviceAttachment,
+    storage::USBMassStorageDevice,
+    storage::USBMassStorageDeviceConfiguration,
+    storage::VirtioBlockDeviceConfiguration,
+    virtual_machine_configuration::VirtualMachineConfiguration,
+    virtual_machine_view::VirtualMachineView,
   ],
 }

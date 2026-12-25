@@ -18,9 +18,10 @@ pub use self::virtio_traditional_memory_balloon_device::VirtioTraditionalMemoryB
 pub use self::virtio_traditional_memory_balloon_device_configuration::VirtioTraditionalMemoryBalloonDeviceConfiguration;
 pub use self::xhci_controller::XHCIController;
 pub use self::xhci_controller_configuration::XHCIControllerConfiguration;
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::ffi;
 use crate::sealed::{Sealed, bridge_cast_each, bridge_copy, bridge_objects};
-use crate::{Error, foundation};
 
 /// [`VZEntropyDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzentropydeviceconfiguration)
 pub trait EntropyDeviceConfiguration: Sealed {

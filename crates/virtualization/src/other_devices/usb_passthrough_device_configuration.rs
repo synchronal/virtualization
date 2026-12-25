@@ -1,19 +1,22 @@
 use std::fmt;
 
+use accessory_access::usb_accessory::USBAccessory;
+
+use crate::error::Error;
+use crate::other_devices::USBDeviceConfiguration;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, USBDeviceConfiguration};
 
 /// [`VZUSBPassthroughDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzusbpassthroughdeviceconfiguration)
 ///
-/// An `AAUSBAccessory` is [`accessory_access::USBAccessory`].
+/// An `AAUSBAccessory` is [`accessory_access::usb_accessory::USBAccessory`].
 pub struct USBPassthroughDeviceConfiguration {
   pub(crate) inner: ffi::VZUSBPassthroughDeviceConfiguration,
 }
 
 impl USBPassthroughDeviceConfiguration {
   /// [`init(device:)`](https://developer.apple.com/documentation/virtualization/vzusbpassthroughdeviceconfiguration/init(device:))
-  pub fn new(device: &accessory_access::USBAccessory) -> Result<Self, Error> {
+  pub fn new(device: &USBAccessory) -> Result<Self, Error> {
     platform::supported()?;
 
     Ok(Self {

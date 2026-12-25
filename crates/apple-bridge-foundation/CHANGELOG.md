@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Breaking changes
+
+- Remove all re-exports from the crate root and make its modules public. Import
+  `error::NSError`, `mutable_data::NSMutableData`, and
+  `property_list::PropertyListValue`.
+
 ## v0.1.2
 
 - Replace two `unsafe` blocks with objc2's safe APIs: `NSMutableData`'s

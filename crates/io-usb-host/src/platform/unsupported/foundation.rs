@@ -30,7 +30,7 @@ pub(crate) struct NSError {
 }
 
 /// `crate::foundation` reads an `NSError` through objc2 on macOS.
-impl From<&NSError> for crate::NSError {
+impl From<&NSError> for apple_bridge_foundation::error::NSError {
   fn from(error: &NSError) -> Self {
     match error.never {}
   }

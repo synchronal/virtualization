@@ -1,4 +1,6 @@
-use virtualization::{EFISignature, EFISignatureList, ErrorCode, SecCertificate};
+use virtualization::boot_loader::{EFISignature, EFISignatureList};
+use virtualization::error::ErrorCode;
+use virtualization::security::SecCertificate;
 use virtualization_test::{certificate, file, file_url, ns_error};
 
 #[test]

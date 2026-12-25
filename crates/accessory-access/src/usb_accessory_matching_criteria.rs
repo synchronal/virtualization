@@ -1,8 +1,10 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
+use apple_bridge_foundation::property_list::PropertyListValue;
+
+use crate::error::Error;
 use crate::platform::{self, ffi};
-use crate::{Error, PropertyListValue};
 
 /// [`AAUSBAccessoryMatchingCriteria`](https://developer.apple.com/documentation/accessoryaccess/aausbaccessorymatchingcriteria)
 pub struct USBAccessoryMatchingCriteria {

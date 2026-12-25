@@ -23,7 +23,7 @@
 //!   it is unregistered: AccessoryAccess knows a listener by its object, so
 //!   the bridge passes it the same one for the same `Arc`.
 //! - A `[String: any Sendable]` is a `BTreeMap` of [`PropertyListValue`]s.
-//!   `IOUSBHostDevice` is [`io_usb_host::Device`], and a dispatch queue
+//!   `IOUSBHostDevice` is [`io_usb_host::device::Device`], and a dispatch queue
 //!   [`dispatch2`]'s.
 //! - A completion handler is a closure.
 //! - An enum has an `Unknown(rawValue)` case, for one newer than this crate.
@@ -37,30 +37,27 @@
 //! fails with [`Error::Unsupported`].
 //!
 //! [AccessoryAccess]: https://developer.apple.com/documentation/accessoryaccess
-
-mod error;
+//! [`Error::Unsupported`]: error::Error::Unsupported
+//! [`PropertyListValue`]: apple_bridge_foundation::property_list::PropertyListValue
+//! [`USBAccessory`]: usb_accessory::USBAccessory
+//! [`USBAccessoryMatchingCriteria`]: usb_accessory_matching_criteria::USBAccessoryMatchingCriteria
+//! [`USBAccessoryMatchingCriteriaInterfaceMatchingOption`]: usb_accessory_matching_criteria::USBAccessoryMatchingCriteriaInterfaceMatchingOption
+pub mod error;
 mod foundation;
 mod platform;
-mod usb_accessory;
-mod usb_accessory_listener;
-mod usb_accessory_manager;
-mod usb_accessory_matching_criteria;
-
-pub use apple_bridge_foundation::PropertyListValue;
-
-pub use crate::error::{Error, ErrorCode, NSError, error_domain};
-pub use crate::usb_accessory::USBAccessory;
-pub use crate::usb_accessory_listener::USBAccessoryListener;
-pub use crate::usb_accessory_manager::USBAccessoryManager;
-pub use crate::usb_accessory_matching_criteria::{
-  USBAccessoryMatchingCriteria, USBAccessoryMatchingCriteriaDeviceMatchingCriteria,
-  USBAccessoryMatchingCriteriaInterfaceMatchingCriteria, USBAccessoryMatchingCriteriaInterfaceMatchingOption,
-};
+pub mod usb_accessory;
+pub mod usb_accessory_listener;
+pub mod usb_accessory_manager;
+pub mod usb_accessory_matching_criteria;
 
 // Every class is `Sendable`, so `Send + Sync`, on macOS or off it.
 #[cfg(test)]
 apple_bridge_foundation::assert_auto_traits! {
-  send_sync: [USBAccessory, USBAccessoryManager, USBAccessoryMatchingCriteria],
+  send_sync: [
+    usb_accessory::USBAccessory,
+    usb_accessory_manager::USBAccessoryManager,
+    usb_accessory_matching_criteria::USBAccessoryMatchingCriteria,
+  ],
   local: [],
 }
 
@@ -68,15 +65,17 @@ apple_bridge_foundation::assert_auto_traits! {
 /// `VZUSBPassthroughDeviceConfiguration(device:)`. Not for callers.
 #[doc(hidden)]
 pub mod bridge {
+  use crate::usb_accessory::USBAccessory;
+
   /// The `accessory-access-sys` object behind `usb_accessory`.
   #[cfg(target_os = "macos")]
-  pub fn usb_accessory(usb_accessory: &crate::USBAccessory) -> &accessory_access_sys::AAUSBAccessory {
+  pub fn usb_accessory(usb_accessory: &USBAccessory) -> &accessory_access_sys::AAUSBAccessory {
     &usb_accessory.inner
   }
 
   /// Off macOS no `USBAccessory` exists: this is never called.
   #[cfg(not(target_os = "macos"))]
-  pub fn usb_accessory(usb_accessory: &crate::USBAccessory) -> &crate::USBAccessory {
+  pub fn usb_accessory(usb_accessory: &USBAccessory) -> &USBAccessory {
     usb_accessory
   }
 }

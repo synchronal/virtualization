@@ -1,6 +1,6 @@
 use std::os::fd::{AsRawFd, OwnedFd};
 
-use virtualization::FileHandleSerialPortAttachment;
+use virtualization::serial_port::FileHandleSerialPortAttachment;
 
 #[test]
 fn has_the_file_handles_it_was_given() {

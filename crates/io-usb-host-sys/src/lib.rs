@@ -31,12 +31,12 @@ use std::collections::BTreeMap;
 use std::ffi::c_void;
 use std::ptr::{self, NonNull};
 
-use apple_bridge_foundation::PropertyListValue;
 use apple_bridge_foundation::objc::{
   AnyObject, NSArray, NSData, NSDictionary, NSNumber, NSString, borrowed, borrowed_or_nil, ns_data_bytes,
   property_list_dictionary, retained, retained_or_nil,
 };
 pub use apple_bridge_foundation::objc::{NSError, NSMutableData, NSObject, Retained};
+use apple_bridge_foundation::property_list::PropertyListValue;
 use dispatch2::{DispatchQueue, DispatchRetained};
 
 pub use self::ffi::{

@@ -1,8 +1,9 @@
 use std::fs::File;
 use std::os::fd::{AsRawFd, OwnedFd};
 
-use virtualization::{
-  DiskBlockDeviceStorageDeviceAttachment, DiskImageStorageDeviceAttachment, DiskSynchronizationMode, ErrorCode,
+use virtualization::error::ErrorCode;
+use virtualization::storage::{
+  DiskBlockDeviceStorageDeviceAttachment, DiskImageStorageDeviceAttachment, DiskSynchronizationMode,
   StorageDeviceConfiguration, VirtioBlockDeviceConfiguration,
 };
 use virtualization_test::{

@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::graphics::KeyboardConfiguration;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, KeyboardConfiguration};
 
 /// [`VZMacKeyboardConfiguration`](https://developer.apple.com/documentation/virtualization/vzmackeyboardconfiguration)
 pub struct MacKeyboardConfiguration {

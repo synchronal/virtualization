@@ -1,6 +1,7 @@
 //! Fetching asks Apple's catalog, over the network.
 
-use virtualization::{ErrorCode, MacOSRestoreImage};
+use virtualization::error::ErrorCode;
+use virtualization::macos::MacOSRestoreImage;
 use virtualization_test::{file, file_url, ns_error, restore_image};
 
 #[test]

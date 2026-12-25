@@ -37,9 +37,11 @@ pub use self::virtio_graphics_scanout_configuration::VirtioGraphicsScanoutConfig
 pub use self::virtio_sound_device_configuration::VirtioSoundDeviceConfiguration;
 pub use self::virtio_sound_device_input_stream_configuration::VirtioSoundDeviceInputStreamConfiguration;
 pub use self::virtio_sound_device_output_stream_configuration::VirtioSoundDeviceOutputStreamConfiguration;
+use crate::core_graphics::CGSize;
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::ffi;
 use crate::sealed::{Sealed, bridge_cast_each, bridge_copy};
-use crate::{CGSize, Error, foundation};
 
 /// [`VZGraphicsDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzgraphicsdeviceconfiguration)
 pub trait GraphicsDeviceConfiguration: Sealed {

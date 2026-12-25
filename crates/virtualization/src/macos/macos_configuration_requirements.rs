@@ -1,6 +1,6 @@
 use std::fmt;
 
-use crate::MacHardwareModel;
+use crate::macos::MacHardwareModel;
 use crate::platform::ffi;
 
 /// [`VZMacOSConfigurationRequirements`](https://developer.apple.com/documentation/virtualization/vzmacosconfigurationrequirements)

@@ -1,4 +1,4 @@
-use virtualization::MacMachineIdentifier;
+use virtualization::macos::MacMachineIdentifier;
 
 #[test]
 fn is_unique_when_new() {

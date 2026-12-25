@@ -1,6 +1,6 @@
-use virtualization::{
-  BridgedNetworkDeviceAttachment, BridgedNetworkInterface, ErrorCode, NetworkDeviceConfiguration,
-  VirtioNetworkDeviceConfiguration,
+use virtualization::error::ErrorCode;
+use virtualization::network::{
+  BridgedNetworkDeviceAttachment, BridgedNetworkInterface, NetworkDeviceConfiguration, VirtioNetworkDeviceConfiguration,
 };
 use virtualization_test::{linux_configuration, ns_error};
 

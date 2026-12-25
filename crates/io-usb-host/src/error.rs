@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-pub use apple_bridge_foundation::NSError;
+use apple_bridge_foundation::error::NSError;
 
 #[derive(Debug)]
 #[non_exhaustive]

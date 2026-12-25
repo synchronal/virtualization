@@ -1,4 +1,7 @@
-use virtualization::{ErrorCode, MemoryBalloonDeviceConfiguration, VirtioTraditionalMemoryBalloonDeviceConfiguration};
+use virtualization::error::ErrorCode;
+use virtualization::other_devices::{
+  MemoryBalloonDeviceConfiguration, VirtioTraditionalMemoryBalloonDeviceConfiguration,
+};
 use virtualization_test::{linux_configuration, ns_error};
 
 #[test]

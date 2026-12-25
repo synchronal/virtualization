@@ -1,7 +1,8 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::ffi;
-use crate::{Error, foundation};
 
 /// [`VZVirtioQueueElement`](https://developer.apple.com/documentation/virtualization/vzvirtioqueueelement)
 pub struct VirtioQueueElement {

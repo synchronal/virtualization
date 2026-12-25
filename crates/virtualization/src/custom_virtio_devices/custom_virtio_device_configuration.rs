@@ -1,10 +1,11 @@
 use std::fmt;
 
-use crate::platform::{self, ffi};
-use crate::{
-  CustomVirtioDeviceProvider, Error, VirtioDeviceSpecificConfiguration, VirtioFeatureSet,
+use crate::custom_virtio_devices::{
+  CustomVirtioDeviceProvider, VirtioDeviceSpecificConfiguration, VirtioFeatureSet,
   VirtioSharedMemoryRegionConfiguration,
 };
+use crate::error::Error;
+use crate::platform::{self, ffi};
 
 /// [`VZCustomVirtioDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzcustomvirtiodeviceconfiguration)
 pub struct CustomVirtioDeviceConfiguration {

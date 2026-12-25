@@ -1,4 +1,6 @@
-use virtualization::{ErrorCode, MacGuestProvisioningOptions, MacOSVirtualMachineStartOptions, VirtualMachineState};
+use virtualization::error::ErrorCode;
+use virtualization::macos::{MacGuestProvisioningOptions, MacOSVirtualMachineStartOptions};
+use virtualization::virtual_machine::VirtualMachineState;
 use virtualization_test::{completed, macos_machine, ns_error, on_queue, stop};
 
 /// Guest provisioning options that validate.

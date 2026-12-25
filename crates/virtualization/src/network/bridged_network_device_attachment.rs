@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::network::{BridgedNetworkInterface, NetworkDeviceAttachment};
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{BridgedNetworkInterface, Error, NetworkDeviceAttachment};
 
 /// [`VZBridgedNetworkDeviceAttachment`](https://developer.apple.com/documentation/virtualization/vzbridgednetworkdeviceattachment)
 pub struct BridgedNetworkDeviceAttachment {

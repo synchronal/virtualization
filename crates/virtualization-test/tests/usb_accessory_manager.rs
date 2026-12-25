@@ -6,9 +6,11 @@ use std::sync::Arc;
 use std::sync::mpsc;
 use std::time::Duration;
 
-use accessory_access::{
-  Error, ErrorCode, USBAccessoryListener, USBAccessoryManager, USBAccessoryMatchingCriteria,
-  USBAccessoryMatchingCriteriaDeviceMatchingCriteria,
+use accessory_access::error::{Error, ErrorCode};
+use accessory_access::usb_accessory_listener::USBAccessoryListener;
+use accessory_access::usb_accessory_manager::USBAccessoryManager;
+use accessory_access::usb_accessory_matching_criteria::{
+  USBAccessoryMatchingCriteria, USBAccessoryMatchingCriteriaDeviceMatchingCriteria,
 };
 
 struct Listener;

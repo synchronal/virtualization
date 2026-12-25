@@ -1,4 +1,4 @@
-use virtualization::{KeyboardConfiguration, MacKeyboardConfiguration};
+use virtualization::graphics::{KeyboardConfiguration, MacKeyboardConfiguration};
 use virtualization_test::{guest_pci_devices, linux_configuration};
 
 #[test]

@@ -1,8 +1,10 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, StorageDeviceAttachment, StorageDeviceConfiguration, foundation};
+use crate::storage::{StorageDeviceAttachment, StorageDeviceConfiguration};
 
 /// [`VZVirtioBlockDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtioblockdeviceconfiguration)
 pub struct VirtioBlockDeviceConfiguration {

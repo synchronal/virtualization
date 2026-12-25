@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use crate::USBAccessory;
+use crate::usb_accessory::USBAccessory;
 
 /// [`AAUSBAccessoryListener`](https://developer.apple.com/documentation/accessoryaccess/aausbaccessorylistener)
 ///

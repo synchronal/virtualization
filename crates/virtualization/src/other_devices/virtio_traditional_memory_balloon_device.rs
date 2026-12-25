@@ -1,6 +1,6 @@
 use std::fmt;
 
-use crate::MemoryBalloonDevice;
+use crate::other_devices::MemoryBalloonDevice;
 use crate::platform::ffi;
 use crate::sealed::Sealed;
 

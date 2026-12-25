@@ -2,9 +2,11 @@ use std::fmt;
 
 use url::Url;
 
+use crate::boot_loader::EFISignatureDatabaseConfiguration;
+use crate::error::Error;
 use crate::foundation;
 use crate::platform::{self, ffi};
-use crate::{EFISignatureDatabaseConfiguration, Error, SecCertificate};
+use crate::security::SecCertificate;
 
 /// [`VZEFIVariableStore`](https://developer.apple.com/documentation/virtualization/vzefivariablestore)
 pub struct EFIVariableStore {

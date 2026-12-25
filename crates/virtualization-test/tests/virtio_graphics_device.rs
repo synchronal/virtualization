@@ -1,7 +1,8 @@
-use virtualization::{
+use virtualization::graphics::{
   GraphicsDevice, VirtioGraphicsDevice, VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanout,
-  VirtioGraphicsScanoutConfiguration, VirtualMachine,
+  VirtioGraphicsScanoutConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{linux_configuration, on_queue, serial_queue};
 
 /// Runs `check` on the graphics device of a machine with one, of one

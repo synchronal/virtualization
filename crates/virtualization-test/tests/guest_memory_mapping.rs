@@ -1,7 +1,7 @@
 use std::io::Write;
 use std::sync::{Arc, Mutex};
 
-use virtualization::GuestMemoryMapping;
+use virtualization::guest_memory_mapping::GuestMemoryMapping;
 use virtualization_test::{CustomDevice, custom_device_machine, fill_with_entropy, start};
 
 /// Reports where the guest's RAM starts, waits for a line on the console, then

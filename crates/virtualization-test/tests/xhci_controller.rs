@@ -2,10 +2,13 @@ use std::sync::Arc;
 
 use dispatch2::{DispatchQueue, DispatchRetained};
 use uuid::Uuid;
-use virtualization::{
-  ErrorCode, USBController, USBControllerConfiguration, USBControllerDelegate, USBDevice, USBDeviceConfiguration,
-  USBMassStorageDevice, VirtualMachine, XHCIController, XHCIControllerConfiguration,
+use virtualization::error::ErrorCode;
+use virtualization::other_devices::{
+  USBController, USBControllerConfiguration, USBControllerDelegate, USBDevice, USBDeviceConfiguration, XHCIController,
+  XHCIControllerConfiguration,
 };
+use virtualization::storage::USBMassStorageDevice;
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{
   Console, assert_traps, booting_machine, completed, initial_ramdisk, ns_error, on_queue, start, taken_off_queue,
   usb_mass_storage_device_configuration, with_usb_mass_storage_device, xhci_controller,

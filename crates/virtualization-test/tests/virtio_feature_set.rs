@@ -1,4 +1,4 @@
-use virtualization::CustomVirtioDeviceConfiguration;
+use virtualization::custom_virtio_devices::CustomVirtioDeviceConfiguration;
 
 /// Virtualization keeps `VIRTIO_F_VERSION_1` (bit 32) mandatory.
 #[test]

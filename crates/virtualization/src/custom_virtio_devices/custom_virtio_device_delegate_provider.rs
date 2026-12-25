@@ -4,9 +4,10 @@ use std::sync::{Arc, Weak};
 
 use dispatch2::{DispatchQueue, DispatchRetained};
 
+use crate::custom_virtio_devices::{CustomVirtioDevice, CustomVirtioDeviceConfiguration, CustomVirtioDeviceProvider};
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{CustomVirtioDevice, CustomVirtioDeviceConfiguration, CustomVirtioDeviceProvider, Error};
 
 /// [`VZCustomVirtioDeviceDelegateProvider`](https://developer.apple.com/documentation/virtualization/vzcustomvirtiodevicedelegateprovider)
 pub struct CustomVirtioDeviceDelegateProvider {

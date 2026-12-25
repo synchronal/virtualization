@@ -1,9 +1,11 @@
 use std::fmt;
 use std::os::fd::{BorrowedFd, OwnedFd};
 
+use crate::error::Error;
+use crate::foundation;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, StorageDeviceAttachment, foundation};
+use crate::storage::StorageDeviceAttachment;
 
 /// [`VZDiskBlockDeviceStorageDeviceAttachment`](https://developer.apple.com/documentation/virtualization/vzdiskblockdevicestoragedeviceattachment)
 ///

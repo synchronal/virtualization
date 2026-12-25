@@ -3,11 +3,12 @@ use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Mutex};
 
 use url::Url;
-use virtualization::{
-  DiskImageStorageDeviceAttachment, DiskSynchronizationMode, Error, ErrorCode,
-  NetworkBlockDeviceStorageDeviceAttachment, NetworkBlockDeviceStorageDeviceAttachmentDelegate,
-  StorageDeviceConfiguration, VirtioBlockDeviceConfiguration, VirtualMachineState,
+use virtualization::error::{Error, ErrorCode};
+use virtualization::storage::{
+  DiskImageStorageDeviceAttachment, DiskSynchronizationMode, NetworkBlockDeviceStorageDeviceAttachment,
+  NetworkBlockDeviceStorageDeviceAttachmentDelegate, StorageDeviceConfiguration, VirtioBlockDeviceConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachineState;
 use virtualization_test::{booting_machine, completed, initial_ramdisk, nbd_server, ns_error, on_queue, start, stop};
 
 fn url(url: &str) -> Url {

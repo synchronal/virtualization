@@ -1,9 +1,10 @@
 use std::collections::BTreeMap;
 
+use apple_bridge_foundation::property_list::PropertyListValue;
+
 use super::{GUARDED, Never};
-use crate::{
-  PropertyListValue, USBAccessoryMatchingCriteriaDeviceMatchingCriteria,
-  USBAccessoryMatchingCriteriaInterfaceMatchingCriteria,
+use crate::usb_accessory_matching_criteria::{
+  USBAccessoryMatchingCriteriaDeviceMatchingCriteria, USBAccessoryMatchingCriteriaInterfaceMatchingCriteria,
 };
 
 pub(crate) struct AAUSBAccessoryMatchingCriteria {

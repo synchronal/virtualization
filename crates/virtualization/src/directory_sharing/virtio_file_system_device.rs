@@ -1,8 +1,8 @@
 use std::fmt;
 
+use crate::directory_sharing::{DirectoryShare, DirectorySharingDevice};
 use crate::platform::ffi;
 use crate::sealed::Sealed;
-use crate::{DirectoryShare, DirectorySharingDevice};
 
 /// [`VZVirtioFileSystemDevice`](https://developer.apple.com/documentation/virtualization/vzvirtiofilesystemdevice)
 pub struct VirtioFileSystemDevice {

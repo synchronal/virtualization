@@ -1,8 +1,10 @@
 use dispatch2::{DispatchQueue, DispatchRetained};
-use virtualization::{
-  CGSize, GraphicsDevice, GraphicsDisplay, MacGraphicsDevice, MacGraphicsDeviceConfiguration, MacGraphicsDisplay,
-  MacGraphicsDisplayConfiguration, VirtualMachine,
+use virtualization::core_graphics::CGSize;
+use virtualization::graphics::{
+  GraphicsDevice, GraphicsDisplay, MacGraphicsDevice, MacGraphicsDeviceConfiguration, MacGraphicsDisplay,
+  MacGraphicsDisplayConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{assert_traps, macos_machine, on_queue, taken_off_queue};
 
 /// A macOS machine with one display, 1920 by 1080 at 80 pixels per inch.

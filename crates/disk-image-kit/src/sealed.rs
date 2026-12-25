@@ -2,7 +2,8 @@
 //! to usefully: their requirements are DiskImageKit's, out of Rust's reach.
 //! Each says how its conforming types cross the bridge.
 
-use crate::{DiskImage, Error, StackedImage};
+use crate::disk_image::{DiskImage, StackedImage};
+use crate::error::Error;
 
 pub trait CreationConfiguration {
   /// `DiskImage(creating: self)`.

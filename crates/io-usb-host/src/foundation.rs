@@ -1,7 +1,9 @@
 //! Foundation's types across the bridge: I/O buffers and thrown errors.
 
+use apple_bridge_foundation::mutable_data::NSMutableData;
+
+use crate::error::Error;
 use crate::platform::ffi;
-use crate::{Error, NSMutableData};
 
 /// What a failing call left in its `error`.
 pub(crate) fn thrown(error: ffi::Retained<ffi::NSError>) -> Error {

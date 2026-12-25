@@ -4,8 +4,11 @@ Foundation as the [`virtualization`] `-sys` crates share it: [objc2]'s objects
 and the glue for passing them through [swift-bridge], plus `NSError`,
 `NSMutableData`, and `PropertyListValue` as plain Rust.
 
-Internal; no stability promise. Development and testing: see the
-[main README].
+The safe crates' public APIs use those last three types; depend on this crate to
+name them. The `objc` module is internal to the `-sys` crates, with no stability
+promise.
+
+Development and testing: see the [main README].
 
 MIT licensed.
 

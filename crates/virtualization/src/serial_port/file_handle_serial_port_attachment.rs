@@ -1,9 +1,10 @@
 use std::fmt;
 use std::os::fd::{BorrowedFd, OwnedFd};
 
+use crate::error::Error;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, SerialPortAttachment};
+use crate::serial_port::SerialPortAttachment;
 
 /// [`VZFileHandleSerialPortAttachment`](https://developer.apple.com/documentation/virtualization/vzfilehandleserialportattachment)
 ///

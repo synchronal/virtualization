@@ -21,36 +21,29 @@
 //! fails with [`Error::Unsupported`].
 //!
 //! [DiskImageKit]: https://developer.apple.com/documentation/diskimagekit
+//! [`DiskImageFormat`]: disk_image::DiskImageFormat
+//! [`Error::Unsupported`]: error::Error::Unsupported
+//! [`NSError`]: apple_bridge_foundation::error::NSError
 
-mod creation_configuration;
-mod disk_image;
-mod error;
+pub mod creation_configuration;
+pub mod disk_image;
+pub mod error;
 mod foundation;
-mod open_configuration;
+pub mod open_configuration;
 mod platform;
 mod sealed;
-
-pub use crate::creation_configuration::{
-  ASIFCreationConfiguration, ASIFLayerCreationConfiguration, CreationConfiguration, RAWCreationConfiguration,
-  StackableLayer,
-};
-pub use crate::disk_image::{DiskImage, DiskImageBlockSize, DiskImageFormat, DiskImageLayerType, StackedImage};
-pub use crate::error::{
-  CorruptedImageError, Error, IncompatibleStackingError, InvalidBlockCountError, NSError, UnsupportedFormatError,
-};
-pub use crate::open_configuration::{OpenConfiguration, OpenConfigurationMode, OpenConfigurationProtocol};
 
 // Each type is `Send + Sync` off macOS exactly where disk-image-kit-sys makes
 // it so on macOS.
 #[cfg(test)]
 apple_bridge_foundation::assert_auto_traits! {
-  send_sync: [DiskImageLayerType],
+  send_sync: [disk_image::DiskImageLayerType],
   local: [
-    ASIFCreationConfiguration,
-    ASIFLayerCreationConfiguration,
-    DiskImage,
-    RAWCreationConfiguration,
-    StackedImage,
+    creation_configuration::ASIFCreationConfiguration,
+    creation_configuration::ASIFLayerCreationConfiguration,
+    creation_configuration::RAWCreationConfiguration,
+    disk_image::DiskImage,
+    disk_image::StackedImage,
   ],
 }
 
@@ -58,15 +51,17 @@ apple_bridge_foundation::assert_auto_traits! {
 /// `VZDiskImageStorageDeviceAttachment(diskImage:…)`. Not for callers.
 #[doc(hidden)]
 pub mod bridge {
+  use crate::disk_image::DiskImage;
+
   /// The `disk-image-kit-sys` object behind `disk_image`.
   #[cfg(target_os = "macos")]
-  pub fn disk_image(disk_image: &crate::DiskImage) -> &disk_image_kit_sys::DiskImage {
+  pub fn disk_image(disk_image: &DiskImage) -> &disk_image_kit_sys::DiskImage {
     disk_image.bridged()
   }
 
   /// Off macOS no `DiskImage` exists: this is never called.
   #[cfg(not(target_os = "macos"))]
-  pub fn disk_image(disk_image: &crate::DiskImage) -> &crate::DiskImage {
+  pub fn disk_image(disk_image: &DiskImage) -> &DiskImage {
     disk_image
   }
 }

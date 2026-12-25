@@ -1,4 +1,4 @@
-use virtualization::{
+use virtualization::serial_port::{
   FileHandleSerialPortAttachment, FileSerialPortAttachment, SerialPortConfiguration,
   VirtioConsoleDeviceSerialPortConfiguration,
 };

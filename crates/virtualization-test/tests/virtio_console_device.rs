@@ -1,10 +1,12 @@
 use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Mutex};
 
-use virtualization::{
+use virtualization::serial_port::{
   VirtioConsoleDevice, VirtioConsoleDeviceConfiguration, VirtioConsoleDeviceDelegate, VirtioConsolePort,
-  VirtioConsolePortConfiguration, VirtualMachine, VirtualMachineConfiguration,
+  VirtioConsolePortConfiguration,
 };
+use virtualization::virtual_machine::VirtualMachine;
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
 use virtualization_test::{
   assert_traps, booting_machine, initial_ramdisk, linux_configuration, on_queue, serial_queue, start, taken_off_queue,
 };

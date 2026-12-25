@@ -1,10 +1,11 @@
 //! On the main thread, where AppKit's members run (`main_thread_tests`), with
 //! machines on the main queue, where a view shows them.
 
-use virtualization::{
-  MainThreadMarker, VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanoutConfiguration, VirtualMachine,
-  VirtualMachineConfiguration, VirtualMachineView, VirtualMachineViewAdaptor,
-};
+use virtualization::app_kit::MainThreadMarker;
+use virtualization::graphics::{VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanoutConfiguration};
+use virtualization::virtual_machine::VirtualMachine;
+use virtualization::virtual_machine_configuration::VirtualMachineConfiguration;
+use virtualization::virtual_machine_view::{VirtualMachineView, VirtualMachineViewAdaptor};
 use virtualization_test::{assert_traps, linux_configuration, main_thread_tests, on_queue, serial_queue};
 
 /// The configuration of a machine with a graphics device to show.

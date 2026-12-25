@@ -2,8 +2,10 @@ use std::fmt;
 
 use url::Url;
 
+use crate::disk_image::{DiskImage, DiskImageBlockSize, DiskImageLayerType, StackedImage};
+use crate::error::Error;
 use crate::platform::{self, ffi};
-use crate::{DiskImage, DiskImageBlockSize, DiskImageLayerType, Error, StackedImage, foundation, sealed};
+use crate::{foundation, sealed};
 
 /// [`DiskImage.CreationConfiguration`](https://developer.apple.com/documentation/diskimagekit/diskimage/creationconfiguration):
 /// what `DiskImage::new` takes.

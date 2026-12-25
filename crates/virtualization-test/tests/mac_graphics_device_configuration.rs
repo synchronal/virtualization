@@ -1,5 +1,6 @@
-use virtualization::{
-  ErrorCode, GraphicsDeviceConfiguration, MacGraphicsDeviceConfiguration, MacGraphicsDisplayConfiguration,
+use virtualization::error::ErrorCode;
+use virtualization::graphics::{
+  GraphicsDeviceConfiguration, MacGraphicsDeviceConfiguration, MacGraphicsDisplayConfiguration,
 };
 use virtualization_test::{linux_configuration, macos_configuration, macos_requirements, ns_error};
 

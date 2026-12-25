@@ -2,9 +2,10 @@ use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use virtualization::{
-  CustomVirtioDevice, MemoryPages, VirtioSharedMemoryRegion, VirtioSharedMemoryRegionConfiguration, ns_page_size,
+use virtualization::custom_virtio_devices::{
+  CustomVirtioDevice, VirtioSharedMemoryRegion, VirtioSharedMemoryRegionConfiguration,
 };
+use virtualization::foundation::{MemoryPages, ns_page_size};
 use virtualization_test::{
   CustomDevice, CustomDeviceMachine, READ_HWRNG, assert_traps, custom_device_machine, on_queue, start,
 };

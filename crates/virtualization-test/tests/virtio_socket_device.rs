@@ -1,9 +1,10 @@
 use std::io::{BufRead, BufReader, Write};
 use std::sync::Arc;
 
-use virtualization::{
-  VirtioSocketConnection, VirtioSocketDevice, VirtioSocketListener, VirtioSocketListenerDelegate, VirtualMachine,
+use virtualization::serial_port::{
+  VirtioSocketConnection, VirtioSocketDevice, VirtioSocketListener, VirtioSocketListenerDelegate,
 };
+use virtualization::virtual_machine::VirtualMachine;
 use virtualization_test::{
   add_socket_device, assert_traps, booting_machine, connect, connect_once_listening, initial_ramdisk,
   initial_ramdisk_with_programs, linux_configuration, ns_error, on_queue, serial_queue, socket_device, start, stream,

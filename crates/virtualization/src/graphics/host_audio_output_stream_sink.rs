@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::graphics::AudioOutputStreamSink;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{AudioOutputStreamSink, Error};
 
 /// [`VZHostAudioOutputStreamSink`](https://developer.apple.com/documentation/virtualization/vzhostaudiooutputstreamsink)
 pub struct HostAudioOutputStreamSink {

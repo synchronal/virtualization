@@ -1,4 +1,4 @@
-use virtualization::{GenericMachineIdentifier, GenericPlatformConfiguration, PlatformConfiguration};
+use virtualization::boot_loader::{GenericMachineIdentifier, GenericPlatformConfiguration, PlatformConfiguration};
 use virtualization_test::linux_configuration;
 
 #[test]

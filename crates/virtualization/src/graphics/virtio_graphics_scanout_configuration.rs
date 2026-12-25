@@ -1,8 +1,9 @@
 use std::fmt;
 
+use crate::error::Error;
+use crate::graphics::GraphicsDisplayConfiguration;
 use crate::platform::{self, ffi};
 use crate::sealed::Sealed;
-use crate::{Error, GraphicsDisplayConfiguration};
 
 /// [`VZVirtioGraphicsScanoutConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtiographicsscanoutconfiguration)
 pub struct VirtioGraphicsScanoutConfiguration {
