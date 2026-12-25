@@ -17,6 +17,9 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  # The Swift packages need the macOS 27.3 SDK, which the xcode-27 image's
+  # default Xcode lacks.
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
 
 jobs:
   rust-format:
@@ -39,7 +42,6 @@ jobs:
         run: bin/dev/lint-swift
 
   clippy:
-    # The Swift packages need the macOS 27.3 SDK.
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
