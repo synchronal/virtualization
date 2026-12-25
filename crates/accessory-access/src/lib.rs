@@ -17,6 +17,8 @@
 //! - Objects are shared references, as in Swift: [`Clone`] is the same
 //!   object. Each class is `Sendable`, so `Send` and `Sync`. [`Debug`] is the
 //!   object's `description`.
+//! - [`USBAccessoryMatchingCriteria`] conforms to `NSCopying`. Its `copy` method
+//!   returns a new object.
 //! - A listener is a trait object. The bridge holds it from registering until
 //!   it is unregistered: AccessoryAccess knows a listener by its object, so
 //!   the bridge passes it the same one for the same `Arc`.

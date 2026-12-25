@@ -209,6 +209,21 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_another_object() {
+  let configuration = CustomVirtioDeviceConfiguration::new().unwrap();
+
+  configuration.set_device_id(4);
+
+  let copy = configuration.copy();
+
+  assert_eq!(copy.device_id(), 4);
+
+  copy.set_device_id(5);
+
+  assert_eq!(configuration.device_id(), 4);
+}
+
+#[test]
 fn debugs_as_its_description() {
   assert!(
     format!("{:?}", CustomVirtioDeviceConfiguration::new().unwrap())

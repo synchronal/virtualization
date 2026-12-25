@@ -1,4 +1,4 @@
-use virtualization::{ErrorCode, VirtioTraditionalMemoryBalloonDeviceConfiguration};
+use virtualization::{ErrorCode, MemoryBalloonDeviceConfiguration, VirtioTraditionalMemoryBalloonDeviceConfiguration};
 use virtualization_test::{linux_configuration, ns_error};
 
 #[test]
@@ -38,6 +38,13 @@ fn a_clone_is_the_same_object() {
   let device = VirtioTraditionalMemoryBalloonDeviceConfiguration::new().unwrap();
 
   assert_eq!(format!("{:?}", device.clone()), format!("{device:?}"));
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let device = VirtioTraditionalMemoryBalloonDeviceConfiguration::new().unwrap();
+
+  assert_ne!(format!("{:?}", device.copy()), format!("{device:?}"));
 }
 
 #[test]

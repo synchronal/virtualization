@@ -2,7 +2,9 @@
 //! the screen a display is made for. That test needs a screen, so is named
 //! `screen::…`.
 
-use virtualization::{CGSize, MacGraphicsDisplayConfiguration, MainThreadMarker, NSScreen};
+use virtualization::{
+  CGSize, GraphicsDisplayConfiguration, MacGraphicsDisplayConfiguration, MainThreadMarker, NSScreen,
+};
 use virtualization_test::main_thread_tests;
 
 fn has_the_size_and_density_it_was_made_with(_mtm: MainThreadMarker) {
@@ -51,6 +53,17 @@ fn a_clone_is_the_same_object(_mtm: MainThreadMarker) {
   assert_eq!(display.pixels_per_inch(), 220);
 }
 
+fn a_copy_is_another_object(_mtm: MainThreadMarker) {
+  let display = MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap();
+  let copy = display.copy();
+
+  assert_eq!(copy.pixels_per_inch(), 80);
+
+  copy.set_pixels_per_inch(220);
+
+  assert_eq!(display.pixels_per_inch(), 80);
+}
+
 fn debugs_as_its_description(_mtm: MainThreadMarker) {
   assert!(
     format!("{:?}", MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap())
@@ -73,6 +86,7 @@ fn main() {
       has_the_size_and_density_it_was_given,
     ),
     ("a_clone_is_the_same_object", a_clone_is_the_same_object),
+    ("a_copy_is_another_object", a_copy_is_another_object),
     ("debugs_as_its_description", debugs_as_its_description),
   ]);
 }

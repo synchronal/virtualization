@@ -199,6 +199,10 @@ impl VZVirtualMachineConfiguration {
     match self.never {}
   }
 
+  pub(crate) fn ns_copy(&self) -> VZVirtualMachineConfiguration {
+    match self.never {}
+  }
+
   pub(crate) fn vz_boot_loader(&self) -> Option<Retained<NSObject>> {
     match self.never {}
   }

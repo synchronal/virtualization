@@ -1,5 +1,6 @@
 use virtualization::{
-  EFIBootLoader, ErrorCode, LinuxBootLoader, VirtualMachine, VirtualMachineConfiguration, VirtualMachineState,
+  BootLoader, EFIBootLoader, ErrorCode, LinuxBootLoader, VirtualMachine, VirtualMachineConfiguration,
+  VirtualMachineState,
 };
 use virtualization_test::{ns_error, on_queue, serial_queue, start, stop, variable_store};
 
@@ -89,6 +90,21 @@ fn a_clone_is_the_same_object() {
 
   clone.set_variable_store(Some(&variable_store("efi_boot_loader_a_clone_is_the_same_object")));
   drop(clone);
+
+  assert!(loader.variable_store().is_some());
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let loader = EFIBootLoader::new().unwrap();
+
+  loader.set_variable_store(Some(&variable_store("efi_boot_loader_a_copy_is_another_object")));
+
+  let copy = loader.copy();
+
+  assert!(copy.variable_store().is_some());
+
+  copy.set_variable_store(None);
 
   assert!(loader.variable_store().is_some());
 }

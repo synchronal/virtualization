@@ -27,6 +27,12 @@ extension NSObject {
   }
 }
 
+extension NSCopying where Self: NSObject {
+  func ns_copy() -> Self {
+    copy() as! Self
+  }
+}
+
 /// A Foundation object Rust lends for the call: Rust keeps its reference.
 func bridging<T: AnyObject>(borrowed pointer: UnsafeRawPointer) -> T {
   Unmanaged<T>.fromOpaque(pointer).takeUnretainedValue()

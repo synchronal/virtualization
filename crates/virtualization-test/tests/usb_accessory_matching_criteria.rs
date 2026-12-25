@@ -69,3 +69,10 @@ fn a_clone_is_the_same_object() {
 
   assert_eq!(format!("{:?}", criteria.clone()), format!("{criteria:?}"));
 }
+
+#[test]
+fn a_copy_is_another_object() {
+  let criteria = USBAccessoryMatchingCriteria::with_device_matching_criteria(&device_matching_criteria()).unwrap();
+
+  assert_ne!(format!("{:?}", criteria.copy()), format!("{criteria:?}"));
+}

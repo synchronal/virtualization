@@ -27,6 +27,13 @@ impl MacHardwareModel {
   pub fn is_supported(&self) -> bool {
     self.inner.vz_is_supported()
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for MacHardwareModel {

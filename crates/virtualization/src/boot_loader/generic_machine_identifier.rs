@@ -32,6 +32,13 @@ impl GenericMachineIdentifier {
   pub fn data_representation(&self) -> Vec<u8> {
     self.inner.vz_data_representation()
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for GenericMachineIdentifier {

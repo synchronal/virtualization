@@ -115,6 +115,19 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_another_object() {
+  let options = options();
+  let username = options.username();
+  let copy = options.copy();
+
+  assert_eq!(copy.username(), username);
+
+  copy.set_username("other");
+
+  assert_eq!(options.username(), username);
+}
+
+#[test]
 fn debugs_as_its_description() {
   let options = MacGuestProvisioningOptions::new().unwrap();
 

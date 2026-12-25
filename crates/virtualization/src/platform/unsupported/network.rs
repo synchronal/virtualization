@@ -133,6 +133,10 @@ impl VZMACAddress {
     match self.never {}
   }
 
+  pub(crate) fn ns_copy(&self) -> VZMACAddress {
+    match self.never {}
+  }
+
   pub(crate) fn vz_ethernet_address(&self) -> [u8; 6] {
     match self.never {}
   }

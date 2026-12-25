@@ -4,8 +4,8 @@ use std::path::Path;
 use dispatch2::{DispatchQueue, DispatchRetained};
 use url::Url;
 use virtualization::{
-  ErrorCode, MultipleDirectoryShare, SharedDirectory, SingleDirectoryShare, VirtioFileSystemDeviceConfiguration,
-  VirtualMachine,
+  DirectorySharingDeviceConfiguration, ErrorCode, MultipleDirectoryShare, SharedDirectory, SingleDirectoryShare,
+  VirtioFileSystemDeviceConfiguration, VirtualMachine,
 };
 use virtualization_test::{Console, booting_machine, directory, initial_ramdisk, linux_configuration, ns_error, start};
 
@@ -118,6 +118,18 @@ fn a_clone_is_the_same_object() {
   device.clone().set_tag("other");
 
   assert_eq!(device.tag(), "other");
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let device = VirtioFileSystemDeviceConfiguration::new("share").unwrap();
+  let copy = device.copy();
+
+  assert_eq!(copy.tag(), "share");
+
+  copy.set_tag("other");
+
+  assert_eq!(device.tag(), "share");
 }
 
 #[test]

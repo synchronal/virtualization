@@ -61,6 +61,13 @@ impl EFISignatureDatabaseConfiguration {
       .map(EFISignatureList::bridge_from)
       .collect()
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for EFISignatureDatabaseConfiguration {

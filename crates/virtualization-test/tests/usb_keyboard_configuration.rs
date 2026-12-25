@@ -1,4 +1,4 @@
-use virtualization::USBKeyboardConfiguration;
+use virtualization::{KeyboardConfiguration, USBKeyboardConfiguration};
 use virtualization_test::{guest_pci_devices, linux_configuration};
 
 #[test]
@@ -43,6 +43,13 @@ fn a_clone_is_the_same_object() {
   let keyboard = USBKeyboardConfiguration::new().unwrap();
 
   assert_eq!(format!("{:?}", keyboard.clone()), format!("{keyboard:?}"));
+}
+
+#[test]
+fn a_copy_is_the_same_object() {
+  let keyboard = USBKeyboardConfiguration::new().unwrap();
+
+  assert_eq!(format!("{:?}", keyboard.copy()), format!("{keyboard:?}"));
 }
 
 #[test]

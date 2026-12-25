@@ -1,4 +1,4 @@
-use virtualization::USBScreenCoordinatePointingDeviceConfiguration;
+use virtualization::{PointingDeviceConfiguration, USBScreenCoordinatePointingDeviceConfiguration};
 use virtualization_test::{guest_pci_devices, linux_configuration};
 
 #[test]
@@ -34,6 +34,13 @@ fn a_clone_is_the_same_object() {
   let pointing_device = USBScreenCoordinatePointingDeviceConfiguration::new().unwrap();
 
   assert_eq!(format!("{:?}", pointing_device.clone()), format!("{pointing_device:?}"));
+}
+
+#[test]
+fn a_copy_is_the_same_object() {
+  let pointing_device = USBScreenCoordinatePointingDeviceConfiguration::new().unwrap();
+
+  assert_eq!(format!("{:?}", pointing_device.copy()), format!("{pointing_device:?}"));
 }
 
 #[test]

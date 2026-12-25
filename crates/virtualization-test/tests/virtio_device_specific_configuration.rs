@@ -28,6 +28,15 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_another_object() {
+  let configuration = VirtioDeviceSpecificConfiguration::new(&[1]).unwrap();
+  let copy = configuration.copy();
+
+  assert_eq!(copy.configuration_data(), [1]);
+  assert_ne!(format!("{copy:?}"), format!("{configuration:?}"));
+}
+
+#[test]
 fn debugs_as_its_description() {
   assert!(
     format!("{:?}", VirtioDeviceSpecificConfiguration::new(&[1]).unwrap())

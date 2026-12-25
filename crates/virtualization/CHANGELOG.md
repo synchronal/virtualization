@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `copy` to every type whose Virtualization class conforms to `NSCopying`,
+  including `VirtualMachineConfiguration` and the device configurations.
 - Fix data races in `NetworkDevice::set_attachment`,
   `VirtioConsolePort::set_attachment`, and `VirtioQueueElement` that could
   segfault from safe code.

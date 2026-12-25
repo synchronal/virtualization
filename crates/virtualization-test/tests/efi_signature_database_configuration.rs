@@ -62,6 +62,13 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_the_same_object() {
+  let configuration = EFISignatureDatabaseConfiguration::new(&[], &[hashes(1)], &[]).unwrap();
+
+  assert_eq!(format!("{:?}", configuration.copy()), format!("{configuration:?}"));
+}
+
+#[test]
 fn debugs_as_its_description() {
   let configuration = EFISignatureDatabaseConfiguration::new(&[], &[], &[]).unwrap();
 

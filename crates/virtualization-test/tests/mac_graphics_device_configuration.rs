@@ -1,4 +1,6 @@
-use virtualization::{ErrorCode, MacGraphicsDeviceConfiguration, MacGraphicsDisplayConfiguration};
+use virtualization::{
+  ErrorCode, GraphicsDeviceConfiguration, MacGraphicsDeviceConfiguration, MacGraphicsDisplayConfiguration,
+};
 use virtualization_test::{linux_configuration, macos_configuration, macos_requirements, ns_error};
 
 #[test]
@@ -64,6 +66,21 @@ fn a_clone_is_the_same_object() {
   device
     .clone()
     .set_displays(&[&MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap()]);
+
+  assert_eq!(device.displays().len(), 1);
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let device = MacGraphicsDeviceConfiguration::new().unwrap();
+
+  device.set_displays(&[&MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap()]);
+
+  let copy = device.copy();
+
+  assert_eq!(copy.displays().len(), 1);
+
+  copy.set_displays(&[]);
 
   assert_eq!(device.displays().len(), 1);
 }

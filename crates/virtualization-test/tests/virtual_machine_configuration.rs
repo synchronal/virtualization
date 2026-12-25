@@ -174,6 +174,37 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_another_object_with_copies_of_its_objects() {
+  let name = "a_copy_is_another_object_with_copies_of_its_objects";
+  let configuration = VirtualMachineConfiguration::new().unwrap();
+
+  configuration.set_cpu_count(3);
+  configuration.set_boot_loader(Some(&LinuxBootLoader::new(&file(name, b"kernel")).unwrap()));
+  configuration.set_storage_devices(&[&storage_device(name)]);
+
+  let copy = configuration.copy();
+  let copied_loader = copy.boot_loader::<LinuxBootLoader>().unwrap();
+  let copied_devices = copy.storage_devices::<VirtioBlockDeviceConfiguration>();
+
+  assert_eq!(copy.cpu_count(), 3);
+  assert_eq!(copied_devices.len(), 1);
+
+  copy.set_cpu_count(2);
+  copied_loader.set_command_line("console=hvc0");
+  copied_devices[0]
+    .as_ref()
+    .unwrap()
+    .set_block_device_identifier("copy");
+
+  let loader = configuration.boot_loader::<LinuxBootLoader>().unwrap();
+  let devices = configuration.storage_devices::<VirtioBlockDeviceConfiguration>();
+
+  assert_eq!(configuration.cpu_count(), 3);
+  assert_eq!(loader.command_line(), "");
+  assert_eq!(devices[0].as_ref().unwrap().block_device_identifier(), "");
+}
+
+#[test]
 fn debugs_as_its_description() {
   let configuration = VirtualMachineConfiguration::new().unwrap();
 

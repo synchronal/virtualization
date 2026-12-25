@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `AAUSBAccessoryMatchingCriteria::ns_copy`.
+
 ## v0.1.2
 
 - `AAUSBAccessory`, `AAUSBAccessoryManager`, and

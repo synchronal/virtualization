@@ -79,6 +79,19 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_another_object() {
+  let device = VirtioNetworkDeviceConfiguration::new().unwrap();
+  let address = device.mac_address().string();
+  let copy = device.copy();
+
+  assert_eq!(copy.mac_address().string(), address);
+
+  copy.set_mac_address(&MACAddress::new([0x02, 0, 0, 0, 0, 1]).unwrap());
+
+  assert_eq!(device.mac_address().string(), address);
+}
+
+#[test]
 fn debugs_as_its_description() {
   let device = VirtioNetworkDeviceConfiguration::new().unwrap();
 

@@ -16,7 +16,7 @@ pub use self::network_device::NetworkDevice;
 pub use self::virtio_network_device_configuration::VirtioNetworkDeviceConfiguration;
 pub use self::vmnet_network_device_attachment::VmnetNetworkDeviceAttachment;
 use crate::platform::ffi;
-use crate::sealed::Sealed;
+use crate::sealed::{Sealed, bridge_copy};
 
 /// [`VZNetworkDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vznetworkdeviceconfiguration)
 pub trait NetworkDeviceConfiguration: Sealed {
@@ -47,6 +47,14 @@ pub trait NetworkDeviceConfiguration: Sealed {
       self.bridge_object(),
       attachment.map(|attachment| attachment.bridge_object()),
     );
+  }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
   }
 }
 

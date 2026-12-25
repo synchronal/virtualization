@@ -86,6 +86,13 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_the_same_object() {
+  let list = EFISignatureList::with_signatures(&[EFISignature::Sha256(vec![7; 32])]).unwrap();
+
+  assert_eq!(format!("{:?}", list.copy()), format!("{list:?}"));
+}
+
+#[test]
 fn debugs_as_its_description() {
   let list = EFISignatureList::with_signatures(&[]).unwrap();
 

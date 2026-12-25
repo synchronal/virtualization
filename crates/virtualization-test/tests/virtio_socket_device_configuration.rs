@@ -1,4 +1,6 @@
-use virtualization::{ErrorCode, VirtioSocketDeviceConfiguration, VirtualMachineConfiguration};
+use virtualization::{
+  ErrorCode, SocketDeviceConfiguration, VirtioSocketDeviceConfiguration, VirtualMachineConfiguration,
+};
 use virtualization_test::{add_socket_device, booting_machine, initial_ramdisk, linux_configuration, ns_error, start};
 
 #[test]
@@ -38,6 +40,13 @@ fn a_clone_is_the_same_object() {
   let device = VirtioSocketDeviceConfiguration::new().unwrap();
 
   assert_eq!(format!("{:?}", device.clone()), format!("{device:?}"));
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let device = VirtioSocketDeviceConfiguration::new().unwrap();
+
+  assert_ne!(format!("{:?}", device.copy()), format!("{device:?}"));
 }
 
 #[test]

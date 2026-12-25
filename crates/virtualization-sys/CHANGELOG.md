@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `ns_copy` for classes that conform to `NSCopying`: a method on concrete
+  classes, and a free function for subclasses of abstract classes.
 - Fix unsound `Send` and `Sync` implementations for `VZVirtualMachine` and the
   custom Virtio device types, which allowed data races from safe code.
 

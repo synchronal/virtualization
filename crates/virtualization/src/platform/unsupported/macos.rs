@@ -128,6 +128,10 @@ impl VZMacHardwareModel {
     match self.never {}
   }
 
+  pub(crate) fn ns_copy(&self) -> VZMacHardwareModel {
+    match self.never {}
+  }
+
   pub(crate) fn vz_data_representation(&self) -> Vec<u8> {
     match self.never {}
   }
@@ -158,6 +162,10 @@ impl VZMacMachineIdentifier {
   }
 
   pub(crate) fn ns_description(&self) -> String {
+    match self.never {}
+  }
+
+  pub(crate) fn ns_copy(&self) -> VZMacMachineIdentifier {
     match self.never {}
   }
 

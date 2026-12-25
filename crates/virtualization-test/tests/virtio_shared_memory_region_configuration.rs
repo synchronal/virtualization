@@ -72,6 +72,13 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_the_same_object() {
+  let region = VirtioSharedMemoryRegionConfiguration::new(1, 0x1000).unwrap();
+
+  assert_eq!(format!("{:?}", region.copy()), format!("{region:?}"));
+}
+
+#[test]
 fn debugs_as_its_description() {
   assert!(
     format!("{:?}", VirtioSharedMemoryRegionConfiguration::new(1, 0x1000).unwrap())

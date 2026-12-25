@@ -70,6 +70,13 @@ impl MACAddress {
   pub fn is_universally_administered_address(&self) -> bool {
     self.inner.vz_is_universally_administered_address()
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for MACAddress {

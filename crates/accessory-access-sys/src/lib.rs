@@ -162,6 +162,7 @@ mod ffi {
     fn bridge_retained(self: &AAUSBAccessoryMatchingCriteria) -> AAUSBAccessoryMatchingCriteria;
     fn bridge_borrowed(self: &AAUSBAccessoryMatchingCriteria) -> *const c_void;
     fn ns_description(self: &AAUSBAccessoryMatchingCriteria) -> String;
+    fn ns_copy(self: &AAUSBAccessoryMatchingCriteria) -> AAUSBAccessoryMatchingCriteria;
   }
 }
 

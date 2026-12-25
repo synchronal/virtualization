@@ -84,6 +84,13 @@ fn a_clone_is_the_same_address() {
 
 /// Virtualization's description of a MAC address is its string.
 #[test]
+fn a_copy_is_the_same_address() {
+  let address = MACAddress::random_locally_administered().unwrap();
+
+  assert_eq!(address.copy().ethernet_address(), address.ethernet_address());
+}
+
+#[test]
 fn debugs_as_its_description() {
   let address = MACAddress::new([0x02, 0x23, 0x45, 0xab, 0xcd, 0xef]).unwrap();
 

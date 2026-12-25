@@ -77,6 +77,13 @@ impl USBAccessoryMatchingCriteria {
       ),
     })
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for USBAccessoryMatchingCriteria {

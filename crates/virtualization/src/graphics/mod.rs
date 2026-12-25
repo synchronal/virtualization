@@ -38,26 +38,74 @@ pub use self::virtio_sound_device_configuration::VirtioSoundDeviceConfiguration;
 pub use self::virtio_sound_device_input_stream_configuration::VirtioSoundDeviceInputStreamConfiguration;
 pub use self::virtio_sound_device_output_stream_configuration::VirtioSoundDeviceOutputStreamConfiguration;
 use crate::platform::ffi;
-use crate::sealed::{Sealed, bridge_cast_each};
+use crate::sealed::{Sealed, bridge_cast_each, bridge_copy};
 use crate::{CGSize, Error, foundation};
 
 /// [`VZGraphicsDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzgraphicsdeviceconfiguration)
-pub trait GraphicsDeviceConfiguration: Sealed {}
+pub trait GraphicsDeviceConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZGraphicsDisplayConfiguration`](https://developer.apple.com/documentation/virtualization/vzgraphicsdisplayconfiguration)
-pub trait GraphicsDisplayConfiguration: Sealed {}
+pub trait GraphicsDisplayConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZKeyboardConfiguration`](https://developer.apple.com/documentation/virtualization/vzkeyboardconfiguration)
-pub trait KeyboardConfiguration: Sealed {}
+pub trait KeyboardConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZPointingDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzpointingdeviceconfiguration)
-pub trait PointingDeviceConfiguration: Sealed {}
+pub trait PointingDeviceConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZAudioDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzaudiodeviceconfiguration)
-pub trait AudioDeviceConfiguration: Sealed {}
+pub trait AudioDeviceConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZVirtioSoundDeviceStreamConfiguration`](https://developer.apple.com/documentation/virtualization/vzvirtiosounddevicestreamconfiguration)
-pub trait VirtioSoundDeviceStreamConfiguration: Sealed {}
+pub trait VirtioSoundDeviceStreamConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZAudioInputStreamSource`](https://developer.apple.com/documentation/virtualization/vzaudioinputstreamsource)
 pub trait AudioInputStreamSource: Sealed {}

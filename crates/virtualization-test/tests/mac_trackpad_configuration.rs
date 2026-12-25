@@ -1,4 +1,4 @@
-use virtualization::MacTrackpadConfiguration;
+use virtualization::{MacTrackpadConfiguration, PointingDeviceConfiguration};
 use virtualization_test::{guest_pci_devices, linux_configuration};
 
 #[test]
@@ -31,6 +31,13 @@ fn a_clone_is_the_same_object() {
   let device = MacTrackpadConfiguration::new().unwrap();
 
   assert_eq!(format!("{:?}", device.clone()), format!("{device:?}"));
+}
+
+#[test]
+fn a_copy_is_the_same_object() {
+  let device = MacTrackpadConfiguration::new().unwrap();
+
+  assert_eq!(format!("{:?}", device.copy()), format!("{device:?}"));
 }
 
 #[test]

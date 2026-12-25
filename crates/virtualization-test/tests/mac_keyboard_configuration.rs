@@ -1,4 +1,4 @@
-use virtualization::MacKeyboardConfiguration;
+use virtualization::{KeyboardConfiguration, MacKeyboardConfiguration};
 use virtualization_test::{guest_pci_devices, linux_configuration};
 
 #[test]
@@ -31,6 +31,13 @@ fn a_clone_is_the_same_object() {
   let device = MacKeyboardConfiguration::new().unwrap();
 
   assert_eq!(format!("{:?}", device.clone()), format!("{device:?}"));
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let device = MacKeyboardConfiguration::new().unwrap();
+
+  assert_ne!(format!("{:?}", device.copy()), format!("{device:?}"));
 }
 
 #[test]

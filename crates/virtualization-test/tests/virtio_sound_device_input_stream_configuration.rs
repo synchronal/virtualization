@@ -1,4 +1,6 @@
-use virtualization::{HostAudioInputStreamSource, VirtioSoundDeviceInputStreamConfiguration};
+use virtualization::{
+  HostAudioInputStreamSource, VirtioSoundDeviceInputStreamConfiguration, VirtioSoundDeviceStreamConfiguration,
+};
 
 #[test]
 fn has_no_source_when_new() {
@@ -34,6 +36,21 @@ fn a_clone_is_the_same_object() {
   stream
     .clone()
     .set_source(Some(&HostAudioInputStreamSource::new().unwrap()));
+
+  assert!(stream.source::<HostAudioInputStreamSource>().is_some());
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let stream = VirtioSoundDeviceInputStreamConfiguration::new().unwrap();
+
+  stream.set_source(Some(&HostAudioInputStreamSource::new().unwrap()));
+
+  let copy = stream.copy();
+
+  assert!(copy.source::<HostAudioInputStreamSource>().is_some());
+
+  copy.set_source(None);
 
   assert!(stream.source::<HostAudioInputStreamSource>().is_some());
 }

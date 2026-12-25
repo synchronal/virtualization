@@ -37,6 +37,13 @@ fn a_clone_is_equal() {
 }
 
 #[test]
+fn a_copy_is_the_same_object() {
+  let identifier = GenericMachineIdentifier::new().unwrap();
+
+  assert_eq!(format!("{:?}", identifier.copy()), format!("{identifier:?}"));
+}
+
+#[test]
 fn debugs_as_its_description() {
   let identifier = GenericMachineIdentifier::new().unwrap();
 

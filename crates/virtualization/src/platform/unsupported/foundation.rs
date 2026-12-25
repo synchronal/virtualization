@@ -67,6 +67,10 @@ pub(crate) fn bridge_take_thrown_error() -> Retained<NSError> {
   unreachable!("{GUARDED}")
 }
 
+pub(crate) fn ns_copy(object: &NSObject) -> Retained<NSObject> {
+  object.never()
+}
+
 pub(crate) fn ns_page_size() -> usize {
   unreachable!("{GUARDED}")
 }

@@ -52,4 +52,8 @@ impl AAUSBAccessoryMatchingCriteria {
   pub(crate) fn ns_description(&self) -> String {
     match self.never {}
   }
+
+  pub(crate) fn ns_copy(&self) -> AAUSBAccessoryMatchingCriteria {
+    match self.never {}
+  }
 }

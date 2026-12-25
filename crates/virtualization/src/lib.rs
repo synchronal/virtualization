@@ -11,6 +11,9 @@
 //!   queue, a [`CustomVirtioDevice`] and its queues, their elements, and its
 //!   shared memory regions, which move onto the device's, and what Apple
 //!   declares `Sendable`. [`Debug`] is the object's `description`.
+//! - A class that conforms to `NSCopying` has a `copy` method. Most classes
+//!   return a new object. Some return the original, including mutable ones such
+//!   as [`USBMassStorageDeviceConfiguration`].
 //! - Except where documented, methods on a machine and its devices assert that
 //!   they run on the machine's queue, and methods on a custom Virtio device
 //!   assert that they run on the device's queue. They trap otherwise.

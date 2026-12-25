@@ -1,4 +1,4 @@
-use virtualization::LinuxBootLoader;
+use virtualization::{BootLoader, LinuxBootLoader};
 use virtualization_test::file_url;
 
 #[test]
@@ -47,6 +47,18 @@ fn a_clone_is_the_same_object() {
   drop(clone);
 
   assert_eq!(loader.command_line(), "console=hvc0");
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let loader = LinuxBootLoader::new(&file_url("/nowhere/vmlinuz")).unwrap();
+  let copy = loader.copy();
+
+  assert_eq!(copy.kernel_url().unwrap(), file_url("/nowhere/vmlinuz"));
+
+  copy.set_command_line("console=hvc0");
+
+  assert_eq!(loader.command_line(), "");
 }
 
 #[test]

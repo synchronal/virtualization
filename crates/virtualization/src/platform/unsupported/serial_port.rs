@@ -348,6 +348,10 @@ impl VZVirtioConsolePortConfigurationArray {
     match self.never {}
   }
 
+  pub(crate) fn ns_copy(&self) -> VZVirtioConsolePortConfigurationArray {
+    match self.never {}
+  }
+
   pub(crate) fn vz_maximum_port_count(&self) -> u32 {
     match self.never {}
   }

@@ -41,6 +41,13 @@ impl VirtioConsolePortConfigurationArray {
       None => self.inner.bridge_set_subscript_nil(port_index),
     }
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for VirtioConsolePortConfigurationArray {

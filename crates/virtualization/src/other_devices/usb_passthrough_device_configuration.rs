@@ -20,6 +20,13 @@ impl USBPassthroughDeviceConfiguration {
       inner: ffi::vz_usb_passthrough_device_configuration_init(accessory_access::bridge::usb_accessory(device)),
     })
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for USBPassthroughDeviceConfiguration {

@@ -19,14 +19,30 @@ pub use self::virtio_traditional_memory_balloon_device_configuration::VirtioTrad
 pub use self::xhci_controller::XHCIController;
 pub use self::xhci_controller_configuration::XHCIControllerConfiguration;
 use crate::platform::ffi;
-use crate::sealed::{Sealed, bridge_cast_each, bridge_objects};
+use crate::sealed::{Sealed, bridge_cast_each, bridge_copy, bridge_objects};
 use crate::{Error, foundation};
 
 /// [`VZEntropyDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzentropydeviceconfiguration)
-pub trait EntropyDeviceConfiguration: Sealed {}
+pub trait EntropyDeviceConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZMemoryBalloonDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzmemoryballoondeviceconfiguration)
-pub trait MemoryBalloonDeviceConfiguration: Sealed {}
+pub trait MemoryBalloonDeviceConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZUSBControllerConfiguration`](https://developer.apple.com/documentation/virtualization/vzusbcontrollerconfiguration)
 pub trait USBControllerConfiguration: Sealed {
@@ -42,6 +58,14 @@ pub trait USBControllerConfiguration: Sealed {
   /// [`usbDevices`](https://developer.apple.com/documentation/virtualization/vzusbcontrollerconfiguration/usbdevices)
   fn set_usb_devices(&self, usb_devices: &[&dyn USBDeviceConfiguration]) {
     ffi::vz_usb_controller_configuration_set_usb_devices(self.bridge_object(), &bridge_objects(usb_devices));
+  }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
   }
 }
 

@@ -1,5 +1,6 @@
 use virtualization::{
-  VirtioSoundDeviceConfiguration, VirtioSoundDeviceInputStreamConfiguration, VirtioSoundDeviceOutputStreamConfiguration,
+  AudioDeviceConfiguration, VirtioSoundDeviceConfiguration, VirtioSoundDeviceInputStreamConfiguration,
+  VirtioSoundDeviceOutputStreamConfiguration,
 };
 use virtualization_test::{guest_pci_devices, linux_configuration};
 
@@ -68,6 +69,31 @@ fn a_clone_is_the_same_object() {
   device
     .clone()
     .set_streams(&[&VirtioSoundDeviceOutputStreamConfiguration::new().unwrap()]);
+
+  assert_eq!(
+    device
+      .streams::<VirtioSoundDeviceOutputStreamConfiguration>()
+      .len(),
+    1
+  );
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let device = VirtioSoundDeviceConfiguration::new().unwrap();
+
+  device.set_streams(&[&VirtioSoundDeviceOutputStreamConfiguration::new().unwrap()]);
+
+  let copy = device.copy();
+
+  assert_eq!(
+    copy
+      .streams::<VirtioSoundDeviceOutputStreamConfiguration>()
+      .len(),
+    1
+  );
+
+  copy.set_streams(&[]);
 
   assert_eq!(
     device

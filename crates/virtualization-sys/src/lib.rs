@@ -135,6 +135,7 @@ mod ffi {
 
   extern "Swift" {
     fn bridge_take_thrown_error() -> usize;
+    fn ns_copy(object: *const c_void) -> *mut c_void;
   }
 
   #[swift_bridge(swift_repr = "struct")]
@@ -295,6 +296,7 @@ mod ffi {
     fn vz_virtual_machine_configuration_init() -> VZVirtualMachineConfiguration;
     fn bridge_retained(self: &VZVirtualMachineConfiguration) -> VZVirtualMachineConfiguration;
     fn ns_description(self: &VZVirtualMachineConfiguration) -> String;
+    fn ns_copy(self: &VZVirtualMachineConfiguration) -> VZVirtualMachineConfiguration;
     fn vz_virtual_machine_configuration_minimum_allowed_memory_size() -> u64;
     fn vz_virtual_machine_configuration_maximum_allowed_memory_size() -> u64;
     fn vz_virtual_machine_configuration_minimum_allowed_cpu_count() -> isize;
@@ -507,6 +509,7 @@ mod ffi {
     fn bridge_retained(self: &VZEFISignatureList) -> VZEFISignatureList;
     fn bridge_borrowed(self: &VZEFISignatureList) -> *const c_void;
     fn ns_description(self: &VZEFISignatureList) -> String;
+    fn ns_copy(self: &VZEFISignatureList) -> VZEFISignatureList;
     fn vz_efi_signature_list_signatures(this: VZEFISignatureList) -> *mut c_void;
   }
 
@@ -523,6 +526,7 @@ mod ffi {
     ) -> VZEFISignatureDatabaseConfiguration;
     fn bridge_retained(self: &VZEFISignatureDatabaseConfiguration) -> VZEFISignatureDatabaseConfiguration;
     fn ns_description(self: &VZEFISignatureDatabaseConfiguration) -> String;
+    fn ns_copy(self: &VZEFISignatureDatabaseConfiguration) -> VZEFISignatureDatabaseConfiguration;
     fn vz_efi_signature_database_configuration_key_exchange_keys(
       this: VZEFISignatureDatabaseConfiguration,
     ) -> *mut c_void;
@@ -561,6 +565,7 @@ mod ffi {
     ) -> Result<VZGenericMachineIdentifier, BridgedNil>;
     fn bridge_retained(self: &VZGenericMachineIdentifier) -> VZGenericMachineIdentifier;
     fn ns_description(self: &VZGenericMachineIdentifier) -> String;
+    fn ns_copy(self: &VZGenericMachineIdentifier) -> VZGenericMachineIdentifier;
     fn ns_is_equal(self: &VZGenericMachineIdentifier, object: VZGenericMachineIdentifier) -> bool;
     fn vz_generic_machine_identifier_data_representation(this: VZGenericMachineIdentifier) -> *mut c_void;
   }
@@ -632,6 +637,7 @@ mod ffi {
     fn bridge_retained(self: &VZCustomVirtioDeviceConfiguration) -> VZCustomVirtioDeviceConfiguration;
     fn bridge_borrowed(self: &VZCustomVirtioDeviceConfiguration) -> *const c_void;
     fn ns_description(self: &VZCustomVirtioDeviceConfiguration) -> String;
+    fn ns_copy(self: &VZCustomVirtioDeviceConfiguration) -> VZCustomVirtioDeviceConfiguration;
     fn vz_custom_virtio_device_configuration_maximum_allowed_shared_memory_region_count() -> isize;
     fn vz_device_id(self: &VZCustomVirtioDeviceConfiguration) -> u16;
     fn vz_set_device_id(self: &VZCustomVirtioDeviceConfiguration, device_id: u16);
@@ -717,6 +723,7 @@ mod ffi {
     ) -> VZVirtioDeviceSpecificConfiguration;
     fn bridge_retained(self: &VZVirtioDeviceSpecificConfiguration) -> VZVirtioDeviceSpecificConfiguration;
     fn ns_description(self: &VZVirtioDeviceSpecificConfiguration) -> String;
+    fn ns_copy(self: &VZVirtioDeviceSpecificConfiguration) -> VZVirtioDeviceSpecificConfiguration;
     fn vz_virtio_device_specific_configuration_configuration_data(
       this: VZVirtioDeviceSpecificConfiguration,
     ) -> *mut c_void;
@@ -729,6 +736,7 @@ mod ffi {
 
     fn bridge_retained(self: &VZVirtioFeatureSet) -> VZVirtioFeatureSet;
     fn ns_description(self: &VZVirtioFeatureSet) -> String;
+    fn ns_copy(self: &VZVirtioFeatureSet) -> VZVirtioFeatureSet;
     fn vz_subset0(self: &VZVirtioFeatureSet) -> u32;
     fn vz_set_subset0(self: &VZVirtioFeatureSet, subset0: u32);
     fn vz_subset1(self: &VZVirtioFeatureSet) -> u32;
@@ -838,6 +846,7 @@ mod ffi {
     fn bridge_retained(self: &VZVirtioSharedMemoryRegionConfiguration) -> VZVirtioSharedMemoryRegionConfiguration;
     fn bridge_borrowed(self: &VZVirtioSharedMemoryRegionConfiguration) -> *const c_void;
     fn ns_description(self: &VZVirtioSharedMemoryRegionConfiguration) -> String;
+    fn ns_copy(self: &VZVirtioSharedMemoryRegionConfiguration) -> VZVirtioSharedMemoryRegionConfiguration;
     fn vz_region_id(self: &VZVirtioSharedMemoryRegionConfiguration) -> u8;
     fn vz_size(self: &VZVirtioSharedMemoryRegionConfiguration) -> u64;
   }
@@ -1285,6 +1294,7 @@ mod ffi {
     ) -> Result<VZMacHardwareModel, BridgedNil>;
     fn bridge_retained(self: &VZMacHardwareModel) -> VZMacHardwareModel;
     fn ns_description(self: &VZMacHardwareModel) -> String;
+    fn ns_copy(self: &VZMacHardwareModel) -> VZMacHardwareModel;
     fn vz_mac_hardware_model_data_representation(this: VZMacHardwareModel) -> *mut c_void;
     fn vz_is_supported(self: &VZMacHardwareModel) -> bool;
   }
@@ -1300,6 +1310,7 @@ mod ffi {
     ) -> Result<VZMacMachineIdentifier, BridgedNil>;
     fn bridge_retained(self: &VZMacMachineIdentifier) -> VZMacMachineIdentifier;
     fn ns_description(self: &VZMacMachineIdentifier) -> String;
+    fn ns_copy(self: &VZMacMachineIdentifier) -> VZMacMachineIdentifier;
     fn ns_is_equal(self: &VZMacMachineIdentifier, object: VZMacMachineIdentifier) -> bool;
     fn vz_mac_machine_identifier_data_representation(this: VZMacMachineIdentifier) -> *mut c_void;
   }
@@ -1470,6 +1481,7 @@ mod ffi {
     fn vz_mac_address_random_locally_administered() -> VZMACAddress;
     fn bridge_retained(self: &VZMACAddress) -> VZMACAddress;
     fn ns_description(self: &VZMACAddress) -> String;
+    fn ns_copy(self: &VZMACAddress) -> VZMACAddress;
     fn bridge_ethernet_address(self: &VZMACAddress) -> u64;
     fn vz_string(self: &VZMACAddress) -> String;
     fn vz_is_broadcast_address(self: &VZMACAddress) -> bool;
@@ -1613,6 +1625,7 @@ mod ffi {
       object: *const c_void,
     ) -> Result<VZUSBPassthroughDeviceConfiguration, BridgedNil>;
     fn ns_description(self: &VZUSBPassthroughDeviceConfiguration) -> String;
+    fn ns_copy(self: &VZUSBPassthroughDeviceConfiguration) -> VZUSBPassthroughDeviceConfiguration;
   }
 
   // OtherDevices/VirtioEntropyDeviceConfiguration.swift
@@ -1878,6 +1891,7 @@ mod ffi {
 
     fn bridge_retained(self: &VZVirtioConsolePortConfigurationArray) -> VZVirtioConsolePortConfigurationArray;
     fn ns_description(self: &VZVirtioConsolePortConfigurationArray) -> String;
+    fn ns_copy(self: &VZVirtioConsolePortConfigurationArray) -> VZVirtioConsolePortConfigurationArray;
     fn vz_maximum_port_count(self: &VZVirtioConsolePortConfigurationArray) -> u32;
     fn vz_set_maximum_port_count(self: &VZVirtioConsolePortConfigurationArray, maximum_port_count: u32);
     fn vz_subscript(
@@ -2205,6 +2219,12 @@ pub fn bridge_take_thrown_error() -> Retained<NSError> {
   // SAFETY: `bridge_take_thrown_error` returns a retained `NSError`, or `0`.
   unsafe { retained_or_nil(ffi::bridge_take_thrown_error()) }
     .expect("bridge_take_thrown_error follows a BridgedThrown on the same thread")
+}
+
+/// `object` must conform to `NSCopying`. The copy has the same class.
+pub fn ns_copy(object: &NSObject) -> Retained<NSObject> {
+  // SAFETY: Swift returns `copy()`'s object, retained.
+  unsafe { retained(ffi::ns_copy(borrowed(object))) }
 }
 
 // Security.swift

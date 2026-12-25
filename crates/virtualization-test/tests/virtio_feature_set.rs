@@ -48,6 +48,23 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_another_object() {
+  let features = CustomVirtioDeviceConfiguration::new()
+    .unwrap()
+    .mandatory_features();
+
+  features.set_subset0(1);
+
+  let copy = features.copy();
+
+  assert_eq!(copy.subset0(), 1);
+
+  copy.set_subset0(2);
+
+  assert_eq!(features.subset0(), 1);
+}
+
+#[test]
 fn debugs_as_its_description() {
   let features = CustomVirtioDeviceConfiguration::new()
     .unwrap()

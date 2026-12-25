@@ -24,6 +24,13 @@ impl VirtioDeviceSpecificConfiguration {
   pub fn configuration_data(&self) -> Vec<u8> {
     self.inner.vz_configuration_data()
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for VirtioDeviceSpecificConfiguration {

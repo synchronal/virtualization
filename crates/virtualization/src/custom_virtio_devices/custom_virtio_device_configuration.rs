@@ -150,6 +150,13 @@ impl CustomVirtioDeviceConfiguration {
       .inner
       .vz_set_supports_save_restore(supports_save_restore);
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for CustomVirtioDeviceConfiguration {

@@ -14,6 +14,11 @@ pub trait Sealed {
     Self: Sized;
 }
 
+/// `object.copy() as! T`.
+pub(crate) fn bridge_copy<T: Sealed>(object: &T) -> T {
+  T::bridge_cast(&ffi::ns_copy(object.bridge_object())).expect("a copy has its original's class")
+}
+
 /// Each element as its abstract class.
 pub(crate) fn bridge_objects<'a, T: Sealed + ?Sized>(elements: &[&'a T]) -> Vec<&'a ffi::NSObject> {
   elements

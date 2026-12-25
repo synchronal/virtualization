@@ -91,6 +91,10 @@ impl VZCustomVirtioDeviceConfiguration {
     match self.never {}
   }
 
+  pub(crate) fn ns_copy(&self) -> VZCustomVirtioDeviceConfiguration {
+    match self.never {}
+  }
+
   pub(crate) fn vz_device_id(&self) -> u16 {
     match self.never {}
   }
@@ -261,6 +265,10 @@ impl VZVirtioDeviceSpecificConfiguration {
     match self.never {}
   }
 
+  pub(crate) fn ns_copy(&self) -> VZVirtioDeviceSpecificConfiguration {
+    match self.never {}
+  }
+
   pub(crate) fn vz_configuration_data(&self) -> Vec<u8> {
     match self.never {}
   }
@@ -277,6 +285,10 @@ impl VZVirtioFeatureSet {
   }
 
   pub(crate) fn ns_description(&self) -> String {
+    match self.never {}
+  }
+
+  pub(crate) fn ns_copy(&self) -> VZVirtioFeatureSet {
     match self.never {}
   }
 
@@ -443,6 +455,10 @@ impl VZVirtioSharedMemoryRegionConfiguration {
   }
 
   pub(crate) fn ns_description(&self) -> String {
+    match self.never {}
+  }
+
+  pub(crate) fn ns_copy(&self) -> VZVirtioSharedMemoryRegionConfiguration {
     match self.never {}
   }
 

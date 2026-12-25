@@ -308,6 +308,13 @@ impl VirtualMachineConfiguration {
       .vz_validate_save_restore_support()
       .map_err(foundation::thrown)
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  pub fn copy(&self) -> Self {
+    Self {
+      inner: self.inner.ns_copy(),
+    }
+  }
 }
 
 impl Clone for VirtualMachineConfiguration {

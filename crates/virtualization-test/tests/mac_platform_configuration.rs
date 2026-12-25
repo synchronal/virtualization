@@ -1,5 +1,6 @@
 use virtualization::{
-  ErrorCode, MacAuxiliaryStorage, MacMachineIdentifier, MacPlatformConfiguration, VirtualMachineConfiguration,
+  ErrorCode, MacAuxiliaryStorage, MacMachineIdentifier, MacPlatformConfiguration, PlatformConfiguration,
+  VirtualMachineConfiguration,
 };
 use virtualization_test::{
   file_url, mac_auxiliary_storage, mac_hardware_model, macos_configuration, macos_requirements, ns_error,
@@ -143,6 +144,19 @@ fn a_clone_is_the_same_object() {
   let identifier = MacMachineIdentifier::new().unwrap();
 
   platform.clone().set_machine_identifier(&identifier);
+
+  assert_eq!(platform.machine_identifier(), identifier);
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let platform = MacPlatformConfiguration::new().unwrap();
+  let identifier = platform.machine_identifier();
+  let copy = platform.copy();
+
+  assert_eq!(copy.machine_identifier(), identifier);
+
+  copy.set_machine_identifier(&MacMachineIdentifier::new().unwrap());
 
   assert_eq!(platform.machine_identifier(), identifier);
 }

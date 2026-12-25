@@ -188,6 +188,10 @@ impl VZEFISignatureList {
     match self.never {}
   }
 
+  pub(crate) fn ns_copy(&self) -> VZEFISignatureList {
+    match self.never {}
+  }
+
   pub(crate) fn vz_signatures(&self) -> Vec<VZEFISignature> {
     match self.never {}
   }
@@ -211,6 +215,10 @@ impl VZEFISignatureDatabaseConfiguration {
   }
 
   pub(crate) fn ns_description(&self) -> String {
+    match self.never {}
+  }
+
+  pub(crate) fn ns_copy(&self) -> VZEFISignatureDatabaseConfiguration {
     match self.never {}
   }
 
@@ -297,6 +305,10 @@ impl VZGenericMachineIdentifier {
   }
 
   pub(crate) fn ns_description(&self) -> String {
+    match self.never {}
+  }
+
+  pub(crate) fn ns_copy(&self) -> VZGenericMachineIdentifier {
     match self.never {}
   }
 

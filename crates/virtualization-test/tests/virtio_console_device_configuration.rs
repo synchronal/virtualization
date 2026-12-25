@@ -1,7 +1,8 @@
 use std::io::Write;
 
 use virtualization::{
-  ConsolePortConfiguration, ErrorCode, VirtioConsoleDeviceConfiguration, VirtioConsolePortConfiguration,
+  ConsoleDeviceConfiguration, ConsolePortConfiguration, ErrorCode, VirtioConsoleDeviceConfiguration,
+  VirtioConsolePortConfiguration,
 };
 use virtualization_test::{booting_machine, console_attachment, initial_ramdisk, linux_configuration, ns_error, start};
 
@@ -56,6 +57,13 @@ fn a_clone_is_the_same_object() {
     .set(0, Some(&VirtioConsolePortConfiguration::new().unwrap()));
 
   assert!(device.ports().get(0).is_some());
+}
+
+#[test]
+fn a_copy_is_the_same_object() {
+  let device = VirtioConsoleDeviceConfiguration::new().unwrap();
+
+  assert_eq!(format!("{:?}", device.copy()), format!("{device:?}"));
 }
 
 #[test]

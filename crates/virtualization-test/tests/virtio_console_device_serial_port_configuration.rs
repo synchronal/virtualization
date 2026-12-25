@@ -78,6 +78,29 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_another_object() {
+  let port = VirtioConsoleDeviceSerialPortConfiguration::new().unwrap();
+
+  port.set_attachment(Some(&FileHandleSerialPortAttachment::new(None, None).unwrap()));
+
+  let copy = port.copy();
+
+  assert!(
+    copy
+      .attachment::<FileHandleSerialPortAttachment>()
+      .is_some()
+  );
+
+  copy.set_attachment(None);
+
+  assert!(
+    port
+      .attachment::<FileHandleSerialPortAttachment>()
+      .is_some()
+  );
+}
+
+#[test]
 fn debugs_as_its_description() {
   let port = VirtioConsoleDeviceSerialPortConfiguration::new().unwrap();
 

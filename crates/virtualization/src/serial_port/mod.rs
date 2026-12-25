@@ -28,7 +28,7 @@ pub use self::virtio_socket_device::VirtioSocketDevice;
 pub use self::virtio_socket_device_configuration::VirtioSocketDeviceConfiguration;
 pub use self::virtio_socket_listener::{VirtioSocketListener, VirtioSocketListenerDelegate};
 use crate::platform::ffi;
-use crate::sealed::Sealed;
+use crate::sealed::{Sealed, bridge_copy};
 
 /// [`VZConsolePortConfiguration`](https://developer.apple.com/documentation/virtualization/vzconsoleportconfiguration)
 pub trait ConsolePortConfiguration: Sealed {
@@ -47,6 +47,14 @@ pub trait ConsolePortConfiguration: Sealed {
       self.bridge_object(),
       attachment.map(|attachment| attachment.bridge_object()),
     );
+  }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
   }
 }
 
@@ -68,16 +76,40 @@ pub trait SerialPortConfiguration: Sealed {
       attachment.map(|attachment| attachment.bridge_object()),
     );
   }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
 }
 
 /// [`VZSerialPortAttachment`](https://developer.apple.com/documentation/virtualization/vzserialportattachment)
 pub trait SerialPortAttachment: Sealed {}
 
 /// [`VZConsoleDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzconsoledeviceconfiguration)
-pub trait ConsoleDeviceConfiguration: Sealed {}
+pub trait ConsoleDeviceConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZSocketDeviceConfiguration`](https://developer.apple.com/documentation/virtualization/vzsocketdeviceconfiguration)
-pub trait SocketDeviceConfiguration: Sealed {}
+pub trait SocketDeviceConfiguration: Sealed {
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
+  }
+}
 
 /// [`VZConsoleDevice`](https://developer.apple.com/documentation/virtualization/vzconsoledevice)
 pub trait ConsoleDevice: Sealed {}

@@ -110,6 +110,10 @@ impl VZUSBPassthroughDeviceConfiguration {
     match self.never {}
   }
 
+  pub(crate) fn ns_copy(&self) -> VZUSBPassthroughDeviceConfiguration {
+    match self.never {}
+  }
+
   pub(crate) fn bridge_object(&self) -> &NSObject {
     match self.never {}
   }

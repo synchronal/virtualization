@@ -1,4 +1,6 @@
-use virtualization::{ErrorCode, VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanoutConfiguration};
+use virtualization::{
+  ErrorCode, GraphicsDeviceConfiguration, VirtioGraphicsDeviceConfiguration, VirtioGraphicsScanoutConfiguration,
+};
 use virtualization_test::{guest_pci_devices, linux_configuration, ns_error};
 
 #[test]
@@ -74,6 +76,21 @@ fn a_clone_is_the_same_object() {
   device
     .clone()
     .set_scanouts(&[&VirtioGraphicsScanoutConfiguration::new(1920, 1080).unwrap()]);
+
+  assert_eq!(device.scanouts().len(), 1);
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let device = VirtioGraphicsDeviceConfiguration::new().unwrap();
+
+  device.set_scanouts(&[&VirtioGraphicsScanoutConfiguration::new(1920, 1080).unwrap()]);
+
+  let copy = device.copy();
+
+  assert_eq!(copy.scanouts().len(), 1);
+
+  copy.set_scanouts(&[]);
 
   assert_eq!(device.scanouts().len(), 1);
 }

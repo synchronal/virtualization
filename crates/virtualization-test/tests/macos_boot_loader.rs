@@ -1,4 +1,4 @@
-use virtualization::{LinuxBootLoader, MacOSBootLoader, VirtualMachineConfiguration};
+use virtualization::{BootLoader, LinuxBootLoader, MacOSBootLoader, VirtualMachineConfiguration};
 
 #[test]
 fn is_the_boot_loader_of_the_configuration_it_was_given_to() {
@@ -15,6 +15,13 @@ fn a_clone_is_the_same_object() {
   let boot_loader = MacOSBootLoader::new().unwrap();
 
   assert_eq!(format!("{:?}", boot_loader.clone()), format!("{boot_loader:?}"));
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let boot_loader = MacOSBootLoader::new().unwrap();
+
+  assert_ne!(format!("{:?}", boot_loader.copy()), format!("{boot_loader:?}"));
 }
 
 #[test]

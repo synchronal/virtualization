@@ -32,6 +32,13 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_the_same_object() {
+  let configuration = configuration("nvme_a_copy_is_the_same_object");
+
+  assert_eq!(format!("{:?}", configuration.copy()), format!("{configuration:?}"));
+}
+
+#[test]
 fn is_a_storage_device_of_the_configuration_it_was_given_to() {
   let name = "nvme_is_a_storage_device_of_the_configuration_it_was_given_to";
   let machine = linux_configuration(name);

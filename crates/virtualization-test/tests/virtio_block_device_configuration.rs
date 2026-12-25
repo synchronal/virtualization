@@ -52,6 +52,21 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_another_object() {
+  let configuration = VirtioBlockDeviceConfiguration::new(&attachment("block_a_copy_is_another_object")).unwrap();
+
+  configuration.set_block_device_identifier("original");
+
+  let copy = configuration.copy();
+
+  assert_eq!(copy.block_device_identifier(), "original");
+
+  copy.set_block_device_identifier("copy");
+
+  assert_eq!(configuration.block_device_identifier(), "original");
+}
+
+#[test]
 fn validates_an_identifier_of_20_ascii_bytes() {
   assert!(VirtioBlockDeviceConfiguration::validate_block_device_identifier("abcdefghijklmnopqrst").is_ok());
   assert!(VirtioBlockDeviceConfiguration::validate_block_device_identifier("").is_ok());

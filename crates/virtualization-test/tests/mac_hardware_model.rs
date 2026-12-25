@@ -46,6 +46,13 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_the_same_object() {
+  let hardware_model = mac_hardware_model();
+
+  assert_eq!(format!("{:?}", hardware_model.copy()), format!("{hardware_model:?}"));
+}
+
+#[test]
 fn debugs_as_its_description() {
   assert!(format!("{:?}", mac_hardware_model()).starts_with("<VZMacHardwareModel: 0x"));
 }

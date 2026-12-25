@@ -20,7 +20,7 @@ pub use self::usb_mass_storage_device::USBMassStorageDevice;
 pub use self::usb_mass_storage_device_configuration::USBMassStorageDeviceConfiguration;
 pub use self::virtio_block_device_configuration::VirtioBlockDeviceConfiguration;
 use crate::platform::ffi;
-use crate::sealed::Sealed;
+use crate::sealed::{Sealed, bridge_copy};
 
 /// [`VZStorageDevice`](https://developer.apple.com/documentation/virtualization/vzstoragedevice)
 pub trait StorageDevice: Sealed {}
@@ -37,5 +37,13 @@ pub trait StorageDeviceConfiguration: Sealed {
     Self: Sized,
   {
     T::bridge_cast(&ffi::vz_storage_device_configuration_attachment(self.bridge_object()))
+  }
+
+  /// [`copy()`](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy())
+  fn copy(&self) -> Self
+  where
+    Self: Sized,
+  {
+    bridge_copy(self)
   }
 }

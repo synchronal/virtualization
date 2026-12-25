@@ -50,6 +50,16 @@ fn a_clone_is_the_same_object() {
   assert_eq!(clone.uuid(), uuid);
 }
 
+#[test]
+fn a_copy_is_the_same_object() {
+  let configuration = usb_mass_storage_device_configuration("usb_a_copy_is_the_same_object");
+  let uuid: Uuid = "01234567-89ab-cdef-0123-456789abcdef".parse().unwrap();
+
+  configuration.copy().set_uuid(&uuid);
+
+  assert_eq!(configuration.uuid(), uuid);
+}
+
 /// It validates as a storage device with no USB controller to attach it to.
 #[test]
 fn is_a_storage_device_of_the_configuration_it_was_given_to() {

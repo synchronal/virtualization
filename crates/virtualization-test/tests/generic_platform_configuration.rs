@@ -1,4 +1,4 @@
-use virtualization::{GenericMachineIdentifier, GenericPlatformConfiguration};
+use virtualization::{GenericMachineIdentifier, GenericPlatformConfiguration, PlatformConfiguration};
 use virtualization_test::linux_configuration;
 
 #[test]
@@ -68,6 +68,18 @@ fn a_clone_is_the_same_object() {
   platform.set_nested_virtualization_enabled(true);
 
   assert!(clone.is_nested_virtualization_enabled());
+}
+
+#[test]
+fn a_copy_is_another_object() {
+  let platform = GenericPlatformConfiguration::new().unwrap();
+  let copy = platform.copy();
+
+  assert_eq!(copy.machine_identifier(), platform.machine_identifier());
+
+  copy.set_nested_virtualization_enabled(true);
+
+  assert!(!platform.is_nested_virtualization_enabled());
 }
 
 #[test]

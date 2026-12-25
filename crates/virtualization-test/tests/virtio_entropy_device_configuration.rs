@@ -1,4 +1,4 @@
-use virtualization::{VirtioEntropyDeviceConfiguration, VirtualMachineConfiguration};
+use virtualization::{EntropyDeviceConfiguration, VirtioEntropyDeviceConfiguration, VirtualMachineConfiguration};
 use virtualization_test::{booting_machine, initial_ramdisk, linux_configuration, start};
 
 #[test]
@@ -19,6 +19,13 @@ fn a_clone_is_the_same_object() {
   let device = VirtioEntropyDeviceConfiguration::new().unwrap();
 
   assert_eq!(format!("{:?}", device.clone()), format!("{device:?}"));
+}
+
+#[test]
+fn a_copy_is_the_same_object() {
+  let device = VirtioEntropyDeviceConfiguration::new().unwrap();
+
+  assert_eq!(format!("{:?}", device.copy()), format!("{device:?}"));
 }
 
 #[test]

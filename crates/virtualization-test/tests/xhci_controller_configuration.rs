@@ -46,6 +46,31 @@ fn a_clone_is_the_same_object() {
 }
 
 #[test]
+fn a_copy_is_another_object() {
+  let configuration = XHCIControllerConfiguration::new().unwrap();
+
+  configuration.set_usb_devices(&[&usb_mass_storage_device_configuration("xhci_a_copy_is_another_object")]);
+
+  let copy = configuration.copy();
+
+  assert_eq!(
+    copy
+      .usb_devices::<USBMassStorageDeviceConfiguration>()
+      .len(),
+    1
+  );
+
+  copy.set_usb_devices(&[]);
+
+  assert_eq!(
+    configuration
+      .usb_devices::<USBMassStorageDeviceConfiguration>()
+      .len(),
+    1
+  );
+}
+
+#[test]
 fn is_a_usb_controller_of_the_configuration_it_was_given_to() {
   let machine = linux_configuration("xhci_is_a_usb_controller_of_the_configuration_it_was_given_to");
 
