@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.3.0
+
 - Add `USBAccessoryMatchingCriteria::copy`.
 
 ### Breaking changes

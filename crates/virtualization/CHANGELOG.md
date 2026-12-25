@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.3.0
+
 - Add `copy` to every type whose Virtualization class conforms to `NSCopying`,
   including `VirtualMachineConfiguration` and the device configurations.
 - Add `MacGraphicsDisplayConfiguration::enable_hdr` and `set_enable_hdr`, and

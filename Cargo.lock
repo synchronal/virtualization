@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "accessory-access"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "accessory-access-sys",
  "apple-bridge-foundation",
@@ -14,7 +14,7 @@ dependencies = [
 
 [[package]]
 name = "accessory-access-sys"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "apple-bridge-build",
  "apple-bridge-foundation",
@@ -32,7 +32,7 @@ dependencies = [
 
 [[package]]
 name = "apple-bridge-foundation"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "objc2",
  "objc2-foundation",
@@ -52,7 +52,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "disk-image-kit"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "apple-bridge-foundation",
  "disk-image-kit-sys",
@@ -62,7 +62,7 @@ dependencies = [
 
 [[package]]
 name = "disk-image-kit-sys"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "apple-bridge-build",
  "apple-bridge-foundation",
@@ -232,7 +232,7 @@ dependencies = [
 
 [[package]]
 name = "io-usb-host"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "apple-bridge-foundation",
  "dispatch2",
@@ -241,7 +241,7 @@ dependencies = [
 
 [[package]]
 name = "io-usb-host-sys"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "apple-bridge-build",
  "apple-bridge-foundation",
@@ -555,7 +555,7 @@ checksum = "22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
 
 [[package]]
 name = "virtualization"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "accessory-access",
  "apple-bridge-foundation",
@@ -569,7 +569,7 @@ dependencies = [
 
 [[package]]
 name = "virtualization-sys"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "accessory-access-sys",
  "apple-bridge-build",
@@ -600,7 +600,7 @@ dependencies = [
 
 [[package]]
 name = "vmnet-framework"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "apple-bridge-foundation",
  "vmnet-framework-sys",
@@ -608,7 +608,7 @@ dependencies = [
 
 [[package]]
 name = "vmnet-framework-sys"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "apple-bridge-build",
  "swift-bridge",

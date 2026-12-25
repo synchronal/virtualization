@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.2.0
+
 - Add `ns_copy` for classes that conform to `NSCopying`: a method on concrete
   classes, and a free function for subclasses of abstract classes.
 - Add `VZMacGraphicsDisplayConfiguration::vz_enable_hdr` and

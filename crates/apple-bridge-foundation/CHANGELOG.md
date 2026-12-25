@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.2.0
+
 ### Breaking changes
 
 - Remove all re-exports from the crate root and make its modules public. Import
