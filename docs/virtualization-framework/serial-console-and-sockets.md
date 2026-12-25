@@ -28,7 +28,7 @@ Base class defining how a guest serial port interfaces with the host; use a subc
 
 `class VZFileHandleSerialPortAttachment: VZSerialPortAttachment`
 
-- `init(fileHandleForReading: FileHandle?, fileHandleForWriting: FileHandle?)`: each handle must be `nil` or have a valid file descriptor.
+- `init(fileHandleForReading: FileHandle?, fileHandleForWriting: FileHandle?)`: each handle must be `nil` or have a valid file descriptor; an invalid one raises an exception.
 - `var fileHandleForReading: FileHandle? { get }`: data written to it goes to the guest.
 - `var fileHandleForWriting: FileHandle? { get }`: data sent from the guest appears on it.
 
@@ -38,7 +38,7 @@ Base class defining how a guest serial port interfaces with the host; use a subc
 
 Writes everything the guest sends to a file; sends nothing to the guest.
 
-- `init(url: URL, append shouldAppend: Bool) throws`: `url` is a local file; `append` opens it in append mode.
+- `init(url: URL, append shouldAppend: Bool) throws`: `url` is a writable local file; `append` adds to it, otherwise its contents are replaced.
 - `var url: URL { get }`
 - `var append: Bool { get }`
 
@@ -164,7 +164,7 @@ Paravirtualized; moves data between guest and host without Ethernet or IP. Canno
 
 - `func setSocketListener(_ listener: VZVirtioSocketListener, forPort port: UInt32)`: one listener per port, replacing any existing one; a listener can serve several ports. Its delegate is called whenever the guest connects to the port.
 - `func removeSocketListener(forPort port: UInt32)`: does nothing if the port has no listener.
-- `func connect(toPort port: UInt32, completionHandler: @escaping (Result<VZVirtioSocketConnection, any Error>) -> Void)`: does nothing if the guest is not listening on the port. The handler is called once the connection is established or fails.
+- `func connect(toPort port: UInt32, completionHandler: @escaping (Result<VZVirtioSocketConnection, any Error>) -> Void)`: the handler is called once the connection is established or fails. Apple says this does nothing if the guest isn't listening on the port; in practice the handler gets `NSPOSIXErrorDomain` 54.
 - `func connect(toPort port: UInt32) async throws -> VZVirtioSocketConnection`: `async` form of the above.
 
 ## VZVirtioSocketListener
@@ -182,7 +182,7 @@ Listens on one or more ports of a `VZVirtioSocketDevice`; its delegate is used w
 
 Decides whether to accept new guest connections.
 
-- `optional func listener(_ listener: VZVirtioSocketListener, shouldAcceptNewConnection connection: VZVirtioSocketConnection, from socketDevice: VZVirtioSocketDevice) -> Bool`: `true` establishes the connection. The connection owns a file descriptor for sending and receiving data; keep a reference to an accepted connection to use it.
+- `optional func listener(_ listener: VZVirtioSocketListener, shouldAcceptNewConnection connection: VZVirtioSocketConnection, from socketDevice: VZVirtioSocketDevice) -> Bool`: `true` establishes the connection. The connection owns a file descriptor for sending and receiving data; keep a reference to an accepted connection to use it. Return quickly. If unimplemented, every connection is refused.
 
 ## VZVirtioSocketConnection
 

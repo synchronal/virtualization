@@ -21,7 +21,7 @@ Network devices of a virtual machine: device configurations, the attachments tha
 
 ## VZBridgedNetworkDeviceAttachment
 
-`class VZBridgedNetworkDeviceAttachment: VZNetworkDeviceAttachment`: bridges a host physical interface to a virtual network device; host and virtual machine share the interface but have distinct network layers. Requires the `com.apple.vm.networking` entitlement.
+`class VZBridgedNetworkDeviceAttachment: VZNetworkDeviceAttachment`: bridges a host physical interface to a virtual network device; host and virtual machine share the interface but have distinct network layers. Requires the `com.apple.vm.networking` entitlement; without it the virtual machine configuration is invalid.
 
 - `init(interface: VZBridgedNetworkInterface)`
 - `var interface: VZBridgedNetworkInterface { get }`
@@ -52,7 +52,7 @@ Network devices of a virtual machine: device configurations, the attachments tha
 
 `class VZVmnetNetworkDeviceAttachment: VZNetworkDeviceAttachment`: backed by a vmnet logical network, allowing custom topologies and letting several virtual machines appear on the same network.
 
-- `init(network: vmnet_network_ref)`: the network must be created by the same application process; otherwise starting the interface fails. Creating or configuring a vmnet network requires a vmnet entitlement.
+- `init(network: vmnet_network_ref)`: the network must be created by the same application process; otherwise starting the interface fails. Apple's header says creating or configuring a vmnet network requires an entitlement; host and shared modes work without one.
 - `var network: vmnet_network_ref { get }`
 
 ## VZVirtioNetworkDeviceConfiguration

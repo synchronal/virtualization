@@ -1,6 +1,6 @@
 # Virtualization framework
 
-Apple's Virtualization framework as of the macOS 27 SDK, in Swift.
+Apple's Virtualization framework as of the macOS 27.3 SDK, in Swift.
 
 - [Essentials](essentials.md): virtual machines, configurations, delegates, start options, views, errors, guest memory
 - [Boot loaders and platforms](boot-loaders-and-platforms.md): Linux and EFI boot loaders, EFI variable stores and signatures, the generic platform

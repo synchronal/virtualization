@@ -1,10 +1,10 @@
 # AccessoryAccess
 
-Apple's AccessoryAccess framework as of the macOS 27 SDK, in Swift. Macs only; every symbol is macOS 27+.
+Apple's AccessoryAccess framework as of the macOS 27.3 SDK, in Swift. Macs only; every symbol is macOS 27+.
 
 AccessoryAccess gives an app access to connected USB devices that use the IOUSBHost framework (`docs/iousbhost/`). A client registers one or more listeners with matching criteria and is told when matching accessories connect and disconnect. An `AAUSBAccessory` is what Virtualization's `VZUSBPassthroughDeviceConfiguration.init(device:)` captures for a virtual machine.
 
-Entitlement: `com.apple.developer.accessory-access.usb` ("Claim USB Accessory", added in Xcode under Signing & Capabilities). Without it, every AccessoryAccess call fails with `AAError.Code.internalError` and the failure reason "Unable to communicate with service". Apple's pages don't say whether it needs a provisioning profile, and name no Info.plist keys.
+Entitlement: `com.apple.developer.accessory-access.usb` ("Claim USB Accessory", added in Xcode under Signing & Capabilities). Without it, registering a listener fails with `AAError.Code.internalError` and the failure reason "Unable to communicate with service". Apple's pages don't say whether it needs a provisioning profile, and name no Info.plist keys.
 
 `AAUSBAccessoryManager` presents UI for the app, so only an app with a UI (one in the Dock) can use it.
 
@@ -33,7 +33,7 @@ A USB accessory. Obtained from `AAUSBAccessoryListener.usbAccessoryDidConnect(_:
 - `var configurationDescriptorData: Data? { get }`: the selected configuration descriptor, bytes of an `IOUSBConfigurationDescriptor`; nil if the accessory isn't configured.
 - `var deviceDescriptorData: Data { get }`: the device descriptor, bytes of an `IOUSBDeviceDescriptor`.
 - `var registryID: UInt64 { get }`: the accessory's IORegistry ID.
-- `func open(serviceQueue: dispatch_queue_t?, completionHandler: @escaping @Sendable (IOUSBHostDevice, (any Error)?) -> Void)`: opens the accessory for this process's exclusive access and gives its `IOUSBHostDevice`. `serviceQueue` is a serial queue servicing the asynchronous requests the app submits to the default control endpoint; nil makes the framework create an internal one. Calling it again gives the same `IOUSBHostDevice`. The handler's error is nil on success; it runs on an arbitrary thread.
+- `func open(serviceQueue: dispatch_queue_t?, completionHandler: @escaping @Sendable (IOUSBHostDevice, (any Error)?) -> Void)`: opens the accessory for this process's exclusive access and gives its `IOUSBHostDevice`. `serviceQueue` is a serial queue servicing the asynchronous requests the app submits to the default control endpoint; nil makes the framework create an internal one. Calling it again opens another connection, with its own `IOUSBHostDevice`. Fails with `accessoryNotAccessible` if another of the app's worker processes has the accessory open, or `invalidAccessoryState` if it can't be opened exclusively. The handler runs on an arbitrary thread; its error is nil on success. On failure the device is nil, though Swift's type isn't optional, so check the error first.
 - `func open(serviceQueue: dispatch_queue_t?) async throws -> IOUSBHostDevice`
 - `func close(completionHandler: @escaping @Sendable ((any Error)?) -> Void)`: closes all of this process's connections to the accessory and invalidates every `IOUSBHostDevice` it returned, the same as `IOUSBHostDevice.destroy()`. Afterwards this or another worker process of the app can open it again. The handler's error is nil on success; it runs on an arbitrary thread. Calling `IOUSBHostDevice.destroy()` blocks, and deadlocks if called from a completion handler.
 - `func close() async throws`
@@ -52,10 +52,10 @@ An accessory connecting or disconnecting, as `events(matching:)` yields.
 
 `protocol AAUSBAccessoryListener : NSObjectProtocol, Sendable`
 
-Told when matching accessories connect and disconnect. The overview says the methods run on the manager's internal serial queue; each method's page says an arbitrary thread.
+Told when matching accessories connect and disconnect. The overview says the methods run on the manager's internal serial queue; each method's page says an arbitrary thread. A fast user switch or console logout disconnects every accessory; they reconnect when the user returns, with the usual notifications.
 
 - `optional func usbAccessoryDidConnect(_ usbAccessory: AAUSBAccessory)`: every time an accessory matching the listener's registered criteria connects.
-- `optional func usbAccessoryDidDisconnect(_ usbAccessory: AAUSBAccessory)`: every time an accessory the listener was told connected disconnects.
+- `optional func usbAccessoryDidDisconnect(_ usbAccessory: AAUSBAccessory)`: every time an accessory disconnects that the listener was told connected, or that was connected when the listener was registered.
 
 ## AAUSBAccessoryMatchingCriteria
 
@@ -130,7 +130,7 @@ Codes in `AAErrorDomain`.
 - `init?(rawValue: Int)`
 - `case accessoryListenerAlreadyRegistered`: the listener is already registered.
 - `case accessoryNotAccessible`: the accessory isn't accessible; it may already be in use.
-- `case internalError`: also what every call fails with when the entitlement is missing.
+- `case internalError`: also what registering a listener fails with when the entitlement is missing.
 - `case invalidAccessoryState`: the accessory isn't in the right state for the operation.
 
 ## AAErrorDomain

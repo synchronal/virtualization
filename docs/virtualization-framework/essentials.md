@@ -36,8 +36,8 @@ A single virtual machine's entire state, created from a configuration and operat
 - `func pause() async throws`: Async form of `pause(completionHandler:)`.
 - `func resume(completionHandler: @escaping (Result<Void, any Error>) -> Void)`: Resumes a paused machine.
 - `func resume() async throws`: Async form of `resume(completionHandler:)`.
-- `func requestStop() throws`: Asks the guest to turn itself off; the delegate's `guestDidStop(_:)` is invoked when it does.
-- `func restoreMachineStateFrom(url saveFileURL: URL, completionHandler: @escaping ((any Error)?) -> Void)`: Apple silicon only. Restores a stopped machine from a file `saveMachineStateTo(url:completionHandler:)` wrote on the same host; on success the machine is paused. Fails with `VZError.Code.invalidVirtualMachineStateTransition` if the machine isn't stopped; with `VZError.Code.restore` for an unreadable or invalid file, a file from another host or newer software, or a configuration not matching the file; with `VZError.Code.internalError` on an internal failure to start. The configuration must pass `validateSaveRestoreSupport()`. On failure the state is unchanged. After a host software update the file may be rejected as an invalid argument; start the machine normally instead.
+- `func requestStop() throws`: Asks the guest to turn itself off; the delegate's `guestDidStop(_:)` is invoked when it does. Not throwing means only that the machine was in a stoppable state, not that the guest will stop.
+- `func restoreMachineStateFrom(url saveFileURL: URL, completionHandler: @escaping ((any Error)?) -> Void)`: Apple silicon only. Restores a stopped machine from a file `saveMachineStateTo(url:completionHandler:)` wrote on the same host; on success the machine is paused. Fails with `VZError.Code.invalidVirtualMachineStateTransition` if the machine isn't stopped; with `VZError.Code.restore` for an unreadable or invalid file, a file from another host (failure reason: permission denied), or a file from newer software or not matching the configuration (failure reason: invalid argument); with `VZError.Code.internalError` on an internal failure to start. The configuration must pass `validateSaveRestoreSupport()`. On failure the state is unchanged. After a host software update the file may be rejected as an invalid argument; start the machine normally instead.
 - `func restoreMachineStateFrom(url saveFileURL: URL) async throws`: Apple silicon only. Async form of `restoreMachineStateFrom(url:completionHandler:)`.
 - `func saveMachineStateTo(url saveFileURL: URL, completionHandler: @escaping ((any Error)?) -> Void)`: Apple silicon only. Writes a paused machine's state to a restorable file, encrypted with a host-tied key. Fails with `VZError.Code.invalidVirtualMachineState` if the machine isn't paused, and `VZError.Code.save` for any other failure. The configuration must pass `validateSaveRestoreSupport()`. The machine's state is unchanged either way.
 - `func saveMachineStateTo(url saveFileURL: URL) async throws`: Apple silicon only. Async form of `saveMachineStateTo(url:completionHandler:)`.
@@ -50,8 +50,8 @@ A virtual machine's execution state. Raw values are `Int`.
 
 - `case stopped`: 0. Initial state, before starting.
 - `case running`: 1.
-- `case paused`: 2. Reached only from `pausing`.
-- `case error`: 3. After an internal error.
+- `case paused`: 2. Reached from `pausing`, `saving`, and, on success, `restoring`.
+- `case error`: 3. After an internal error. Apple's page for this case says to destroy the machine, but `start` accepts this state; check `canStart`.
 - `case starting`: 4. Configuring hardware and starting.
 - `case pausing`: 5. Between running and paused.
 - `case resuming`: 6. Between paused and running.
@@ -70,7 +70,7 @@ To run macOS, set a `VZMacPlatformConfiguration` as `platform` and a `VZMacOSBoo
 
 - `var bootLoader: VZBootLoader? { get set }`
 - `var memorySize: UInt64 { get set }`: Bytes; the guest's total physical memory, allocated on demand. Must be a multiple of 1 MiB between `minimumAllowedMemorySize` and `maximumAllowedMemorySize`.
-- `var cpuCount: Int { get set }`: Must be between `minimumAllowedCPUCount` and `maximumAllowedCPUCount`.
+- `var cpuCount: Int { get set }`: Must be between `minimumAllowedCPUCount` and `maximumAllowedCPUCount`. The default comes from the host's physical CPU count.
 - `var platform: VZPlatformConfiguration { get set }`: A `VZGenericPlatformConfiguration` (the default) or a `VZMacPlatformConfiguration`. When restoring saved state it must match the saved machine.
 - `var audioDevices: [VZAudioDeviceConfiguration] { get set }`: Empty by default.
 - `var consoleDevices: [VZConsoleDeviceConfiguration] { get set }`: Empty by default.
@@ -79,7 +79,7 @@ To run macOS, set a `VZMacPlatformConfiguration` as `platform` and a `VZMacOSBoo
 - `var entropyDevices: [VZEntropyDeviceConfiguration] { get set }`: Empty by default.
 - `var memoryBalloonDevices: [VZMemoryBalloonDeviceConfiguration] { get set }`: Empty by default.
 - `var networkDevices: [VZNetworkDeviceConfiguration] { get set }`: Empty by default.
-- `var serialPorts: [VZSerialPortConfiguration] { get set }`: Empty by default.
+- `var serialPorts: [VZSerialPortConfiguration] { get set }`: Empty by default. Apple's page says to include at most 10.
 - `var socketDevices: [VZSocketDeviceConfiguration] { get set }`: Empty by default.
 - `var storageDevices: [VZStorageDeviceConfiguration] { get set }`: Empty by default.
 - `var keyboards: [VZKeyboardConfiguration] { get set }`: Empty by default.
@@ -119,7 +119,7 @@ An AppKit view that shows the machine's framebuffer and, if the configuration ha
 - `var virtualMachine: VZVirtualMachine? { get set }`: Setting it sets `adaptor` to nil.
 - `@MainActor @preconcurrency var adaptor: VZVirtualMachineViewAdaptor? { get set }`: A Sendable alternative for assigning a machine across isolation boundaries in Swift 6. Setting it resets `virtualMachine` to nil. macOS 27.
 - `var capturesSystemKeys: Bool { get set }`: Whether certain system hot keys go to the guest instead of the host. Defaults to false.
-- `var automaticallyReconfiguresDisplay: Bool { get set }`: Reconfigures the graphics display to match the host display environment as the view changes, such as during live resize. Defaults to false. Only one view per `VZGraphicsDisplay` honors it; enabling it on a second view disables it on the first.
+- `var automaticallyReconfiguresDisplay: Bool { get set }`: Reconfigures the graphics display to match the host display environment as the view changes, such as during live resize. Defaults to false. Only one view per `VZGraphicsDisplay` honors it; the framework disables it on any others.
 
 ## VZVirtualMachineViewAdaptor
 
@@ -172,8 +172,8 @@ The framework's error type, in the domain `VZErrorDomain`. Errors from lower-lev
 - `case virtualMachineLimitExceeded`: 6. Starting would exceed the system's limit on simultaneously running machines.
 - `case networkError`: 7. Such as a failed connection.
 - `case outOfDiskSpace`: 8. On the host, such as while installing Rosetta.
-- `case operationCancelled`: 9. Cancelled by the framework.
-- `case notSupported`: 10.
+- `case operationCancelled`: 9. Such as when the user cancels installing Rosetta or the app cancels installing a guest.
+- `case notSupported`: 10. The operation, host computer, or host operating system isn't supported.
 - `case save`: 11. Failed to save to the save file.
 - `case restore`: 12.
 - `case restoreImageCatalogLoadFailed`: 10001.

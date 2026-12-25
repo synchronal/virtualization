@@ -1,6 +1,6 @@
 # DiskImageKit
 
-Apple's DiskImageKit framework as of the macOS 27 SDK, in Swift. Everything here is macOS 27+, and macOS only.
+Apple's DiskImageKit framework as of the macOS 27.3 SDK, in Swift. Everything here is macOS 27+, and macOS only.
 
 DiskImageKit creates, opens, resizes, and stacks disk images. A `DiskImage` can back a virtual machine's storage through Virtualization's `VZDiskImageStorageDeviceAttachment.init(diskImage:cachingMode:synchronizationMode:)`.
 

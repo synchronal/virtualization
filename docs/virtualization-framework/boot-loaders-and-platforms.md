@@ -10,7 +10,7 @@ Boot loaders start a virtual machine from a Linux kernel or an EFI ROM; platform
 
 `class VZLinuxBootLoader: VZBootLoader, NSCopying`: Boots a Linux kernel. Use only with `VZGenericPlatformConfiguration`.
 
-- `init(kernelURL: URL)`: Kernel on the local file system.
+- `init(kernelURL: URL)`: Kernel on the local file system, for the host's CPU architecture. Unpack a gzip-compressed one first.
 - `var kernelURL: URL { get set }`
 - `var commandLine: String { get set }`: Parameters passed to the kernel on boot.
 - `var initialRamdiskURL: URL? { get set }`: Initial RAM disk, mapped into memory before the kernel boots.
@@ -79,7 +79,7 @@ Boot loaders start a virtual machine from a Linux kernel or an EFI ROM; platform
 
 - `init()`
 - `@NSCopying var machineIdentifier: VZGenericMachineIdentifier { get set }`: When loading a saved machine, must match its original identifier. Give each machine from the same configuration a unique one; running two with the same identifier at once gives undefined guest behavior.
-- `class var isNestedVirtualizationSupported: Bool { get }`: Only some hardware and software configurations support it, and policy can disable it.
+- `class var isNestedVirtualizationSupported: Bool { get }`: Requires an M3 or later and a supporting software configuration; policy can disable it.
 - `var isNestedVirtualizationEnabled: Bool { get set }`: Default `false`. Check `isNestedVirtualizationSupported` first.
 
 ## VZGenericMachineIdentifier

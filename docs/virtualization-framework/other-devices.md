@@ -104,7 +104,7 @@ Create directly and pass to `VZUSBController.attach(device:completionHandler:)`,
 
 A host USB device, made accessible to a virtual machine by capturing it: when the machine starts with this configuration in a `VZUSBControllerConfiguration`, or when `VZUSBController.attach(device:completionHandler:)` is called on a running machine. macOS 27.
 
-- `init(device: AAUSBAccessory)`: the AccessoryAccess object to capture.
+- `init(device: AAUSBAccessory)`: the AccessoryAccess object to capture; getting one needs the `com.apple.developer.accessory-access.usb` entitlement (`docs/accessory-access/`).
 
 ## VZXHCIController
 

@@ -74,6 +74,7 @@ Observes display state changes. Called on the virtual machine's queue.
 Running counterpart of `VZMacGraphicsDisplayConfiguration`.
 
 - `var pixelsPerInch: Int { get }`
+- `var isHDREnabled: Bool { get }`: The configuration's `enableHDR`. macOS 27.3.
 
 ## VZVirtioGraphicsScanout
 
@@ -98,6 +99,7 @@ Attached to a Mac graphics device; can be shown in a `VZVirtualMachineView`.
 - `var widthInPixels: Int { get set }`
 - `var heightInPixels: Int { get set }`
 - `var pixelsPerInch: Int { get set }`
+- `var enableHDR: Bool { get set }`: Shows HDR content when the display's first responder view is on an HDR-capable display; otherwise only SDR. Defaults to true; false reduces power consumption. Needs a macOS 27.3 or later guest. macOS 27.3.
 
 ## VZVirtioGraphicsScanoutConfiguration
 
@@ -212,7 +214,7 @@ How the host consumes a guest's audio. Cannot be created directly; use `VZHostAu
 
 `class VZHostAudioInputStreamSource: VZAudioInputStreamSource`
 
-Provides audio from the host's default input device, the same one `AudioQueueNewInput` uses.
+Provides audio from the host's default input device, the same one `AudioQueueNewInput` uses. The app's Info.plist needs `NSMicrophoneUsageDescription`, or the system denies microphone access.
 
 - `init()`
 

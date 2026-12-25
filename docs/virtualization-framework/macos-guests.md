@@ -19,13 +19,13 @@ For a new virtual machine, the hardware model and auxiliary storage depend on th
 - `init()`
 - `@NSCopying var hardwareModel: VZMacHardwareModel { get set }`: Take it from `VZMacOSRestoreImage.mostFeaturefulSupportedConfiguration`.
 - `@NSCopying var machineIdentifier: VZMacMachineIdentifier { get set }`: Two virtual machines running at once with the same identifier give undefined behavior in the guest.
-- `var auxiliaryStorage: VZMacAuxiliaryStorage? { get set }`: For a new virtual machine, its hardware model must match `hardwareModel`.
+- `var auxiliaryStorage: VZMacAuxiliaryStorage? { get set }`: Defaults to `nil`, which fails validation. For a new virtual machine, its hardware model must match `hardwareModel`.
 
 ## VZMacHardwareModel
 
 `class VZMacHardwareModel: NSObject, NSCopying`
 
-Abstracts a set of virtualized hardware elements and configurations. A macOS version runs only on certain models, and the host offers only certain models depending on its macOS version and hardware. Keep the installation's model for later boots.
+Abstracts a set of virtualized hardware elements and configurations. A macOS version runs only on certain models, and the host offers only certain models depending on its macOS version and hardware. Keep the installation's model for later boots. iCloud in the guest needs a virtual machine created on macOS 15 or later from a macOS 15 or later image; upgrading an older guest doesn't add it, and moving the machine to another host requires signing in again.
 
 - `init?(dataRepresentation: Data)`: `nil` if the data isn't a valid representation.
 - `var dataRepresentation: Data { get }`: Opaque, serializable; `init(dataRepresentation:)` recreates the same model.
@@ -47,7 +47,7 @@ macOS guests use it to tell virtual hardware apart. Two virtual machines running
 
 Data used by the boot loader and the macOS guest; required to boot a macOS guest. The installer lays it out and the guest uses it on every later boot. Move or copy this file with the main disk image when moving or backing up a virtual machine. For a new virtual machine, `VZMacOSInstaller` can use a default-initialized auxiliary storage.
 
-- `init(url URL: URL)`: Opens an existing file, such as the one used at installation. The platform's `hardwareModel` must match the file's; otherwise behavior is undefined.
+- `init(url URL: URL)`: Opens an existing file, such as the one used at installation. The platform's `hardwareModel` must match the one the file was created with.
 - `init(creatingStorageAt URL: URL, hardwareModel: VZMacHardwareModel, options: VZMacAuxiliaryStorage.InitializationOptions = []) throws`: Writes empty storage to the file system; layout can differ per hardware model. The platform's `hardwareModel` must be identical to this one; otherwise behavior is undefined.
 - `var url: URL { get }`: Location on the local file system.
 
@@ -64,7 +64,7 @@ Data used by the boot loader and the macOS guest; required to boot a macOS guest
 
 A macOS version to install, loaded from installation media. Loading requires the `com.apple.security.virtualization` entitlement.
 
-- `class func image(from fileURL: URL) async throws -> VZMacOSRestoreImage`: Loads from a local file; a URL that isn't a local file raises an exception.
+- `class func image(from fileURL: URL) async throws -> VZMacOSRestoreImage`: Loads a local IPSW file; a URL that isn't a local file raises an exception.
 - `@preconcurrency class func load(from fileURL: URL, completionHandler: @escaping @Sendable (Result<VZMacOSRestoreImage, any Error>) -> Void)`: Completion-handler form of `image(from:)`; the handler runs on an arbitrary thread.
 - `class var latestSupported: VZMacOSRestoreImage { get async throws }`: Fetches from the network the latest image the host supports. Its `url` is a network URL; download it locally (e.g. with `URLSession`) before giving it to `VZMacOSInstaller`.
 - `@preconcurrency class func fetchLatestSupported(completionHandler: @escaping @Sendable (Result<VZMacOSRestoreImage, any Error>) -> Void)`: Completion-handler form of `latestSupported`; the handler runs on an arbitrary thread.

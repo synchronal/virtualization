@@ -18,7 +18,7 @@ Defines a custom Virtio device. The framework creates a `VZCustomVirtioDevice` f
 - `var provider: VZCustomVirtioDeviceProvider? { get set }`: how the device is implemented.
 - `class var maximumAllowedSharedMemoryRegionCount: Int { get }`
 - `var sharedMemoryRegions: [VZVirtioSharedMemoryRegionConfiguration] { get set }`: empty by default.
-- `var supportsSaveRestore: Bool { get set }`: `false` by default. Setting `true` when the device's delegate doesn't implement the save and restore methods raises an exception.
+- `var supportsSaveRestore: Bool { get set }`: `false` by default. If `true` and the `VZCustomVirtioDevice`'s delegate lacks the save and restore methods, an exception is raised; Apple doesn't say when.
 
 ## VZCustomVirtioDeviceProvider
 
@@ -68,10 +68,10 @@ Receives a custom device's lifecycle events and queue notifications. The device 
 
 - `optional func customVirtioDevice(_ device: VZCustomVirtioDevice, didReceiveNotificationFor queue: VZVirtioQueue)`: the guest notified `queue`; call `nextElement()` until it returns `nil`.
 - `optional func customVirtioDeviceDidAcceptDriverOk(_ device: VZCustomVirtioDevice)`: negotiation completed and the driver set `DRIVER_OK`; negotiated features and queues are now valid.
-- `optional func customVirtioDeviceWillStop(_ device: VZCustomVirtioDevice)`: the virtual machine stopped, by guest shutdown or a stop request.
+- `optional func customVirtioDeviceWillStop(_ device: VZCustomVirtioDevice)`: the device will be stopped, by guest shutdown or `VZVirtualMachine.requestStop()`.
 - `optional func customVirtioDeviceWillPause(_ device: VZCustomVirtioDevice)`: the virtual machine paused.
 - `optional func customVirtioDeviceWillResume(_ device: VZCustomVirtioDevice)`: the virtual machine resumed.
-- `optional func customVirtioDeviceWillReset(_ device: VZCustomVirtioDevice)`: a reset is due, whether you requested it or the guest did.
+- `optional func customVirtioDeviceWillReset(_ device: VZCustomVirtioDevice)`: the device resets, whether you requested it or the guest did. Apple says both that it is called when the device should reset and when the reset completes.
 - `optional func customVirtioDeviceSaveState(forRestore device: VZCustomVirtioDevice) -> Data?`: the state to save, or empty `Data` if none; `nil` fails the save.
 - `optional func customVirtioDeviceShouldRestore(_ device: VZCustomVirtioDevice, saveState: Data) -> Bool`: `saveState` is what the save method returned; return `false` if the restore failed.
 

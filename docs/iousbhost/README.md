@@ -1,10 +1,10 @@
 # IOUSBHost
 
-Apple's IOUSBHost framework as of the macOS 27 SDK: `IOUSBHostDevice`, its superclass `IOUSBHostObject`, and the types their members use. Classes are macOS 10.15+ unless noted.
+Apple's IOUSBHost framework as of the macOS 27.3 SDK: `IOUSBHostDevice`, its superclass `IOUSBHostObject`, and the types their members use. Classes are macOS 10.15+ unless noted.
 
 IOUSBHost is a user-space host driver API for USB devices. AccessoryAccess (`docs/accessory-access/`) hands out an `IOUSBHostDevice` from `AAUSBAccessory.open(serviceQueue:completionHandler:)`.
 
-IOUSBHost is Objective-C. For many members Apple's pages give only an Objective-C declaration; those are quoted in Objective-C below. On each, `error` receives an `NSError` holding an `IOReturn` on failure, and a `BOOL` result is `YES` on success. The descriptor structs and `tIOUSB…` enums are documented in Apple's Kernel reference, in C.
+IOUSBHost is Objective-C. For many members Apple's pages give only an Objective-C declaration; those are quoted in Objective-C below. On each, `error` receives an `NSError` holding an `IOReturn` on failure, and a `BOOL` result is `YES` on success. Swift reaches the fullest form of each by its `__` name (`__send(_:data:bytesTransferred:completionTimeout:)`); the shorter overloads are unavailable in Swift. Nullability is left out: `queue`, `data`, `bytesTransferred`, `time`, handlers, and the matching dictionary's arguments may be nil. The descriptor structs and `tIOUSB…` enums are documented in Apple's Kernel reference, in C.
 
 Entitlements: `IOUSBHostObjectInitOptions.deviceCapture` needs `com.apple.vm.device-access` (Boolean: the app captures USB devices and uses them in a guest operating system; "required to use the IOUSBHost APIs for USB device capture") plus `IOServiceAuthorize` authorization, or root. Nothing else on these pages names an entitlement.
 
@@ -14,11 +14,11 @@ Entitlements: `IOUSBHostObjectInitOptions.deviceCapture` needs `com.apple.vm.dev
 
 Base class of `IOUSBHostDevice` and `IOUSBHostInterface`: device requests and descriptors on the default control endpoint.
 
-- `- (instancetype) initWithIOService:(io_service_t) ioService options:(IOUSBHostObjectInitOptions) options queue:(dispatch_queue_t) queue error:(NSError **) error interestHandler:(IOUSBHostInterestHandler) interestHandler;`: Objective-C only on Apple's page. Takes exclusive ownership of the service, keeping a reference released by `destroy()`; nil on failure, including when the device or interface is already open for exclusive access. `options` defaults to `IOUSBHostObjectInitOptionsNone`; `queue` is a serial queue for asynchronous I/O, created for the client by default. Call `destroy()` when done.
+- `- (instancetype) initWithIOService:(io_service_t) ioService options:(IOUSBHostObjectInitOptions) options queue:(dispatch_queue_t) queue error:(NSError **) error interestHandler:(IOUSBHostInterestHandler) interestHandler;`: Objective-C only on Apple's page. Takes exclusive ownership of the service, keeping a reference to it that is released after the object is; nil on failure, including when the device or interface is already open for exclusive access. `options` defaults to `IOUSBHostObjectInitOptionsNone`; `queue` is a serial queue for asynchronous I/O, created for the client by default. Call `destroy()` when done.
 - `- (instancetype) initWithIOService:(io_service_t) ioService queue:(dispatch_queue_t) queue error:(NSError **) error interestHandler:(IOUSBHostInterestHandler) interestHandler;`: as above with default options.
 - `var ioService: io_service_t { get }`: the kernel object.
 - `var queue: dispatch_queue_t { get }`: for asynchronous I/O requests only.
-- `func destroy()`: tears down the kernel connection and deregisters interest on the service. Repeat calls do nothing.
+- `func destroy()`: tears down the kernel connection and deregisters interest on the service. Repeat calls do nothing. Called automatically when the object is freed.
 - `func destroy(options: IOUSBHostObjectDestroyOptions = [])`: `deviceSurrender` gives up ownership of the kernel service, for answering `kUSBHostMessageDeviceIsRequestingClose`.
 - `var deviceDescriptor: UnsafePointer<IOUSBDeviceDescriptor>? { get }`
 - `var capabilityDescriptors: UnsafePointer<IOUSBBOSDescriptor>? { get }`
@@ -52,7 +52,7 @@ Claims and configures a device, reads its descriptors, and sends device requests
 
 - `+ (CFMutableDictionaryRef) createMatchingDictionaryWithVendorID:(NSNumber *) vendorID productID:(NSNumber *) productID bcdDevice:(NSNumber *) bcdDevice deviceClass:(NSNumber *) deviceClass deviceSubclass:(NSNumber *) deviceSubclass deviceProtocol:(NSNumber *) deviceProtocol speed:(NSNumber *) speed productIDArray:(NSArray *) productIDArray;`: Objective-C only. A dictionary for IOKit matching (e.g. `IOServiceGetMatchingService`), which the caller releases. Don't pass both `productID` and `productIDArray`. Valid key combinations, most specific first: vendor + product + bcdDevice; vendor + product; vendor + subclass + protocol, or vendor + subclass, only if the device class is 0xFF; class + subclass + protocol, or class + subclass, only if it isn't.
 - `var configurationDescriptor: UnsafePointer<IOUSBConfigurationDescriptor>? { get }`: the selected configuration; nil if none. The device owns it; it is valid until `destroy()`.
-- `- (BOOL) configureWithValue:(NSUInteger) value matchInterfaces:(BOOL) matchInterfaces error:(NSError **) error;`: Objective-C only. Selects a configuration; `matchInterfaces` (default `YES`) registers its interfaces for matching.
+- `- (BOOL) configureWithValue:(NSUInteger) value matchInterfaces:(BOOL) matchInterfaces error:(NSError **) error;`: Objective-C only. Selects a configuration; `matchInterfaces` (default `YES`) registers its interfaces for matching. Terminates the previous configuration's interfaces first; the new ones may not be available yet when it returns.
 - `- (BOOL) configureWithValue:(NSUInteger) value error:(NSError **) error;`: Objective-C only; registers the interfaces for matching.
 - `func reset() throws`: resets and tries to re-enumerate the device, terminating its kernel service and child services; on success a new service is registered and this object's connection is no longer valid. Use the re-enumerated device through a new object.
 
@@ -62,8 +62,8 @@ Claims and configures a device, reads its descriptors, and sends device requests
 
 - `init(rawValue: UInt)`
 - `IOUSBHostObjectInitOptionsNone`: the default.
-- `static var deviceCapture: IOUSBHostObjectInitOptions { get }`: captures the device, terminating all clients and drivers of the device and its interfaces, the caller's included. Needs `com.apple.vm.device-access` plus `IOServiceAuthorize` authorization, or root. On `destroy()` the device resets and its interfaces re-register for matching.
-- `static var deviceSeize: IOUSBHostObjectInitOptions { get }`: undocumented.
+- `static var deviceCapture: IOUSBHostObjectInitOptions { get }`: macOS only. Captures the device, terminating all other clients and drivers of the device and its interfaces. Needs `com.apple.vm.device-access` plus `IOServiceAuthorize` authorization, or root. On `destroy()` the device resets and its interfaces re-register for matching.
+- `static var deviceSeize: IOUSBHostObjectInitOptions { get }`: asks the kernel service's current owner to close, by a `kUSBHostMessageDeviceIsRequestingClose` message carrying the requesting service's registry entry ID.
 
 ## IOUSBHostObjectDestroyOptions
 
@@ -78,10 +78,10 @@ Options for `destroy(options:)`.
 
 `struct IOUSBHostObjectDataOptions` (`OptionSet`, `Sendable`)
 
-Options for `data(withCapacity:options:)`. Apple's page text is cut off.
+Options for `data(withCapacity:options:)`.
 
 - `init(rawValue: UInt)`
-- `static var kernelUserShared: IOUSBHostObjectDataOptions { get }`: per the surviving text, shared by the task and the kernel; recommended for isochronous frame lists.
+- `static var kernelUserShared: IOUSBHostObjectDataOptions { get }`: maps the buffer into the current task as well as the kernel; recommended for isochronous frame lists.
 
 ## IOUSBHostAbortOption
 
@@ -156,7 +156,7 @@ The header every descriptor begins with. `IOUSBDescriptor` is `typedef IOUSBDesc
 - `uint8_t bDeviceClass;`
 - `uint8_t bDeviceSubClass;`
 - `uint8_t bDeviceProtocol;`
-- `uint8_t bMaxPacketSize0;`: an exponent giving endpoint 0's maximum packet size.
+- `uint8_t bMaxPacketSize0;`: endpoint 0's maximum packet size, in bytes, or at SuperSpeed and above as an exponent of 2.
 - `uint16_t idVendor;`
 - `uint16_t idProduct;`
 - `uint16_t bcdDevice;`: the release number, BCD.
@@ -176,7 +176,7 @@ The header every descriptor begins with. `IOUSBDescriptor` is `typedef IOUSBDesc
 - `uint8_t bConfigurationValue;`: the value that selects it.
 - `uint8_t iConfiguration;`: string descriptor index.
 - `uint8_t bmAttributes;`
-- `uint8_t MaxPower;`: in 2 mA units.
+- `uint8_t MaxPower;`: in 2 mA units, or 8 mA at SuperSpeed and above; `IOUSBGetConfigurationMaxPowerMilliAmps` converts it for a speed.
 
 ## IOUSBBOSDescriptor
 
@@ -222,7 +222,7 @@ A binary object store descriptor.
 
 ## IOUSBHostMatchingPropertyKey, IOUSBHostDevicePropertyKey, IOUSBHostPropertyKey
 
-Service-plane property keys, the keys of `createMatchingDictionaryWithVendorID:…`'s dictionary.
+Registry property names. `IOUSBHostMatchingPropertyKey`'s are the matching dictionaries' keys.
 
 - `struct IOUSBHostMatchingPropertyKey`, `init(rawValue: String)`: `static let` `vendorID`, `productID`, `deviceReleaseNumber`, `configurationValue`, `speed`, `productIDArray`, `productIDMask`, `interfaceNumber`, `interfaceClass`, `interfaceSubClass`, `interfaceProtocol`, `deviceClass`, `deviceSubClass`, `deviceProtocol`.
 - `struct IOUSBHostDevicePropertyKey`, `init(rawValue: String)`: `static let` `currentConfiguration`, `containerID`, `serialNumberString`, `vendorString`.
@@ -237,5 +237,6 @@ Not documented here. None is taken or returned by `IOUSBHostDevice`'s or `IOUSBH
 - `class IOUSBHostStream`: sends stream data for function drivers.
 - `class IOUSBHostIOSource`: base class of pipes and streams.
 - `IOUSBHostCIControllerStateMachine`, `IOUSBHostCIDeviceStateMachine`, `IOUSBHostCIEndpointStateMachine`, `IOUSBHostCIPortStateMachine`, `IOUSBHostControllerInterface`, and the `IOUSBHostCI…` structs and typealiases: undescribed on Apple's framework page.
-- `IOUSBHostIsochronousTransaction`, `IOUSBHostIsochronousTransactionOptions`, `IOUSBHostIsochronousTransferOptions`, `IOUSBHostIsochronousTransactionCompletionHandler`: isochronous transfer types.
+- `IOUSBHostIsochronousTransaction`, `IOUSBHostIsochronousTransactionOptions`, `IOUSBHostIsochronousTransferOptions`, `IOUSBHostIsochronousTransactionCompletionHandler`, and the deprecated `IOUSBHostIsochronousFrame` with its `IOUSBHostIsochronousCompletionHandler`: isochronous transfer types.
+- `IOUSBHostInterfacePropertyKey`: `alternateSetting`.
 - `IOUSBGetPlatformCapabilityDescriptor(_:)`, `IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(_:)`, `IOUSBGetEndpointBurstSize(_:_:_:_:)`, and the rest of "IOUSBHost Functions": descriptor helpers.
