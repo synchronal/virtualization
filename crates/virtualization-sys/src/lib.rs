@@ -1026,6 +1026,7 @@ mod ffi {
     fn vz_mac_graphics_display_bridge_cast(object: *const c_void) -> Result<VZMacGraphicsDisplay, BridgedNil>;
     fn ns_description(self: &VZMacGraphicsDisplay) -> String;
     fn vz_mac_graphics_display_pixels_per_inch(this: VZMacGraphicsDisplay) -> isize;
+    fn vz_mac_graphics_display_is_hdr_enabled(this: VZMacGraphicsDisplay) -> bool;
   }
 
   // Graphics/MacGraphicsDisplayConfiguration.swift
@@ -1055,6 +1056,8 @@ mod ffi {
     fn vz_set_height_in_pixels(self: &VZMacGraphicsDisplayConfiguration, height_in_pixels: isize);
     fn vz_pixels_per_inch(self: &VZMacGraphicsDisplayConfiguration) -> isize;
     fn vz_set_pixels_per_inch(self: &VZMacGraphicsDisplayConfiguration, pixels_per_inch: isize);
+    fn vz_enable_hdr(self: &VZMacGraphicsDisplayConfiguration) -> bool;
+    fn vz_set_enable_hdr(self: &VZMacGraphicsDisplayConfiguration, enable_hdr: bool);
   }
 
   // Graphics/MacKeyboardConfiguration.swift
@@ -4222,6 +4225,11 @@ impl VZMacGraphicsDisplay {
   pub fn vz_pixels_per_inch(&self) -> isize {
     bridge_assert_queue(self.bridge_object());
     ffi::vz_mac_graphics_display_pixels_per_inch(self.bridge_retained())
+  }
+
+  pub fn vz_is_hdr_enabled(&self) -> bool {
+    bridge_assert_queue(self.bridge_object());
+    ffi::vz_mac_graphics_display_is_hdr_enabled(self.bridge_retained())
   }
 }
 

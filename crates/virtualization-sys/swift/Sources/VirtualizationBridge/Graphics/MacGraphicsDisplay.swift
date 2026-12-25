@@ -15,3 +15,7 @@ func vz_mac_graphics_display_bridge_cast(object: UnsafeRawPointer) throws(Bridge
 func vz_mac_graphics_display_pixels_per_inch(this: VZMacGraphicsDisplay) -> Int {
   this.pixelsPerInch
 }
+
+func vz_mac_graphics_display_is_hdr_enabled(this: VZMacGraphicsDisplay) -> Bool {
+  this.isHDREnabled
+}

@@ -39,7 +39,7 @@ jobs:
         run: bin/dev/lint-swift
 
   clippy:
-    # The Swift packages need the macOS 27 SDK.
+    # The Swift packages need the macOS 27.3 SDK.
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

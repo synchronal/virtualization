@@ -58,6 +58,16 @@ impl MacGraphicsDisplayConfiguration {
   pub fn set_pixels_per_inch(&self, pixels_per_inch: isize) {
     self.inner.vz_set_pixels_per_inch(pixels_per_inch);
   }
+
+  /// [`enableHDR`](https://developer.apple.com/documentation/virtualization/vzmacgraphicsdisplayconfiguration/enablehdr)
+  pub fn enable_hdr(&self) -> bool {
+    self.inner.vz_enable_hdr()
+  }
+
+  /// [`enableHDR`](https://developer.apple.com/documentation/virtualization/vzmacgraphicsdisplayconfiguration/enablehdr)
+  pub fn set_enable_hdr(&self, enable_hdr: bool) {
+    self.inner.vz_set_enable_hdr(enable_hdr);
+  }
 }
 
 impl Clone for MacGraphicsDisplayConfiguration {

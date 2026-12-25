@@ -480,6 +480,10 @@ impl VZMacGraphicsDisplay {
   pub(crate) fn vz_pixels_per_inch(&self) -> isize {
     match self.never {}
   }
+
+  pub(crate) fn vz_is_hdr_enabled(&self) -> bool {
+    match self.never {}
+  }
 }
 
 pub(crate) struct VZMacGraphicsDisplayConfiguration {
@@ -542,6 +546,14 @@ impl VZMacGraphicsDisplayConfiguration {
   }
 
   pub(crate) fn vz_set_pixels_per_inch(&self, _pixels_per_inch: isize) {
+    match self.never {}
+  }
+
+  pub(crate) fn vz_enable_hdr(&self) -> bool {
+    match self.never {}
+  }
+
+  pub(crate) fn vz_set_enable_hdr(&self, _enable_hdr: bool) {
     match self.never {}
   }
 }

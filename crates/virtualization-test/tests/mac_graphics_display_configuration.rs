@@ -45,6 +45,24 @@ fn has_the_size_and_density_it_was_given(_mtm: MainThreadMarker) {
   assert_eq!(display.pixels_per_inch(), 220);
 }
 
+fn has_hdr_enabled_when_new(_mtm: MainThreadMarker) {
+  let display = MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap();
+
+  assert!(display.enable_hdr());
+}
+
+fn has_the_hdr_setting_it_was_given(_mtm: MainThreadMarker) {
+  let display = MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap();
+
+  display.set_enable_hdr(false);
+
+  assert!(!display.enable_hdr());
+
+  display.set_enable_hdr(true);
+
+  assert!(display.enable_hdr());
+}
+
 fn a_clone_is_the_same_object(_mtm: MainThreadMarker) {
   let display = MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap();
 
@@ -85,6 +103,8 @@ fn main() {
       "has_the_size_and_density_it_was_given",
       has_the_size_and_density_it_was_given,
     ),
+    ("has_hdr_enabled_when_new", has_hdr_enabled_when_new),
+    ("has_the_hdr_setting_it_was_given", has_the_hdr_setting_it_was_given),
     ("a_clone_is_the_same_object", a_clone_is_the_same_object),
     ("a_copy_is_another_object", a_copy_is_another_object),
     ("debugs_as_its_description", debugs_as_its_description),

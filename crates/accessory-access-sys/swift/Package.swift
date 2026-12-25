@@ -8,7 +8,7 @@ let bridgingHeader = "\(Context.packageDirectory)/Sources/AccessoryAccessBridge/
 
 let package = Package(
   name: "AccessoryAccessBridge",
-  platforms: [.macOS("27.0")],
+  platforms: [.macOS("27.3")],
   products: [
     .library(
       name: "AccessoryAccessBridge",

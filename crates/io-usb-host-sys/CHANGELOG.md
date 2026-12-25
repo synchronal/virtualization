@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Breaking changes
+
+- Raise the minimum macOS version from 27.0 to 27.3.
+
 ## v0.1.2
 
 - `iousbhost_object_queue` checks for a null queue instead of assuming one

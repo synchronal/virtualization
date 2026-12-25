@@ -14,6 +14,11 @@ impl MacGraphicsDisplay {
   pub fn pixels_per_inch(&self) -> isize {
     self.inner.vz_pixels_per_inch()
   }
+
+  /// [`isHDREnabled`](https://developer.apple.com/documentation/virtualization/vzmacgraphicsdisplay/ishdrenabled)
+  pub fn is_hdr_enabled(&self) -> bool {
+    self.inner.vz_is_hdr_enabled()
+  }
 }
 
 impl Clone for MacGraphicsDisplay {

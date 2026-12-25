@@ -65,4 +65,12 @@ extension VZMacGraphicsDisplayConfiguration {
   func vz_set_pixels_per_inch(pixels_per_inch: Int) {
     pixelsPerInch = pixels_per_inch
   }
+
+  func vz_enable_hdr() -> Bool {
+    enableHDR
+  }
+
+  func vz_set_enable_hdr(enable_hdr: Bool) {
+    enableHDR = enable_hdr
+  }
 }

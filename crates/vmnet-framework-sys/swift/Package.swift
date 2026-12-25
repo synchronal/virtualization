@@ -8,7 +8,7 @@ let bridgingHeader = "\(Context.packageDirectory)/Sources/VmnetBridge/bridging-h
 
 let package = Package(
   name: "VmnetBridge",
-  platforms: [.macOS("27.0")],
+  platforms: [.macOS("27.3")],
   products: [
     .library(
       name: "VmnetBridge",

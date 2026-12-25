@@ -4,12 +4,15 @@
 
 - Add `copy` to every type whose Virtualization class conforms to `NSCopying`,
   including `VirtualMachineConfiguration` and the device configurations.
+- Add `MacGraphicsDisplayConfiguration::enable_hdr` and `set_enable_hdr`, and
+  `MacGraphicsDisplay::is_hdr_enabled`.
 - Fix data races in `NetworkDevice::set_attachment`,
   `VirtioConsolePort::set_attachment`, and `VirtioQueueElement` that could
   segfault from safe code.
 
 ### Breaking changes
 
+- Raise the minimum macOS version from 27.0 to 27.3.
 - All `VirtualMachine` methods except `queue`, and all methods on its devices,
   now assert that they run on the machine's dispatch queue and trap otherwise.
   Previously, Virtualization enforced this for only some methods. In

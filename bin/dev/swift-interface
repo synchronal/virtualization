@@ -51,4 +51,4 @@ name "$1"
 exec xcrun swift-synthesize-interface \
   -module-name "$1" \
   -sdk "$sdk" \
-  -target "$(uname -m)-apple-macos27.0"
+  -target "$(uname -m)-apple-macos27.3"

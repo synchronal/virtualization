@@ -8,7 +8,7 @@ let bridgingHeader = "\(Context.packageDirectory)/Sources/VirtualizationBridge/b
 
 let package = Package(
   name: "VirtualizationBridge",
-  platforms: [.macOS("27.0")],
+  platforms: [.macOS("27.3")],
   products: [
     .library(
       name: "VirtualizationBridge",

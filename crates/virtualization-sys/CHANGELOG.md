@@ -4,11 +4,14 @@
 
 - Add `ns_copy` for classes that conform to `NSCopying`: a method on concrete
   classes, and a free function for subclasses of abstract classes.
+- Add `VZMacGraphicsDisplayConfiguration::vz_enable_hdr` and
+  `vz_set_enable_hdr`, and `VZMacGraphicsDisplay::vz_is_hdr_enabled`.
 - Fix unsound `Send` and `Sync` implementations for `VZVirtualMachine` and the
   custom Virtio device types, which allowed data races from safe code.
 
 ### Breaking changes
 
+- Raise the minimum macOS version from 27.0 to 27.3.
 - All `VZVirtualMachine` methods except `vz_queue`, and all methods on its
   devices, now assert that they run on the machine's dispatch queue and trap
   otherwise.

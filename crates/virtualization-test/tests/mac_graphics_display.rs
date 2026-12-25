@@ -6,11 +6,17 @@ use virtualization::{
 use virtualization_test::{assert_traps, macos_machine, on_queue, taken_off_queue};
 
 /// A macOS machine with one display, 1920 by 1080 at 80 pixels per inch.
-fn machine(name: &str) -> (DispatchRetained<DispatchQueue>, VirtualMachine) {
+/// `configure` changes the display's configuration before the machine is made.
+fn machine(
+  name: &str,
+  configure: impl FnOnce(&MacGraphicsDisplayConfiguration) + Send,
+) -> (DispatchRetained<DispatchQueue>, VirtualMachine) {
   macos_machine(name, |configuration| {
     let device = MacGraphicsDeviceConfiguration::new().unwrap();
+    let display = MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap();
 
-    device.set_displays(&[&MacGraphicsDisplayConfiguration::new(1920, 1080, 80).unwrap()]);
+    configure(&display);
+    device.set_displays(&[&display]);
     configuration.set_graphics_devices(&[&device]);
   })
 }
@@ -29,7 +35,7 @@ fn display(machine: &VirtualMachine) -> MacGraphicsDisplay {
 
 /// Runs `check` on the display of a `machine`, on its queue and not started.
 fn with_display(name: &str, check: impl FnOnce(&MacGraphicsDisplay) + Send) {
-  let (queue, machine) = machine(name);
+  let (queue, machine) = machine(name, |_| {});
 
   on_queue(&queue, || check(&display(&machine)));
 }
@@ -40,13 +46,33 @@ fn with_display(name: &str, check: impl FnOnce(&MacGraphicsDisplay) + Send) {
 fn traps_off_its_machines_queue() {
   assert_traps::<(VirtualMachine, MacGraphicsDisplay)>(
     || {
-      let (queue, machine) = machine("mac_graphics_display_traps_off_its_machines_queue");
+      let (queue, machine) = machine("mac_graphics_display_traps_off_its_machines_queue", |_| {});
       let display = taken_off_queue(&queue, || display(&machine));
 
       (machine, display)
     },
-    &[("pixels_per_inch", |(_, display)| _ = display.pixels_per_inch())],
+    &[
+      ("pixels_per_inch", |(_, display)| _ = display.pixels_per_inch()),
+      ("is_hdr_enabled", |(_, display)| _ = display.is_hdr_enabled()),
+    ],
   );
+}
+
+#[test]
+fn has_hdr_enabled_by_default() {
+  with_display("mac_graphics_display_has_hdr_enabled_by_default", |display| {
+    assert!(display.is_hdr_enabled());
+  });
+}
+
+#[test]
+fn has_hdr_disabled_when_its_configuration_disables_it() {
+  let (queue, machine) = machine(
+    "mac_graphics_display_has_hdr_disabled_when_its_configuration_disables_it",
+    |display| display.set_enable_hdr(false),
+  );
+
+  on_queue(&queue, || assert!(!display(&machine).is_hdr_enabled()));
 }
 
 #[test]

@@ -34,7 +34,7 @@ codesign --force --entitlements virtualization.entitlements \
 
 ## Requirements
 
-- macOS 27 or later. Every Virtualization API is available, without
+- macOS 27.3 or later. Every Virtualization API is available, without
   availability checks.
 - Xcode, for the Swift toolchain used by the build (found via `xcrun`).
 - Rust 1.98 or later.

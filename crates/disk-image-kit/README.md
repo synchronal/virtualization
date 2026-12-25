@@ -3,7 +3,7 @@
 Rust bindings for Apple's [DiskImageKit] framework: creating, opening, and
 stacking disk images. Apple's API, nothing added.
 
-- macOS 27+, Xcode, Rust 1.98+. Elsewhere, calls fail with
+- macOS 27.3+, Xcode, Rust 1.98+. Elsewhere, calls fail with
   `Error::Unsupported`.
 - Re-exported by [`virtualization`].
 

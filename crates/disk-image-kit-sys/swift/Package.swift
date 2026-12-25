@@ -8,7 +8,7 @@ let bridgingHeader = "\(Context.packageDirectory)/Sources/DiskImageKitBridge/bri
 
 let package = Package(
   name: "DiskImageKitBridge",
-  platforms: [.macOS("27.0")],
+  platforms: [.macOS("27.3")],
   products: [
     .library(
       name: "DiskImageKitBridge",

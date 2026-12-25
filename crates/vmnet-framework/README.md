@@ -4,7 +4,7 @@ Rust bindings for Apple's [vmnet] framework: the networks a virtual machine
 attaches to. Apple's API, nothing added. (`vmnet` on crates.io is another
 project.)
 
-- macOS 27+, Xcode, Rust 1.98+. Elsewhere, calls fail with
+- macOS 27.3+, Xcode, Rust 1.98+. Elsewhere, calls fail with
   `Error::Unsupported`.
 - Re-exported by [`virtualization`].
 

@@ -8,7 +8,7 @@ let bridgingHeader = "\(Context.packageDirectory)/Sources/IOUSBHostBridge/bridgi
 
 let package = Package(
   name: "IOUSBHostBridge",
-  platforms: [.macOS("27.0")],
+  platforms: [.macOS("27.3")],
   products: [
     .library(
       name: "IOUSBHostBridge",

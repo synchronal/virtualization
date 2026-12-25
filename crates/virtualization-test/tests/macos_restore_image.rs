@@ -31,14 +31,14 @@ fn the_latest_supported_has_a_build_version() {
   assert!(!build_version.is_empty());
 }
 
-/// The host runs macOS 27 or later, and the latest image is no older.
+/// The host runs macOS 27.3 or later, and the latest image is no older.
 #[test]
 fn the_latest_supported_has_an_operating_system_version_no_older_than_the_host_minimum() {
   let version = restore_image(MacOSRestoreImage::fetch_latest_supported, |image| {
     image.unwrap().operating_system_version()
   });
 
-  assert!(version.major_version >= 27, "{version:?}");
+  assert!((version.major_version, version.minor_version) >= (27, 3), "{version:?}");
 }
 
 #[test]

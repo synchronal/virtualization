@@ -10,7 +10,7 @@ extra functionality.
 Disk images, networks, and USB accessories come from [`disk-image-kit`],
 [`vmnet-framework`], and [`accessory-access`]: depend on the ones you use.
 
-- macOS 27+, Xcode, Rust 1.98+. Elsewhere, calls fail with
+- macOS 27.3+, Xcode, Rust 1.98+. Elsewhere, calls fail with
   `Error::Unsupported`.
 - Binaries need the `com.apple.security.virtualization` entitlement.
 

@@ -3,7 +3,7 @@
 Rust bindings for Apple's [AccessoryAccess] framework: finding USB accessories
 to pass through to a virtual machine. Apple's API, nothing added.
 
-- macOS 27+, Xcode, Rust 1.98+. Elsewhere, calls fail with
+- macOS 27.3+, Xcode, Rust 1.98+. Elsewhere, calls fail with
   `Error::Unsupported`.
 - Needs the `com.apple.developer.accessory-access.usb` entitlement and an app
   with a UI.
